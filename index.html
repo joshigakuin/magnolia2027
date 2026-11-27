@@ -54,6 +54,7 @@
       }
 
       .app {
+        background-attachment: fixed;
         max-width: 520px;
         /*パソコンの横幅が1000pxでも520pxで表示。パソコンでも縦長に表示する*/
         margin: 0 auto;
@@ -1601,7 +1602,7 @@
 
         <button class="tab" data-tab="timetable">
           <span class="material-symbols-rounded" aria-hidden="true">calendar_month</span>
-          <span>タイムテーブル</span>
+          <span>スケジュール</span>
         </button>
 
         <button class="tab" data-tab="navigator">
@@ -1650,7 +1651,7 @@
           </div>
           <section class="organization-detail" id="organizationDetail" hidden>
             <button type="button" class="back-days" id="backToOrganizationList">‹ 団体一覧に戻る</button>
-            <div class="organization-detail-title"><span id="detailIcon" class="ex-icon"></span><h2 id="detailName"></h2><button type="button" class="favorite-button" id="detailFavorite" aria-label="お気に入り"><span class="material-symbols-rounded">favorite</span></button></div>
+            <div class="organization-detail-title"><span id="detailIcon" class="ex-icon"></span><h2 id="detailName"></h2><button type="button" class="favorite-button" id="detailFavorite" aria-label="お気に入り">♡</button></div>
             <p id="detailDescription" class="organization-description"></p>
             <div id="mapSlot">
             <div class="map-card" id="mapCard">
@@ -1776,7 +1777,7 @@
           <div class="section-head">
             <div>
               <div class="eyebrow">TODAY'S PROGRAM</div>
-              <h2>タイムテーブル</h2>
+              <h2>スケジュール</h2>
             </div>
           </div>
           <div id="dayChooser" class="day-chooser">
@@ -2437,9 +2438,9 @@
             (type === "文化系クラブ" || type === "有志") &&
             typeof organization.hasTimetable !== "boolean"
           )
-            issues.push("タイムテーブル有無が未設定: " + name);
+            issues.push("スケジュール有無が未設定: " + name);
           if (type === "食品販売" && organization.hasTimetable)
-            issues.push("食品販売にタイムテーブルが設定されています: " + name);
+            issues.push("食品販売にスケジュールが設定されています: " + name);
         }
         for (const organization of organizations) {
           if (
