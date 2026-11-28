@@ -9,7 +9,7 @@
       content="width=device-width,initial-scale=1,viewport-fit=cover"
     />
     <!--スマホで見たとき画面の横幅を自動で合わせる-->
-    <meta name="theme-color" content="#f8f6fc" />
+    <meta name="theme-color" content="#f7f7f2" />
     <title>マグノリア祭｜文化祭ガイド</title>
     <!--画面に表示されるものではない。ブラウザ上の名前-->
     <link rel="icon" type="image/png" href="favicon.png">
@@ -24,20 +24,15 @@
       @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800;900&display=swap");
 
       :root {
-        --ink: #30283d;
-        --muted: #665b77;
-        --paper: #f8f6fc;
-        --card: #ffffff;
-        --green: #765b91;
-        --lime: #d9e8fa;
-        --line: #e5deed;
-        --orange: #a76626;
-        --prism-pink: #f8e8f1;
-        --prism-rose: #9a496b;
-        --prism-blue: #e6f0fb;
-        --prism-mint: #e4f3ee;
-        --prism-gold: #f6edda;
-        --shadow: 0 12px 34px #30283d12;
+        --ink: #343344;
+        --muted: #A99BDF;
+        --paper: #fafafc;
+        --card: #FFFFFF;
+        --green: #C8B7D8;
+        --lime: #D9E8FA;
+        --line: #e8e9e1;
+        --orange: #ffb44c;
+        --shadow: 0 12px 34px #1821170d;
       }
 
       * {
@@ -256,7 +251,7 @@
       .tab.active {
         background: var(--green);
         color: #fff;
-        box-shadow: 0 2px 8px #11d44212;
+        box-shadow: 0 2px 8px #18211712;
         
       }
 
@@ -469,7 +464,7 @@
         width: 100%;
       }
       .event-dialog-actions:has(#eventFavoriteButton) { display:flex; align-items:center; gap:8px; }
-      .event-dialog-actions #eventFavoriteButton { width:52px; flex:none; font-size:25px; color:#d99b24; }
+      .event-dialog-actions #eventFavoriteButton { flex:none; }
       .event-dialog-actions #eventRouteButton { width:auto; flex:1; }
       .time-group-name,
       .time-group-short {
@@ -486,22 +481,17 @@
       }
       .ex-list {
         display: grid;
-        gap: 8px;
+        gap: 9px;
         max-height: none;
         overflow: visible;
         padding: 1px 2px 5px;
       }
 
-      .ex-row { display: grid; gap: 5px; }
-      .ex-actions { display: flex; gap: 7px; padding: 0 4px; }
-      .ex-actions button, .ticket-action, .mypage-action {
+      .mypage-action {
         min-height: 40px; border: 1px solid var(--line); border-radius: 11px;
         background: #fff; color: var(--green); font: inherit; font-size: 11px;
         font-weight: 800; padding: 8px 12px; cursor: pointer;
       }
-      .ex-actions .favorite-button { min-width: 48px; font-size: 18px; }
-      .ex-actions .favorite-button.is-favorite { color: #e7a524; }
-      .ticket-action { flex: 1; }
 
       .mypage-card, .ticket-card, .ticket-panel-card {
         margin: 10px 0; padding: 14px; border: 1px solid var(--line);
@@ -524,13 +514,14 @@
       .timeline-canvas { width:max-content; min-width:100%; }
       .timeline-ruler, .timeline-row { display:grid; grid-template-columns:132px auto; }
       .timeline-name { position:sticky; left:0; z-index:4; width:132px; padding:8px; border-right:1px solid var(--line); background:#eef2e8; font-size:10px; font-weight:900; }
-      .timeline-ruler { position:sticky; top:0; z-index:6; min-height:48px; background:#eef2e8; border-bottom:1px solid var(--line); }
-      .timeline-ruler-track { position:relative; height:48px; }
+      .timeline-ruler { position:sticky; top:0; z-index:6; height:48px; min-height:0; box-sizing:border-box; background:#eef2e8; }
+      .timeline-ruler .timeline-name, .timeline-ruler-track { height:48px; box-sizing:border-box; border-bottom:1px solid var(--line); }
+      .timeline-ruler-track { position:relative; }
       .timeline-tick { position:absolute; top:0; bottom:0; width:1px; background:#dfe5da; font-size:9px; font-weight:800; color:#526253; }
       .timeline-tick span { position:relative; left:4px; top:5px; white-space:nowrap; }
-      .timeline-row { min-height:78px; border-bottom:1px solid var(--line); }
-      .timeline-row .timeline-name { background:#fff; }
-      .timeline-track { position:relative; min-height:78px; background-image:repeating-linear-gradient(to right, transparent 0 calc(var(--half-hour) - 1px), #e7ebe3 calc(var(--half-hour) - 1px) var(--half-hour)); }
+      .timeline-row { height:78px; min-height:0; border-bottom:0; }
+      .timeline-row .timeline-name { height:100%; min-height:0; box-sizing:border-box; border-bottom:1px solid var(--line); background:#fff; }
+      .timeline-track { position:relative; height:78px; min-height:0; box-sizing:border-box; border-bottom:1px solid var(--line); background-image:repeating-linear-gradient(to right, transparent 0 calc(var(--half-hour) - 1px), #e7ebe3 calc(var(--half-hour) - 1px) var(--half-hour)); }
       .timeline-event { position:absolute; top:8px; height:62px; min-width:3px; overflow:hidden; padding:5px; border:0; border-left:3px solid var(--green); border-radius:7px; background:#e9f0e8; color:#2d4435; text-align:left; font:inherit; font-size:9px; line-height:1.25; cursor:pointer; }
       .timeline-event:nth-of-type(2n) { border-left-color:#e39a38; background:#fff0d9; }
       .timeline-event strong,.timeline-event span { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
@@ -540,13 +531,16 @@
 
       .ex-card {
         width: 100%;
+        min-width: 0;
+        min-height: 116px;
         border: 1px solid var(--line);
         background: white;
         border-radius: 15px;
-        padding: 12px;
-        display: flex;
+        padding: 9px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 50px;
         align-items: center;
-        gap: 11px;
+        gap: 5px;
         text-align: left;
         cursor: pointer;
         transition: 0.18s;
@@ -555,17 +549,6 @@
       .ex-card.selected {
         border-color: var(--green);
         box-shadow: 0 0 0 2px #315e4915;
-      }
-
-      .ex-icon {
-        width: 40px;
-        height: 40px;
-        border-radius: 13px;
-        background: #eef2e7;
-        display: grid;
-        place-items: center;
-        font-size: 20px;
-        flex: none;
       }
 
       .ex-info {
@@ -919,180 +902,6 @@
         cursor: pointer;
       }
 
-      .target-choices {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 5px;
-      }
-
-      .target-option {
-        display: flex;
-        align-items: center;
-        gap: 9px;
-        min-height: 42px;
-        padding: 7px 9px;
-        border-radius: 9px;
-        background: #f7f8f4;
-        font-size: 11px;
-        font-weight: 700;
-        cursor: pointer;
-      }
-
-      .target-option input {
-        width: 18px;
-        height: 18px;
-        accent-color: var(--green);
-        flex: none;
-      }
-
-      .time-grid-scroll {
-        overflow-x: auto;
-        max-width: 100%;
-        border: 1px solid var(--line);
-        border-radius: 14px;
-        background: #fff;
-        -webkit-overflow-scrolling: touch;
-      }
-
-      .time-grid-header,
-      .time-grid-body {
-        display: grid;
-        grid-template-columns: 66px repeat(
-            var(--lane-count),
-            minmax(138px, 1fr)
-          );
-        width: max-content;
-        min-width: 100%;
-      }
-
-      .time-grid-header {
-        position: sticky;
-        top: 0;
-        z-index: 5;
-        background: #eef2e8;
-        border-bottom: 1px solid var(--line);
-      }
-      .time-grid-heading {
-        box-sizing: border-box;
-        height: 58px;
-        padding: 7px 6px;
-        font-size: 10px;
-        font-weight: 900;
-        color: #425647;
-        border-right: 1px solid var(--line);
-        white-space: normal;
-        overflow: hidden;
-      }
-
-      .time-grid-heading:first-child {
-        position: sticky;
-        left: 0;
-        z-index: 6;
-        background: #eef2e8;
-      }
-
-      .time-grid-body {
-        position: relative;
-        align-items: stretch;
-      }
-
-      .time-axis {
-        position: sticky;
-        left: 0;
-        z-index: 3;
-        background: #fff;
-        border-right: 1px solid var(--line);
-      }
-
-      .time-label {
-        position: absolute;
-        left: 0;
-        right: 0;
-        height: 1px;
-        padding: 0 7px;
-        transform: translateY(-50%);
-        font-size: 9px;
-        font-weight: 800;
-        color: #6f796e;
-        white-space: nowrap;
-      }
-
-      .time-label.first {
-        transform: none;
-      }
-
-      .time-label.last {
-        transform: translateY(-100%);
-      }
-
-      .time-lane {
-        position: relative;
-        min-width: 138px;
-        border-right: 1px solid var(--line);
-        background-image: repeating-linear-gradient(
-          to bottom,
-          transparent 0 65px,
-          #e4e8df 65px 66px
-        );
-      }
-
-      .time-lane:last-child {
-        border-right: 0;
-      }
-
-      .time-event {
-        appearance: none;
-        width: calc(100% - 8px);
-        font-family: inherit;
-        text-align: left;
-        cursor: pointer;
-        position: absolute;
-        left: 4px;
-        right: 4px;
-        min-height: 2px;
-        overflow: hidden;
-        border-radius: 7px;
-        border-left: 3px solid var(--green);
-        background: #e9f0e8;
-        color: #2d4435;
-        padding: 4px 5px;
-        font-size: 9px;
-        line-height: 1.25;
-        box-shadow: 0 2px 5px #18211712;
-      }
-
-      .time-event:nth-of-type(2n) {
-        background: #fff0d9;
-        border-left-color: #e39a38;
-      }
-
-      .time-event strong {
-        display: block;
-        font-size: 10px;
-        line-height: 1.2;
-        overflow-wrap: anywhere;
-      }
-
-      .time-event .time-event-time {
-        display: block;
-        margin-top: 2px;
-        font-size: 9px;
-        font-weight: 800;
-        white-space: nowrap;
-      }
-
-      .time-event.compact {
-        padding: 2px 4px;
-      }
-
-      .time-event.compact strong {
-        font-size: 9px;
-      }
-
-      .time-event.compact .time-event-time {
-        display: none;
-      }
-
       .unscheduled {
         margin-top: 10px;
         padding: 12px;
@@ -1110,75 +919,6 @@
         font-size: 11px;
       }
 
-      @media (min-width: 700px) {
-        .time-grid-header,
-        .time-grid-body {
-          grid-template-columns: 74px repeat(
-              var(--lane-count),
-              minmax(160px, 1fr)
-            );
-        }
-
-        .time-label {
-          font-size: 10px;
-        }
-
-        .time-event {
-          font-size: 10px;
-          padding: 6px;
-        }
-
-        .time-event strong {
-          font-size: 11px;
-        }
-
-        .time-event .time-event-time {
-          font-size: 10px;
-        }
-      }
-
-      .schedule-table-wrap {
-        overflow-x: auto;
-        border: 1px solid var(--line);
-        border-radius: 14px;
-        background: #fff;
-        -webkit-overflow-scrolling: touch;
-      }
-
-      .schedule-table {
-        border-collapse: collapse;
-        width: 100%;
-        min-width: 440px;
-        font-size: 11px;
-      }
-
-      .schedule-table th,
-      .schedule-table td {
-        padding: 11px 12px;
-        text-align: left;
-        border-bottom: 1px solid #f0f0ec;
-        vertical-align: top;
-      }
-
-      .schedule-table th {
-        background: #eef2e8;
-        color: #425647;
-        font-size: 10px;
-        position: sticky;
-        top: 0;
-        white-space: nowrap;
-      }
-
-      .schedule-table tr:last-child td {
-        border-bottom: 0;
-      }
-
-      .schedule-table td:first-child {
-        font-weight: 900;
-        color: var(--green);
-        white-space: nowrap;
-      }
-
       .schedule-empty {
         padding: 21px 14px;
         text-align: center;
@@ -1194,96 +934,6 @@
           max-width: 760px;
         }
 
-        .target-choices {
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-        }
-
-        .schedule-table {
-          min-width: 0;
-        }
-
-        .schedule-table th,
-        .schedule-table td {
-          padding: 13px 16px;
-        }
-      }
-
-      .venue {
-        margin: 15px 0 9px;
-        background: white;
-        border: 1px solid var(--line);
-        border-radius: 17px;
-        overflow: hidden;
-      }
-
-      .venue-head {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 13px 14px;
-        background: #eef2e8;
-      }
-
-      .venue-name {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        font-weight: 900;
-        font-size: 13px;
-      }
-
-      .venue-dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: var(--green);
-      }
-
-      .venue-count {
-        font-size: 9px;
-        color: var(--muted);
-        font-weight: 700;
-      }
-
-      .event-row {
-        padding: 13px 14px;
-        display: grid;
-        grid-template-columns: 56px 1fr;
-        gap: 9px;
-        border-top: 1px solid #f0f0ec;
-      }
-
-      .event-time {
-        font-size: 11px;
-        font-weight: 900;
-        color: var(--green);
-        padding-top: 1px;
-      }
-
-      .event-name {
-        font-size: 12px;
-        font-weight: 800;
-      }
-
-      .event-status {
-        display: inline-flex;
-        margin-top: 6px;
-        font-size: 9px;
-        font-weight: 800;
-        color: #788075;
-        background: #f2f3ef;
-        border-radius: 6px;
-        padding: 4px 7px;
-      }
-
-      .event-status.live {
-        background: #ffe5de;
-        color: #b84d32;
-      }
-
-      .event-status.soon {
-        background: #fff0ce;
-        color: #98601a;
       }
 
       .qr-test-panel {
@@ -1539,20 +1189,11 @@
       /* Main navigation and planning subviews use larger, phone-friendly hit areas. */
       .tabs { left: 8px; right: 8px; padding: 5px; gap: 3px; }
       .tab { min-height: 52px; padding: 9px 2px; font-size: 13px; line-height: 1.2; }
-      .planning-switch { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:5px 0 16px; padding:5px; border-radius:15px; background:var(--prism-blue); }
+      .planning-switch { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:5px 0 16px; padding:5px; border-radius:15px; background:#e9ebe4; }
       .planning-choice { min-height:54px; border:0; border-radius:11px; background:transparent; color:#626b61; font:inherit; font-size:15px; font-weight:900; cursor:pointer; }
       .planning-choice.active { background:white; color:var(--green); box-shadow:0 2px 8px #18211712; }
       .section-head h2 { font-size:23px; }
-      .ex-list { gap:9px; }
-      .ex-row { display:flex; align-items:stretch; gap:9px; }
-      .ex-row .ex-card { min-width:0; flex:1; min-height:112px; padding:10px; display:grid; grid-template-columns:minmax(78px,1fr) 2fr; gap:11px; text-align:left; }
-      .ex-row .ex-icon { width:100%; height:100%; min-height:88px; border-radius:12px; overflow:hidden; }
-      .organization-image-placeholder { display:grid; place-items:center; width:100%; height:100%; min-height:88px; background:linear-gradient(145deg,#eee8f3,#d9e8fa); font-size:38px; }
-      .ex-row .ex-icon img { display:block; width:100%; height:100%; min-height:88px; object-fit:cover; border-radius:12px; }
-      .ex-row .ex-title { font-size:15px; line-height:1.35; overflow-wrap:anywhere; }
-      .ex-row .ex-desc { display:-webkit-box; margin-top:5px; overflow:hidden; -webkit-box-orient:vertical; -webkit-line-clamp:2; font-size:12px; line-height:1.45; color:#747a70; }
-      .ex-tags { display:block; margin-top:5px; font-size:11px; line-height:1.4; color:#8b7188; }
-      .ex-row .favorite-button { width:42px; height:46px; padding:0; border:1px solid transparent; border-radius:12px; background:transparent; color:var(--prism-rose); font:inherit; font-size:27px; line-height:1; cursor:pointer; }
+      .ex-row .favorite-button { justify-self:center; }
       .search-filters { display:flex; justify-content:flex-start; align-items:center; gap:8px; margin:10px 0 6px; }
       .search-filter-button { min-height:40px; width:auto; padding:7px 12px; border:1px solid var(--line); border-radius:999px; background:#fff; color:var(--ink); font:inherit; font-size:14px; font-weight:800; cursor:pointer; }
       .search-filter-button.active { color:#8b4878; background:#faedf5; border-color:#dfbdd1; }
@@ -1562,17 +1203,15 @@
       .category-filter-option:first-child { grid-column:1/-1; }
       .category-filter-option:has(input:checked) { background:#eee6f2; color:#683d72; }
       .category-filter-option input { width:19px; height:19px; flex:none; accent-color:#8c5c95; }
-      .tickets-switch { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:0 0 14px; padding:5px; border-radius:14px; background:var(--prism-blue); }
+      .tickets-switch { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:0 0 14px; padding:5px; border-radius:14px; background:#eceee8; }
       .tickets-view-button { min-height:48px; border:0; border-radius:10px; background:transparent; color:#61695f; font:inherit; font-weight:900; }
       .tickets-view-button.active { background:#fff; color:var(--green); box-shadow:0 2px 8px #18211712; }
       .ticket-view[hidden] { display:none; }
       .ticket-selection { margin:12px 0; }
       .ticket-loader { display:inline-block; width:18px; height:18px; margin-right:8px; border:3px solid #ffffff66; border-top-color:#fff; border-radius:50%; vertical-align:-4px; animation:ticket-spin .7s linear infinite; }
       @keyframes ticket-spin { to { transform:rotate(360deg); } }
-      .organization-detail { margin-top:6px; }
-      .organization-detail-title { display:flex; align-items:center; gap:10px; margin:15px 0 6px; }
+      .organization-detail-title { display:grid; grid-template-columns:minmax(0,1fr) 48px; align-items:center; gap:10px; margin:15px 0 6px; }
       .organization-detail-title h2 { min-width:0; flex:1; margin:0; font-size:21px; overflow-wrap:anywhere; }
-      .organization-detail-title .favorite-button { width:48px; height:48px; border:0; background:transparent; color:var(--prism-rose); font-size:27px; }
       .organization-description { margin:8px 0 14px; font-size:15px; line-height:1.75; white-space:pre-line; }
       .organization-detail .map-card { display:block; }
       .ticket-organization-list { display:grid; gap:10px; }
@@ -1591,40 +1230,30 @@
       .cancel-actions button { min-height:48px; flex:1; border:0; border-radius:11px; font:inherit; font-size:15px; font-weight:900; }
       .cancel-actions button { width:auto; }
       .favorite-highlight { animation: favorite-pulse 1.8s ease; }
-      @keyframes favorite-pulse { 0%,100%{box-shadow:none} 25%,70%{box-shadow:0 0 0 4px #d8c5e8,0 0 0 8px #d8c5e844} }
+      @keyframes favorite-pulse { 0%,100%{box-shadow:none} 25%,70%{box-shadow:0 0 0 4px #d8ef72,0 0 0 8px #d8ef7244} }
       .ex-list.has-inline-detail { grid-template-columns: 1fr; }
       .ex-row { display:block; min-width:0; }
-      .ex-row .ex-card { width:100%; min-width:0; min-height:116px; padding:9px; display:grid; grid-template-columns:minmax(0,1fr) 42px; align-items:center; gap:5px; }
       .ex-card-main { min-width:0; width:100%; padding:0; border:0; background:transparent; color:inherit; font:inherit; display:grid; grid-template-columns:minmax(66px,.85fr) minmax(0,2fr); align-items:center; gap:10px; text-align:left; cursor:pointer; }
-      .ex-row .ex-icon { width:100%; aspect-ratio:1; height:auto; min-height:0; border-radius:12px; overflow:hidden; }
-      .organization-image-placeholder { display:grid; place-items:center; width:100%; height:100%; min-height:0; padding:7px; background:linear-gradient(145deg,var(--prism-blue),var(--prism-pink)); color:#655775; text-align:center; font-size:12px; font-weight:800; }
-      .ex-row .ex-icon img { display:block; width:100%; height:100%; min-height:0; aspect-ratio:1; object-fit:cover; border-radius:12px; }
-      .ex-info { min-width:0; }
+      .organization-photo-frame { width:100%; aspect-ratio:1; height:auto; min-width:0; min-height:0; overflow:hidden; border-radius:12px; }
+      .organization-image-placeholder { display:grid; place-items:center; width:100%; height:100%; min-height:0; padding:7px; background:linear-gradient(145deg,#eee8f3,#d9e8fa); color:var(--ink); text-align:center; font-size:12px; font-weight:800; }
+      .organization-photo-frame img { display:block; width:100%; height:100%; object-fit:cover; border-radius:12px; }
       .ex-row .ex-title { font-size:15px; line-height:1.4; overflow-wrap:anywhere; }
       .ex-row .ex-desc { display:-webkit-box; margin-top:5px; overflow:hidden; -webkit-box-orient:vertical; -webkit-line-clamp:2; font-size:12px; line-height:1.5; color:var(--muted); }
-      .ex-tags { display:block; margin-top:5px; font-size:11px; line-height:1.4; color:#675b75; }
-      .ex-row .favorite-button { justify-self:center; }
+      .ex-tags { display:block; margin-top:5px; font-size:11px; line-height:1.4; color:#8b7188; }
       .ex-card-main:focus-visible, .favorite-button:focus-visible { outline:3px solid #ad8bc5; outline-offset:2px; }
-      .organization-detail-title { display:grid; grid-template-columns:minmax(0,1fr) 48px; gap:10px; }
-      .organization-detail-photo { grid-column:1/-1; width:100%; aspect-ratio:16/9; overflow:hidden; border-radius:15px; background:linear-gradient(145deg,var(--prism-blue),var(--prism-pink)); }
+      .organization-detail-photo { grid-column:1/-1; width:100%; aspect-ratio:16/9; overflow:hidden; border-radius:15px; background:linear-gradient(145deg,#eee8f3,#d9e8fa); }
       .organization-detail-photo img { display:block; width:100%; height:100%; object-fit:cover; }
       .organization-detail-photo .organization-image-placeholder { height:100%; font-size:14px; }
-      .favorite-button { appearance:none; color:var(--prism-rose); font-family:inherit; }
-      .favorite-button.is-favorite { color:#a13e68 !important; background:var(--prism-pink); }
-      .category-filter-option { border:1px solid var(--line); background:#fff; color:var(--ink); }
-      .category-filter-option:has(input:checked) { background:var(--prism-blue); color:#40334f; border-color:#b9a6ce; }
-      .category-filter-option input { accent-color:var(--green); }
+      .favorite-button { appearance:none; display:grid; place-items:center; width:46px; height:46px; padding:0; border:1px solid transparent; border-radius:12px; background:transparent; color:#C76B91; font-family:inherit; font-size:27px; line-height:1; text-align:center; cursor:pointer; }
       .target-choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
-      .target-option { display:flex; align-items:center; gap:8px; min-height:44px; padding:7px 9px; border:1px solid var(--line); border-radius:10px; background:#fff; color:var(--ink); font-size:13px; font-weight:700; cursor:pointer; }
-      .target-option:has(input:checked) { background:var(--prism-blue); color:#40334f; border-color:#b9a6ce; }
-      .target-option input { width:19px; height:19px; flex:none; accent-color:var(--green); }
-      .search-filter-button, .planning-choice, .tickets-view-button, .tab { color:var(--ink); }
-      .search-filter-button.active { color:#633c67; background:var(--prism-pink); border-color:#dfbdd1; }
-      .tab.active, .planning-choice.active, .tickets-view-button.active { color:var(--green); }
+      .target-option { display:flex; align-items:center; gap:8px; min-height:44px; padding:7px 9px; border-radius:10px; background:#f5f5f1; color:var(--ink); font-size:13px; font-weight:700; cursor:pointer; }
+      .target-option:has(input:checked) { background:#eee6f2; color:#683d72; }
+      .target-option input { width:19px; height:19px; flex:none; accent-color:#8c5c95; }
       .organization-detail { grid-column:1/-1; width:100%; margin:6px 0 14px; padding:14px; border:1px solid var(--line); border-radius:16px; background:#ffffffed; box-shadow:var(--shadow); }
-      .event-dialog-actions #eventFavoriteButton { color:var(--prism-rose); }
+      .favorite-mark { display:inline-grid; place-items:center; width:46px; height:46px; color:#C76B91; font-size:27px; line-height:1; vertical-align:middle; }
+      #favoritesOnlyToggle { display:inline-flex; align-items:center; gap:4px; min-height:46px; padding:0 12px; }
       .target-option:first-child { grid-column:auto; }
-      @media(max-width:380px){ .ex-row .ex-card { grid-template-columns:minmax(0,1fr) 38px; gap:3px; padding:7px; } .ex-card-main { grid-template-columns:minmax(58px,.8fr) minmax(0,2fr); gap:7px; } .ex-row .favorite-button{width:38px;} }
+      @media(max-width:380px){ .ex-card { grid-template-columns:minmax(0,1fr) 50px; gap:3px; padding:7px; } .ex-card-main { grid-template-columns:minmax(58px,.8fr) minmax(0,2fr); gap:7px; } }
       .cancel-confirm { background:#9c3d32; color:white; }
       @media(max-width:360px){ .tab{font-size:10px}.ticket-org-meta{font-size:13px}.organization-detail-title h2{font-size:18px} }
       @media(min-width:700px){ .app{max-width:850px}.ex-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))} }
@@ -1690,7 +1319,7 @@
           </div>
           <div class="search-filters">
             <button id="categoryFilterToggle" class="search-filter-button" type="button" aria-expanded="false">絞り込む <span id="categoryFilterArrow" aria-hidden="true">⌄</span></button>
-            <button id="favoritesOnlyToggle" class="search-filter-button" type="button" aria-pressed="false">♡ お気に入り</button>
+            <button id="favoritesOnlyToggle" class="search-filter-button" type="button" aria-pressed="false"><span class="favorite-mark" aria-hidden="true">♡</span><span>お気に入り</span></button>
           </div>
           <div id="categoryFilterPanel" class="category-filter-panel" hidden>
             <div class="category-filter-grid" id="categoryFilterGrid" role="group" aria-label="カテゴリで絞り込む"></div>
@@ -1700,8 +1329,7 @@
           </div>
           <div id="organizationDetailMount" hidden></div>
           <section class="organization-detail" id="organizationDetail" hidden>
-            <button type="button" class="back-days" id="backToOrganizationList">‹ 団体一覧に戻る</button>
-            <div class="organization-detail-title"><div id="detailIcon" class="organization-detail-photo"></div><h2 id="detailName"></h2><button type="button" class="favorite-button" id="detailFavorite" aria-label="お気に入り" aria-pressed="false">♡</button></div>
+            <div class="organization-detail-title"><div id="detailPhoto" class="organization-detail-photo"></div><h2 id="detailName"></h2><button type="button" class="favorite-button" id="detailFavorite" aria-label="お気に入り" aria-pressed="false">♡</button></div>
             <p id="detailDescription" class="organization-description"></p>
             <div id="mapSlot">
             <div class="map-card" id="mapCard">
@@ -1917,7 +1545,6 @@
             building: "東館",
             floor: 3,
           },
-          icon: "👻",
           map: {
             x: 30,
             y: 39,
@@ -1937,7 +1564,6 @@
             floor: 2,
             classroom: "A",
           },
-          icon: "🎨",
           map: {
             x: 39,
             y: 63,
@@ -1957,7 +1583,6 @@
             floor: 2,
             classroom: "B",
           },
-          icon: "🍵",
           map: {
             x: 69,
             y: 42,
@@ -1975,7 +1600,6 @@
           location: {
             building: "化学AB",
           },
-          icon: "🧪",
           map: {
             x: 61,
             y: 68,
@@ -1994,7 +1618,6 @@
           location: {
             building: "物理AB",
           },
-          icon: "⚙️",
           map: {
             x: 54,
             y: 72,
@@ -2013,7 +1636,6 @@
             building: "東館",
             floor: 2,
           },
-          icon: "📸",
           map: {
             x: 29,
             y: 55,
@@ -2033,7 +1655,6 @@
             floor: 1,
             classroom: "C",
           },
-          icon: "🍰",
           map: {
             x: 75,
             y: 60,
@@ -2051,7 +1672,6 @@
           location: {
             building: "講堂",
           },
-          icon: "🎸",
           map: {
             x: 82,
             y: 46,
@@ -2071,7 +1691,6 @@
             floor: 2,
             classroom: "D",
           },
-          icon: "📚",
           map: {
             x: 57,
             y: 48,
@@ -2091,7 +1710,6 @@
             building: "東館",
             floor: 4,
           },
-          icon: "🔭",
           map: {
             x: 42,
             y: 39,
@@ -2110,7 +1728,6 @@
           location: {
             building: "大体育館",
           },
-          icon: "🏀",
           map: {
             x: 48,
             y: 55,
@@ -2129,7 +1746,6 @@
           location: {
             building: "講堂",
           },
-          icon: "🎤",
           map: {
             x: 82,
             y: 46,
@@ -2147,7 +1763,6 @@
           location: {
             building: "大体育館",
           },
-          icon: "🎺",
           map: {
             x: 80,
             y: 48,
@@ -2165,7 +1780,6 @@
           location: {
             building: "講堂",
           },
-          icon: "💃",
           map: {
             x: 80,
             y: 46,
@@ -2183,7 +1797,6 @@
           location: {
             building: "大体育館",
           },
-          icon: "🎭",
           map: {
             x: 80,
             y: 48,
@@ -2201,7 +1814,6 @@
           location: {
             building: "小体育館",
           },
-          icon: "🏓",
           map: {
             x: 46,
             y: 56,
@@ -2222,7 +1834,6 @@
             floor: 3,
             classroom: "B",
           },
-          icon: "🎙️",
           map: {
             x: 48,
             y: 60,
@@ -2240,7 +1851,6 @@
           location: {
             building: "マグノリアホール",
           },
-          icon: "🖌️",
           map: {
             x: 57,
             y: 48,
@@ -2770,20 +2380,24 @@ document.getElementById("prevBtn").addEventListener("click", () => {
       function ticketOrgConfig(orgId) { return ticketCatalog?.organizations?.find((x) => x.organizationId === orgId) || null; }
       function currentSessionFor(orgId) { return ticketOrgConfig(orgId)?.sessions?.find((s) => s.available) || null; }
       function saveFavorites() { localStorage.setItem(FAVORITES_KEY, JSON.stringify([...favoriteIds])); renderFavoriteList(); }
+      function favoriteGlyph(orgId) { return favoriteIds.has(orgId) ? "♥" : "♡"; }
+      function syncFavoriteButton(button, orgId) {
+        const isFavorite = favoriteIds.has(orgId);
+        button.textContent = favoriteGlyph(orgId);
+        button.classList.toggle("is-favorite", isFavorite);
+        button.setAttribute("aria-pressed", String(isFavorite));
+        button.setAttribute("aria-label", `お気に入り${isFavorite ? "解除" : "追加"}`);
+      }
       function toggleFavorite(orgId) {
         favoriteIds.has(orgId) ? favoriteIds.delete(orgId) : favoriteIds.add(orgId);
         saveFavorites(); renderOrganizationList($("#exSearch").value);
         const detail = selectedOrganization?.id === orgId;
-        if (detail) {
-          $("#detailFavorite").textContent = "♡";
-          $("#detailFavorite").classList.toggle("is-favorite", favoriteIds.has(orgId));
-          $("#detailFavorite").setAttribute("aria-pressed", String(favoriteIds.has(orgId)));
-        }
+        if (detail) syncFavoriteButton($("#detailFavorite"), orgId);
       }
       function renderFavoriteList() {
         const root = $("#favoriteList"); if (!root) return;
         const items = organizations.filter((x) => favoriteIds.has(x.id));
-        root.innerHTML = items.length ? items.map((x) => `<button class="favorite-entry" data-favorite-id="${x.id}">♡ ${escapeHtml(x.name)}<br><small>${escapeHtml(formatOrganizationLocation(x))}</small></button>`).join("") : '<p class="mypage-empty">お気に入りはまだありません。団体一覧の♡から追加できます。</p>';
+        root.innerHTML = items.length ? items.map((x) => `<button class="favorite-entry" data-favorite-id="${x.id}"><span class="favorite-mark" aria-hidden="true">♥</span>${escapeHtml(x.name)}<br><small>${escapeHtml(formatOrganizationLocation(x))}</small></button>`).join("") : '<p class="mypage-empty">お気に入りはまだありません。団体一覧の♡から追加できます。</p>';
         root.querySelectorAll("[data-favorite-id]").forEach((b) => b.onclick = () => {
           const org = organizationById(b.dataset.favoriteId); if (!org) return;
           selectedOrganizationCategory = ({"文化系クラブ":"展示団体","有志":"展示団体","運動系クラブ":"運動系クラブ","公演団体":"公演","食品販売":"食品販売"})[org.type] || "展示団体";
@@ -3165,7 +2779,7 @@ document.getElementById("prevBtn").addEventListener("click", () => {
         list.innerHTML = items.length
           ? items.map((x) => {
               const media = x.image ? `<img src="${escapeHtml(x.image)}" alt="${escapeHtml(x.name)}の写真" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'organization-image-placeholder',textContent:'写真未登録'}))">` : '<span class="organization-image-placeholder">写真未登録</span>';
-              return `<div class="ex-row"><div class="ex-card ${selectedOrganization?.id === x.id ? "selected" : ""}" data-id="${x.id}"><button class="ex-card-main" type="button" data-id="${x.id}" aria-expanded="${keepDetailOpen && selectedOrganization?.id === x.id}"><span class="ex-icon">${media}</span><span class="ex-info"><span class="ex-title">${escapeHtml(x.name)}</span><span class="ex-desc">${escapeHtml(x.listDescription || "説明は登録されていません。")}</span><span class="ex-tags">${organizationTags(x).map(escapeHtml).join(" · ")}</span></span></button><button class="favorite-button ${favoriteIds.has(x.id) ? "is-favorite" : ""}" type="button" aria-label="お気に入り${favoriteIds.has(x.id) ? "解除" : "追加"}" aria-pressed="${favoriteIds.has(x.id)}" data-favorite-toggle="${x.id}">♡</button></div></div>`;
+              return `<div class="ex-row"><div class="ex-card ${selectedOrganization?.id === x.id ? "selected" : ""}" data-id="${x.id}"><button class="ex-card-main" type="button" data-id="${x.id}" aria-expanded="${keepDetailOpen && selectedOrganization?.id === x.id}"><span class="organization-photo-frame">${media}</span><span class="ex-info"><span class="ex-title">${escapeHtml(x.name)}</span><span class="ex-desc">${escapeHtml(x.listDescription || "説明は登録されていません。")}</span><span class="ex-tags">${organizationTags(x).map(escapeHtml).join(" · ")}</span></span></button><button class="favorite-button ${favoriteIds.has(x.id) ? "is-favorite" : ""}" type="button" aria-label="お気に入り${favoriteIds.has(x.id) ? "解除" : "追加"}" aria-pressed="${favoriteIds.has(x.id)}" data-favorite-toggle="${x.id}">${favoriteGlyph(x.id)}</button></div></div>`;
             }).join("")
           : '<div class="empty">該当する展示団体はありません</div>';
         list
@@ -3192,7 +2806,7 @@ document.getElementById("prevBtn").addEventListener("click", () => {
       function openOrganizationDetail(item) {
         if (!item) return;
         selectedOrganization = item;
-        const photo = $("#detailIcon");
+        const photo = $("#detailPhoto");
         photo.replaceChildren();
         if (item.image) {
           const image = document.createElement("img");
@@ -3208,9 +2822,7 @@ document.getElementById("prevBtn").addEventListener("click", () => {
         }
         $("#detailName").textContent = item.name;
         $("#detailDescription").textContent = item.listDescription || "説明は登録されていません。";
-        $("#detailFavorite").textContent = "♡";
-        $("#detailFavorite").classList.toggle("is-favorite", favoriteIds.has(item.id));
-        $("#detailFavorite").setAttribute("aria-pressed", String(favoriteIds.has(item.id)));
+        syncFavoriteButton($("#detailFavorite"), item.id);
         $("#mapCard").classList.add("visible");
         $("#mapLocation").textContent = formatOrganizationLocation(item);
         renderCampusMap(item);
@@ -3287,9 +2899,7 @@ document.getElementById("prevBtn").addEventListener("click", () => {
                     '<div class="suggestion" data-id="' +
                     x.id +
                     '">' +
-                    (x.icon || "📍") +
-                    "　" +
-                    x.name +
+                    escapeHtml(x.name) +
                     "</div>",
                 )
                 .join("")
@@ -3489,10 +3099,8 @@ document.getElementById("prevBtn").addEventListener("click", () => {
         body.appendChild(p);
         const favoriteButton = $("#eventFavoriteButton");
         favoriteButton.hidden = !o;
-        favoriteButton.textContent = "♡";
-        favoriteButton.classList.toggle("is-favorite", Boolean(o && favoriteIds.has(o.id)));
-        favoriteButton.setAttribute("aria-pressed", String(Boolean(o && favoriteIds.has(o.id))));
-        favoriteButton.onclick = () => { if (o) { toggleFavorite(o.id); favoriteButton.textContent = "♡"; favoriteButton.classList.toggle("is-favorite", favoriteIds.has(o.id)); favoriteButton.setAttribute("aria-pressed", String(favoriteIds.has(o.id))); } };
+        if (o) syncFavoriteButton(favoriteButton, o.id);
+        favoriteButton.onclick = () => { if (o) { toggleFavorite(o.id); syncFavoriteButton(favoriteButton, o.id); } };
         $("#eventDialog").showModal();
       }
       $("#closeEventDialog").addEventListener("click", () =>
@@ -3569,13 +3177,13 @@ document.getElementById("prevBtn").addEventListener("click", () => {
             const left = (e._start-first)*pxPerMinute, width = Math.max(8,(e._end-e._start)*pxPerMinute);
             return `<button class="timeline-event ${ownsTicket ? "ticket-booked" : ""}" data-event-index="${e._eventIndex}" type="button" style="left:${left}px;width:${width}px;top:${8+lane*47}px" title="${title}｜${clockLabel(e._start)}〜${clockLabel(e._end)}"><strong>${title}</strong><span>${clockLabel(e._start)}〜${clockLabel(e._end)}</span></button>`;
           }).join("");
-          const rowHeight = Math.max(78, 16 + laneEnds.length*47);
+          const rowHeight = Math.max(78, 78 + Math.max(0, laneEnds.length - 1) * 47);
           let label = targetLabel(target);
           if (selectedCategory === "部活" || selectedCategory === "有志") {
             const desc = Array.from(descriptionForTarget(target)).slice(0,10).join("");
             label = `${label}<br><small>${desc}</small>`;
           }
-          return `<div class="timeline-row" style="min-height:${rowHeight}px"><div class="timeline-name">${label}</div><div class="timeline-track" style="width:${range*pxPerMinute}px;min-height:${rowHeight}px;--half-hour:${30*pxPerMinute}px">${cards}</div></div>`;
+          return `<div class="timeline-row" style="height:${rowHeight}px"><div class="timeline-name">${label}</div><div class="timeline-track" style="height:${rowHeight}px;width:${range*pxPerMinute}px;--half-hour:${30*pxPerMinute}px">${cards}</div></div>`;
         }).join("");
         const targetHeader = selectedCategory === "公演" || selectedCategory === "試合" ? "会場" : "団体";
         let html = `<div class="timeline-scroll"><div class="timeline-canvas"><div class="timeline-ruler"><div class="timeline-name">${targetHeader}</div><div class="timeline-ruler-track" style="width:${range*pxPerMinute}px">${ruler}</div></div>${rowsHtml}</div></div>`;
@@ -3680,7 +3288,6 @@ document.getElementById("prevBtn").addEventListener("click", () => {
         document.querySelectorAll(".planning-view").forEach((p) => p.classList.toggle("active", p.id === "planning-" + view));
       }
       document.querySelectorAll(".planning-choice").forEach((button) => button.addEventListener("click", () => setPlanningView(button.dataset.planningView)));
-      $("#backToOrganizationList").addEventListener("click", closeOrganizationDetail);
       $("#detailFavorite").addEventListener("click", () => { if (selectedOrganization) toggleFavorite(selectedOrganization.id); });
       document
         .querySelectorAll(".tab")
@@ -3707,7 +3314,7 @@ document.getElementById("prevBtn").addEventListener("click", () => {
         favoritesOnly = !favoritesOnly;
         $("#favoritesOnlyToggle").classList.toggle("active", favoritesOnly);
         $("#favoritesOnlyToggle").setAttribute("aria-pressed", String(favoritesOnly));
-        $("#favoritesOnlyToggle").textContent = "♡ お気に入り";
+        $("#favoritesOnlyToggle .favorite-mark").textContent = favoritesOnly ? "♥" : "♡";
         renderOrganizationList($("#exSearch").value);
       });
       $("#mapDirections").addEventListener("click", () => {
