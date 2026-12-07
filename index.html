@@ -62,7 +62,7 @@
         inset: 0;
         z-index: -1;
         pointer-events: none;
-        background: url("images/background.png") center top / cover no-repeat;
+        background: url("images/background.webp") center top / cover no-repeat;
       }
 
       .app {
@@ -464,7 +464,7 @@
         width: 100%;
       }
       .event-dialog-actions:has(#eventFavoriteButton) { display:flex; align-items:center; gap:8px; }
-      .event-dialog-actions #eventFavoriteButton { flex:none; }
+      .event-dialog-actions #eventFavoriteButton { flex:none; width:40px; height:40px; font-size:21px; }
       .event-dialog-actions #eventRouteButton { width:auto; flex:1; }
       .time-group-name,
       .time-group-short {
@@ -821,32 +821,40 @@
         cursor: pointer;
       }
 
-      .category-tabs {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 5px;
-        padding: 5px;
-        background: #e9ebe4;
-        border-radius: 13px;
+      .category-tabs,
+      .detail-map-tabs {
+        display: flex;
+        gap: 0;
         margin-bottom: 12px;
+        padding: 0;
+        border-bottom: 1px solid var(--line);
+        overflow-x: auto;
+        scrollbar-width: none;
       }
-
-      .category-tab {
+      .detail-map-tabs[hidden] { display:none; }
+      .category-tab,
+      .detail-map-tab {
+        flex: 1 0 auto;
+        min-width: 0;
+        min-height: 44px;
+        padding: 10px 9px 8px;
         border: 0;
+        border-bottom: 3px solid transparent;
+        border-radius: 0;
         background: transparent;
-        border-radius: 9px;
-        padding: 10px 3px;
-        color: #747a71;
+        color: var(--muted);
         font-family: inherit;
-        font-size: 11px;
+        font-size: 13px;
         font-weight: 800;
+        white-space: nowrap;
         cursor: pointer;
       }
-
-      .category-tab.active {
-        background: #fff;
+      .category-tab.active,
+      .detail-map-tab.active {
+        border-bottom-color: var(--green);
+        background: transparent;
         color: var(--green);
-        box-shadow: 0 2px 8px #18211712;
+        box-shadow: none;
       }
 
       .target-panel {
@@ -1241,9 +1249,9 @@
       .ex-row .ex-desc { display:-webkit-box; margin-top:5px; overflow:hidden; -webkit-box-orient:vertical; -webkit-line-clamp:2; font-size:12px; line-height:1.5; color:var(--muted); }
       .ex-tags { display:block; margin-top:5px; font-size:11px; line-height:1.4; color:#8b7188; }
       .ex-card-main:focus-visible, .favorite-button:focus-visible { outline:3px solid #ad8bc5; outline-offset:2px; }
-      .organization-detail-photo { grid-column:1/-1; width:100%; aspect-ratio:16/9; overflow:hidden; border-radius:15px; background:linear-gradient(145deg,#eee8f3,#d9e8fa); }
-      .organization-detail-photo img { display:block; width:100%; height:100%; object-fit:cover; }
-      .organization-detail-photo .organization-image-placeholder { height:100%; font-size:14px; }
+      .detail-performances { display:grid; gap:7px; margin:0 0 14px; }
+      .detail-performance-row { padding:9px 11px; border-radius:10px; background:#f5f5f1; color:var(--ink); font-size:13px; font-weight:700; line-height:1.55; }
+      .map-location-notice { color:var(--muted); font-size:11px; }
       .favorite-button { appearance:none; display:grid; place-items:center; width:46px; height:46px; padding:0; border:1px solid transparent; border-radius:12px; background:transparent; color:#C76B91; font-family:inherit; font-size:27px; line-height:1; text-align:center; cursor:pointer; }
       .target-choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
       .target-option { display:flex; align-items:center; gap:8px; min-height:44px; padding:7px 9px; border-radius:10px; background:#f5f5f1; color:var(--ink); font-size:13px; font-weight:700; cursor:pointer; }
@@ -1264,7 +1272,7 @@
     <main class="app">
       <header class="site-header">
         <div class="logo">
-          <img src="images/jg-logo.png" alt="女子学院">
+          <img src="images/jg-logo.webp" alt="女子学院">
         </div>
         <div class="festival-theme">
           PRISM
@@ -1329,8 +1337,9 @@
           </div>
           <div id="organizationDetailMount" hidden></div>
           <section class="organization-detail" id="organizationDetail" hidden>
-            <div class="organization-detail-title"><div id="detailPhoto" class="organization-detail-photo"></div><h2 id="detailName"></h2><button type="button" class="favorite-button" id="detailFavorite" aria-label="お気に入り" aria-pressed="false">♡</button></div>
+            <div class="organization-detail-title"><h2 id="detailName"></h2><button type="button" class="favorite-button" id="detailFavorite" aria-label="お気に入り" aria-pressed="false">♡</button></div>
             <p id="detailDescription" class="organization-description"></p>
+            <div id="detailPerformances" class="detail-performances" hidden></div>
             <div id="mapSlot">
             <div class="map-card" id="mapCard">
               <div class="map-top">
@@ -1338,6 +1347,7 @@
                   >📍<span id="mapLocation">団体を選択してください</span></span
                 >
               </div>
+              <div id="detailMapTabs" class="detail-map-tabs" role="tablist" aria-label="地図の場所" hidden></div>
               <div
                 class="map-art"
                 id="mapArt"
@@ -1345,6 +1355,7 @@
                 aria-label="校内マップ"
               ></div>
               <div class="map-bottom">
+                <span class="map-location-notice" id="mapLocationNotice" hidden>位置マーカーは未登録です</span>
                 <button
                   class="map-directions-button"
                   id="mapDirections"
@@ -1448,7 +1459,6 @@
           </div>
           <div id="myTicketsView" class="ticket-view" hidden>
             <div class="mypage-card"><h3>取得済み整理券</h3><div id="myTickets"><p class="mypage-empty">確認中です。</p></div></div>
-            <div class="mypage-card"><h3>マイスケジュール</h3><div id="mySchedule"><p class="mypage-empty">有効な整理券はありません。</p></div></div>
           </div>
         </section>
         <section class="panel" id="panel-timetable">
@@ -1477,11 +1487,11 @@
               <button id="backToDays" class="back-days">日程選択に戻る</button>
             </div>
             <div class="category-tabs" role="tablist" aria-label="予定カテゴリ">
-              <button class="category-tab active" data-category="公演">
+              <button class="category-tab active" role="tab" aria-selected="true" data-category="公演">
                 公演</button
-              ><button class="category-tab" data-category="試合">試合</button
-              ><button class="category-tab" data-category="部活">部活</button
-              ><button class="category-tab" data-category="有志">有志</button>
+              ><button class="category-tab" role="tab" aria-selected="false" data-category="試合">試合</button
+              ><button class="category-tab" role="tab" aria-selected="false" data-category="部活">部活</button
+              ><button class="category-tab" role="tab" aria-selected="false" data-category="有志">有志</button>
             </div>
             <details class="target-panel" id="targetPanel">
               <summary id="targetSummary">
@@ -1534,46 +1544,282 @@
       // Canonical organization records and separate schedule-entry records.
       const organizations = [
         {
-          id: "class3a",
-          name: "3年A組 おばけ屋敷",
-          type: "文化系クラブ",
-          categories: ["文化系クラブ", "体験・ゲーム", "演劇"],
-          hasTimetable: false,
-          listDescription: "本気でこわい？教室まるごと肝だめし",
-          timetableDescription: "",
+          id: "brassband",
+          name: "吹奏楽班",
+          categories: ["文化系クラブ", "音楽系", "パフォーマンス"],
+          hasTimetable: true,
+          listDescription: "最高のハーモニー",
+          timetableDescription: "ぜひ聞きに来いよ",
           location: {
-            building: "東館",
-            floor: 3,
+            building: "講堂"
           },
-          map: {
-            x: 30,
-            y: 39,
-          },
-          sample: true,
+          mapLocations: [
+            { label: "講堂", location: { building: "講堂" } },
+            { label: "屋上庭園", location: { building: "屋上庭園" } },
+          ],
         },
         {
-          id: "artclub",
-          name: "美術部 アートギャラリー",
-          type: "文化系クラブ",
-          categories: ["文化系クラブ", "その他"],
-          hasTimetable: false,
-          listDescription: "一年間の作品を展示しています",
+          id: "mandolin",
+          name: "マンドリンギター班",
+          categories: ["文化系クラブ", "音楽系", "パフォーマンス"],
+          hasTimetable: true,
+          listDescription: "マンギーマンギー",
+          timetableDescription: "きけっつーんだよ！",
+          location: {
+            building: "講堂"
+          },
+          mapLocations: [
+            { label: "講堂", location: { building: "講堂" } },
+            { label: "屋上庭園", location: { building: "屋上庭園" } },
+          ],
+        },
+        {
+          id: "choir",
+          name: "聖歌隊",
+          categories: ["文化系クラブ", "音楽系", "パフォーマンス"],
+          hasTimetable: true,
+          listDescription: "はーれろや",
+          timetableDescription: "きけっつーんだよ！",
+          location: {
+            building: "講堂"
+          },
+        },
+        {
+          id: "ess",
+          name: "ESS班",
+          categories: ["文化系クラブ", "演劇", "パフォーマンス"],
+          hasTimetable: true,
+          listDescription: "えっさっさー",
+          timetableDescription: "ほいさっさー",
+          location: {
+            building: "講堂"
+          },
+        },
+        {
+          id: "theater",
+          name: "演劇班",
+          categories: ["文化系クラブ", "演劇"],
+          hasTimetable: true,
+          listDescription: "演劇します",
+          timetableDescription: "見てちょ",
+          location: { building: "講堂" },
+          mapLocations: [
+            { label: "講堂", location: { building: "講堂" } },
+            { label: "屋上庭園", location: { building: "屋上庭園" } },
+          ],
+        },
+        {
+          id: "dance",
+          name: "ダンス班",
+          categories: ["文化系クラブ", "運動系クラブ", "パフォーマンス"],
+          hasTimetable: true,
+          listDescription: "踊ります",
+          timetableDescription: "見ろよ",
+          location: {
+            building: "講堂"
+          },
+        },
+        {
+          id: "orchestral",
+          name: "管弦楽班",
+          categories: ["文化系クラブ", "音楽系"],
+          hasTimetable: true,
+          listDescription: "",
+          timetableDescription: "きけっつーんだよ！",
+          location: {
+            building: "講堂"
+          },
+        },
+        {
+          id: "band",
+          name: "軽音楽班",
+          categories: ["文化系クラブ", "音楽系"],
+          hasTimetable: true,
+          listDescription: "軽くない音楽作ります",
+          timetableDescription: "ケイケイオー",
+          location: {
+            building: "屋上庭園"
+          },
+        },
+        {
+          id: "a",
+          name: "リングリング",
+          categories: ["演劇"],
+          hasTimetable: true,
+          listDescription: "",
           timetableDescription: "",
           location: {
-            building: "北館",
-            floor: 2,
-            classroom: "A",
+            building: "小講堂"
           },
-          map: {
-            x: 39,
-            y: 63,
+        },
+        {
+          id: "b",
+          name: "はじっこぐらし",
+          categories: ["演劇"],
+          hasTimetable: true,
+          listDescription: "",
+          timetableDescription: "",
+          location: {
+            building: "小講堂"
           },
-          sample: true,
+        },
+        {
+          id: "c",
+          name: "clair ensenble",
+          categories: ["音楽系"],
+          hasTimetable: true,
+          listDescription: "",
+          timetableDescription: "",
+          location: {
+            building: "小講堂"
+          },
+        },
+        {
+          id: "d",
+          name: "ｊ１D",
+          categories: ["演劇"],
+          hasTimetable: true,
+          listDescription: "",
+          timetableDescription: "",
+          location: {
+            building: "小講堂"
+          },
+        },
+        {
+          id: "e",
+          name: "white",
+          categories: ["音楽系"],
+          hasTimetable: true,
+          listDescription: "",
+          timetableDescription: "",
+          location: {
+            building: "小講堂"
+          },
+        },
+        {
+          id: "f",
+          name: "flare",
+          categories: ["音楽系"],
+          hasTimetable: true,
+          listDescription: "",
+          timetableDescription: "",
+          location: {
+            building: "小講堂"
+          },
+        },
+        {
+          id: "g",
+          name: "盗楽行",
+          categories: ["演劇"],
+          hasTimetable: true,
+          listDescription: "",
+          timetableDescription: "",
+          location: {
+            building: "小講堂"
+          },
+        },
+        {
+          id: "h",
+          name: "parade",
+          categories: ["音楽系"],
+          hasTimetable: true,
+          listDescription: "",
+          timetableDescription: "",
+          location: {
+            building: "小講堂"
+          },
+        },
+        {
+          id: "i",
+          name: "j1b",
+          categories: ["演劇"],
+          hasTimetable: true,
+          listDescription: "",
+          timetableDescription: "",
+          location: {
+            building: "小講堂"
+          },
+        },
+        {
+          id: "j",
+          name: "未来少女",
+          categories: ["パフォーマンス"],
+          hasTimetable: true,
+          listDescription: "",
+          timetableDescription: "",
+          location: {
+            building: "マグノリアホール"
+          },
+        },
+        {
+          id: "k",
+          name: "お気楽bombom",
+          categories: ["音楽系"],
+          hasTimetable: true,
+          listDescription: "",
+          timetableDescription: "",
+          location: {
+            building: "マグノリアホール"
+          },
+        },
+        {
+          id: "l",
+          name: "dahlia",
+          categories: ["パフォーマンス"],
+          hasTimetable: true,
+          listDescription: "",
+          timetableDescription: "",
+          location: {
+            building: "マグノリアホール"
+          },
+        },
+        {
+          id: "m",
+          name: "leaprix",
+          categories: ["パフォーマンス"],
+          hasTimetable: true,
+          listDescription: "",
+          timetableDescription: "",
+          location: {
+            building: "マグノリアホール"
+          },
+        },
+        {
+          id: "n",
+          name: "帝国パステラ",
+          categories: ["音楽系"],
+          hasTimetable: true,
+          listDescription: "",
+          timetableDescription: "",
+          location: {
+            building: "マグノリアホール"
+          },
+        },
+        {
+          id: "o",
+          name: "IRASH",
+          categories: ["パフォーマンス"],
+          hasTimetable: true,
+          listDescription: "",
+          timetableDescription: "",
+          location: {
+            building: "マグノリアホール"
+          },
+        },
+        {
+          id: "p",
+          name: "notbad",
+          categories: ["パフォーマンス"],
+          hasTimetable: true,
+          listDescription: "",
+          timetableDescription: "",
+          location: {
+            building: "マグノリアホール"
+          },
         },
         {
           id: "tea",
           name: "茶道部 お茶会",
-          type: "文化系クラブ",
           categories: ["文化系クラブ", "その他"],
           hasTimetable: false,
           listDescription: "和室でほっと一息、季節のお菓子も",
@@ -1592,7 +1838,6 @@
         {
           id: "science",
           name: "科学部 ふしぎ実験室",
-          type: "文化系クラブ",
           categories: ["文化系クラブ", "体験・ゲーム", "パフォーマンス"],
           hasTimetable: true,
           listDescription: "見てびっくり！参加できる実験ショー",
@@ -1600,16 +1845,11 @@
           location: {
             building: "化学AB",
           },
-          map: {
-            x: 61,
-            y: 68,
-          },
           sample: true,
         },
         {
           id: "physics",
           name: "物理部 実験展示（仮）",
-          type: "文化系クラブ",
           categories: ["文化系クラブ", "体験・ゲーム"],
           hasTimetable: true,
           listDescription: "身近な物理をためす体験展示",
@@ -1618,16 +1858,11 @@
           location: {
             building: "物理AB",
           },
-          map: {
-            x: 54,
-            y: 72,
-          },
           sample: true,
         },
         {
           id: "photo",
           name: "写真部 青春フォトスポット",
-          type: "文化系クラブ",
           categories: ["文化系クラブ", "体験・ゲーム"],
           hasTimetable: false,
           listDescription: "今日の思い出を撮っていこう",
@@ -1645,7 +1880,6 @@
         {
           id: "cafe",
           name: "家庭科部 あおばカフェ",
-          type: "食品販売",
           categories: ["食べ物販売"],
           hasTimetable: false,
           listDescription: "手作りスイーツとドリンク",
@@ -1664,7 +1898,6 @@
         {
           id: "music",
           name: "軽音楽部 ミニライブ",
-          type: "公演団体",
           categories: ["音楽系", "パフォーマンス"],
           hasTimetable: true,
           listDescription: "放課後の熱量をそのままに！",
@@ -1672,16 +1905,11 @@
           location: {
             building: "講堂",
           },
-          map: {
-            x: 82,
-            y: 46,
-          },
           sample: true,
         },
         {
           id: "book",
           name: "図書委員会 古本市",
-          type: "文化系クラブ",
           categories: ["文化系クラブ", "その他"],
           hasTimetable: false,
           listDescription: "お気に入りの一冊に出会えるかも",
@@ -1700,7 +1928,6 @@
         {
           id: "astro",
           name: "天文班 星空展示（仮）",
-          type: "文化系クラブ",
           categories: ["文化系クラブ", "その他"],
           hasTimetable: true,
           listDescription: "星空の見どころを紹介します",
@@ -1719,7 +1946,6 @@
         {
           id: "sportsclub",
           name: "バスケットボール部 体験（仮）",
-          type: "運動系クラブ",
           categories: ["運動系クラブ", "体験・ゲーム"],
           hasTimetable: true,
           listDescription: "シュート体験と部活動紹介",
@@ -1737,7 +1963,6 @@
         {
           id: "volunteerBand",
           name: "有志バンド 公開ステージ（仮）",
-          type: "有志",
           categories: ["その他", "音楽系", "パフォーマンス"],
           hasTimetable: true,
           listDescription: "有志メンバーによる音楽企画",
@@ -1746,16 +1971,11 @@
           location: {
             building: "講堂",
           },
-          map: {
-            x: 82,
-            y: 46,
-          },
           sample: true,
         },
         {
           id: "brass",
           name: "吹奏楽部",
-          type: "公演団体",
           categories: ["音楽系", "パフォーマンス"],
           hasTimetable: true,
           listDescription: "吹奏楽部による演奏をお楽しみください",
@@ -1772,7 +1992,6 @@
         {
           id: "dance",
           name: "ダンス部",
-          type: "公演団体",
           categories: ["パフォーマンス"],
           hasTimetable: true,
           listDescription: "ダンス部のステージパフォーマンス",
@@ -1780,16 +1999,11 @@
           location: {
             building: "講堂",
           },
-          map: {
-            x: 80,
-            y: 46,
-          },
           sample: true,
         },
         {
           id: "drama",
           name: "演劇部",
-          type: "公演団体",
           categories: ["演劇", "パフォーマンス"],
           hasTimetable: true,
           listDescription: "演劇部による舞台公演",
@@ -1806,7 +2020,6 @@
         {
           id: "tabletennis",
           name: "卓球部（仮）",
-          type: "運動系クラブ",
           categories: ["運動系クラブ"],
           hasTimetable: true,
           listDescription: "卓球部の試合を行います",
@@ -1814,16 +2027,11 @@
           location: {
             building: "小体育館",
           },
-          map: {
-            x: 46,
-            y: 56,
-          },
           sample: true,
         },
         {
           id: "rakugo",
           name: "落語研究班（仮）",
-          type: "文化系クラブ",
           categories: ["文化系クラブ", "パフォーマンス"],
           hasTimetable: true,
           listDescription: "落語を気軽にお楽しみください",
@@ -1843,17 +2051,12 @@
         {
           id: "calligraphy",
           name: "書道部（仮）",
-          type: "文化系クラブ",
           categories: ["文化系クラブ", "パフォーマンス"],
           hasTimetable: true,
           listDescription: "書道作品の展示と実演を行います",
           timetableDescription: "【動作確認用】書道部（仮）の発表・企画です。",
           location: {
             building: "マグノリアホール",
-          },
-          map: {
-            x: 57,
-            y: 48,
           },
           sample: true,
         },
@@ -1862,7 +2065,7 @@
         {
           id: "schedule-001",
           organizationId: "brass",
-          kind: "performance",
+          scheduleCategory: "公演",
           day: 1,
           start: "09:00",
           end: "09:40",
@@ -1872,7 +2075,7 @@
         {
           id: "schedule-002",
           organizationId: "dance",
-          kind: "performance",
+          scheduleCategory: "公演",
           day: 1,
           start: "10:00",
           end: "10:45",
@@ -1882,7 +2085,7 @@
         {
           id: "schedule-003",
           organizationId: "drama",
-          kind: "performance",
+          scheduleCategory: "公演",
           day: 1,
           start: "13:00",
           end: "14:00",
@@ -1892,7 +2095,7 @@
         {
           id: "schedule-004",
           organizationId: "music",
-          kind: "performance",
+          scheduleCategory: "公演",
           day: 1,
           start: "15:00",
           end: "16:00",
@@ -1902,7 +2105,7 @@
         {
           id: "schedule-005",
           organizationId: "science",
-          kind: "activity",
+          scheduleCategory: "部活",
           day: 1,
           start: "09:00",
           end: "12:00",
@@ -1912,7 +2115,7 @@
         {
           id: "schedule-006",
           organizationId: "rakugo",
-          kind: "activity",
+          scheduleCategory: "部活",
           day: 1,
           start: "09:00",
           end: "12:00",
@@ -1922,7 +2125,7 @@
         {
           id: "schedule-007",
           organizationId: "astro",
-          kind: "activity",
+          scheduleCategory: "部活",
           day: 1,
           start: "09:20",
           end: "12:00",
@@ -1932,7 +2135,7 @@
         {
           id: "schedule-008",
           organizationId: "calligraphy",
-          kind: "activity",
+          scheduleCategory: "部活",
           day: 1,
           start: "15:00",
           end: "16:00",
@@ -1942,7 +2145,7 @@
         {
           id: "schedule-009",
           organizationId: "volunteerBand",
-          kind: "activity",
+          scheduleCategory: "有志",
           day: 2,
           start: "10:15",
           end: "11:00",
@@ -1952,7 +2155,7 @@
         {
           id: "schedule-010",
           organizationId: "sportsclub",
-          kind: "match",
+          scheduleCategory: "試合",
           day: 2,
           start: "09:05",
           end: "09:50",
@@ -1962,7 +2165,7 @@
         {
           id: "schedule-011",
           organizationId: "tabletennis",
-          kind: "match",
+          scheduleCategory: "試合",
           day: 2,
           start: "10:15",
           end: "11:00",
@@ -1972,7 +2175,7 @@
         {
           id: "schedule-012",
           organizationId: "physics",
-          kind: "activity",
+          scheduleCategory: "部活",
           day: 2,
           start: "09:30",
           end: "11:00",
@@ -1982,7 +2185,7 @@
         {
           id: "schedule-013",
           organizationId: "volunteerBand",
-          kind: "activity",
+          scheduleCategory: "有志",
           day: 2,
           start: "13:05",
           end: "14:00",
@@ -2045,19 +2248,12 @@
         },
       ];
       const CAMPUS_MAP_IMAGES = {
-        east: "images/campus-east.png",
-        other: "images/campus-other.png",
+        east: "images/campus-east.webp",
+        other: "images/campus-other.webp",
       };
       const quickDestinations = [
         ...BUILDING_TYPES,
         { id: "toilet", name: "トイレ" },
-      ];
-      const ORGANIZATION_TYPES = [
-        "文化系クラブ",
-        "運動系クラブ",
-        "食品販売",
-        "公演団体",
-        "有志",
       ];
       const FLOOR_BUILDINGS = ["北館", "南館", "東館"];
       const CLASSROOMS = ["A", "B", "C", "D", "E"];
@@ -2066,15 +2262,15 @@
         const organizationIds = new Set();
         const organizationNames = new Set();
         for (const organization of organizations) {
-          const { id, name, type, location } = organization;
+          const { id, name, location } = organization;
           if (!id || organizationIds.has(id))
             issues.push("団体IDが未設定または重複: " + (id || name));
           if (!name || organizationNames.has(name))
             issues.push("団体名が未設定または重複: " + (name || id));
           organizationIds.add(id);
           organizationNames.add(name);
-          if (!ORGANIZATION_TYPES.includes(type))
-            issues.push("団体種別が不正: " + name);
+          if (!Array.isArray(organization.categories) || !organization.categories.length)
+            issues.push("カテゴリが未設定: " + name);
           if (
             !BUILDING_TYPES.some(
               (building) => building.name === location?.building,
@@ -2090,27 +2286,10 @@
             issues.push("フロア情報が不正: " + name);
           if (
             location?.classroom != null &&
-            (!["北館", "南館"].includes(location.building) ||
+            (!['北館', '南館'].includes(location.building) ||
               !CLASSROOMS.includes(location.classroom))
           )
             issues.push("教室情報が不正: " + name);
-          if (
-            (type === "文化系クラブ" || type === "有志") &&
-            typeof organization.hasTimetable !== "boolean"
-          )
-            issues.push("スケジュール有無が未設定: " + name);
-          if (type === "食品販売" && organization.hasTimetable)
-            issues.push("食品販売にスケジュールが設定されています: " + name);
-        }
-        for (const organization of organizations) {
-          if (
-            ["運動系クラブ", "公演団体"].includes(organization.type) &&
-            !scheduleEntries.some(
-              (entry) => entry.organizationId === organization.id,
-            )
-          ) {
-            issues.push("開催情報が未登録: " + organization.name);
-          }
         }
         const entryIds = new Set();
         for (const entry of scheduleEntries) {
@@ -2126,19 +2305,13 @@
             issues.push("開催情報の団体IDが不明: " + entry.id);
             continue;
           }
-          if (entry.kind === "performance" && organization.type !== "公演団体")
-            issues.push("公演種別と団体種別が不一致: " + entry.id);
-          if (entry.kind === "match" && organization.type !== "運動系クラブ")
-            issues.push("試合種別と団体種別が不一致: " + entry.id);
+          if (!['公演', '試合', '部活', '有志'].includes(entry.scheduleCategory))
+            issues.push("スケジュール分類が不正: " + entry.id);
           if (
-            entry.kind === "activity" &&
-            !(
-              (organization.type === "文化系クラブ" ||
-                organization.type === "有志") &&
-              organization.hasTimetable
-            )
+            ['部活', '有志'].includes(entry.scheduleCategory) &&
+            organization.hasTimetable !== true
           )
-            issues.push("活動予定と団体種別が不一致: " + entry.id);
+            issues.push("タイムテーブル対象の設定がありません: " + entry.id);
           const start = parseClock(entry.start),
             end = parseClock(entry.end);
           if (start == null || end == null || end <= start)
@@ -2247,7 +2420,7 @@
         for (const sample of samples) {
           const figure = document.createElement("figure");
           const image = document.createElement("img");
-          image.src = `images/qr-tests/${sample.number}.svg`;
+          setLazyImage(image, `images/qr-tests/${sample.number}.svg`);
           image.alt = `QRコード ${sample.number}`;
           const caption = document.createElement("figcaption");
           caption.textContent = `${sample.number} · ${sample.name}`;
@@ -2299,13 +2472,22 @@ function displayRoute(startId, destId) {
   const routeStep = document.getElementById("routeStep");
   
   // 画面の更新（1枚目の画像を表示）
-  slideWrap.innerHTML = `<img src="${currentRouteImages[0]}" alt="ルート案内" class="route-img" style="width:100%;">`;
+  renderLegacyRouteImage();
   
   // ステップ数（例: 1 / 3）を更新
   routeStep.textContent = `(1 / ${currentRouteImages.length})`;
   
   // ボタンの有効・無効を切り替え
   updateNavButtons();
+}
+
+function renderLegacyRouteImage() {
+  const image = document.createElement("img");
+  image.alt = "ルート案内";
+  image.className = "route-img";
+  image.style.width = "100%";
+  setLazyImage(image, currentRouteImages[currentSlideIndex]);
+  document.getElementById("slideWrap").replaceChildren(image);
 }
 
 // ==========================================
@@ -2320,7 +2502,7 @@ function updateNavButtons() {
 document.getElementById("nextBtn").addEventListener("click", () => {
   if (currentSlideIndex < currentRouteImages.length - 1) {
     currentSlideIndex++;
-    document.getElementById("slideWrap").innerHTML = `<img src="${currentRouteImages[currentSlideIndex]}" alt="ルート案内" class="route-img" style="width:100%;">`;
+    renderLegacyRouteImage();
     document.getElementById("routeStep").textContent = `(${currentSlideIndex + 1} / ${currentRouteImages.length})`;
     updateNavButtons();
   }
@@ -2330,12 +2512,53 @@ document.getElementById("nextBtn").addEventListener("click", () => {
 document.getElementById("prevBtn").addEventListener("click", () => {
   if (currentSlideIndex > 0) {
     currentSlideIndex--;
-    document.getElementById("slideWrap").innerHTML = `<img src="${currentRouteImages[currentSlideIndex]}" alt="ルート案内" class="route-img" style="width:100%;">`;
+    renderLegacyRouteImage();
     document.getElementById("routeStep").textContent = `(${currentSlideIndex + 1} / ${currentRouteImages.length})`;
     updateNavButtons();
   }
 });
       const $ = (s) => document.querySelector(s);
+      // PNG/JPEGの画像はWebP版を優先し、未配置なら元画像に戻す。
+      function setLazyImage(image, source, onFailure) {
+        const original = String(source || "");
+        const webp = original.replace(/\.(png|jpe?g)$/i, ".webp");
+        let usingFallback = webp === original;
+        image.loading = "lazy";
+        image.decoding = "async";
+        image.onerror = () => {
+          if (!usingFallback) {
+            usingFallback = true;
+            image.src = original;
+          } else {
+            image.onerror = null;
+            onFailure?.();
+          }
+        };
+        const beginLoad = () => { image.src = webp; };
+        if ("IntersectionObserver" in window) {
+          const observer = new IntersectionObserver((entries) => {
+            if (entries.some((entry) => entry.isIntersecting)) {
+              observer.disconnect();
+              beginLoad();
+            }
+          });
+          observer.observe(image);
+        } else {
+          beginLoad();
+        }
+      }
+      function loadLazyImages(root) {
+        root.querySelectorAll("img[data-image-source]").forEach((image) => {
+          const source = image.dataset.imageSource;
+          delete image.dataset.imageSource;
+          setLazyImage(image, source, () => {
+            image.replaceWith(Object.assign(document.createElement("span"), {
+              className: "organization-image-placeholder",
+              textContent: "写真未登録",
+            }));
+          });
+        });
+      }
       // Supabase public settings are intentionally placeholders. Never put the
       // service-role key in this static page.
       const TICKETING_CONFIG = { url: "https://xwkorizzolxclgccpteu.supabase.co", anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh3a29yaXp6b2x4Y2xnY2NwdGV1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM2MjQ5OTAsImV4cCI6MjEwOTIwMDk5MH0.jWWQO9QyzVU6YK4bULTjTLyPfSIWsBSgYcFnoFYwfp0", functionName: "festival-tickets" };
@@ -2400,9 +2623,10 @@ document.getElementById("prevBtn").addEventListener("click", () => {
         root.innerHTML = items.length ? items.map((x) => `<button class="favorite-entry" data-favorite-id="${x.id}"><span class="favorite-mark" aria-hidden="true">♥</span>${escapeHtml(x.name)}<br><small>${escapeHtml(formatOrganizationLocation(x))}</small></button>`).join("") : '<p class="mypage-empty">お気に入りはまだありません。団体一覧の♡から追加できます。</p>';
         root.querySelectorAll("[data-favorite-id]").forEach((b) => b.onclick = () => {
           const org = organizationById(b.dataset.favoriteId); if (!org) return;
-          selectedOrganizationCategory = ({"文化系クラブ":"展示団体","有志":"展示団体","運動系クラブ":"運動系クラブ","公演団体":"公演","食品販売":"食品販売"})[org.type] || "展示団体";
+          selectedOrganizationFilters = new Set(["すべて"]);
+          renderCategoryFilters();
+          updateCategoryFilterLabel();
           $("#exSearch").value = "";
-          document.querySelectorAll(".ex-filter").forEach((filter) => filter.classList.toggle("active", filter.dataset.filter === selectedOrganizationCategory));
           closeOrganizationDetail();
           setTab("planning"); setPlanningView("exhibitions");
           window.setTimeout(() => {
@@ -2476,19 +2700,11 @@ document.getElementById("prevBtn").addEventListener("click", () => {
         root.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }
       function renderMyTickets() {
-        const root = $("#myTickets"), schedule = $("#mySchedule"); if (!root || !schedule) return;
+        const root = $("#myTickets"); if (!root) return;
         const active = myTicketRows.filter((t) => t.status === "active" && t.periodId === ticketCatalog?.period?.id);
         const orgFor = (t) => organizationById(t.organizationId);
         root.innerHTML = active.length ? active.map((t) => `<article class="ticket-card"><strong>${escapeHtml(orgFor(t)?.name || "団体")}</strong><div class="ticket-meta">集合：${formatDateTime(t.gatherAt)}<br>体験：${formatDateTime(t.programStartsAt)}〜${formatDateTime(t.programEndsAt)}<br>集合場所：${escapeHtml(t.meetingPlace)}<br>参加人数：${t.attendeeCount}人${t.notice ? `<br>注意：${escapeHtml(t.notice)}` : ""}</div><p class="ticket-display-caution">「整理券を表示」は、必ずスタッフ（生徒）の目の前で押してください。</p><div class="ticket-toolbar"><button class="mypage-action" data-ticket-detail="${t.id}">整理券を表示</button>${t.canCancel ? `<button class="mypage-action" data-ticket-cancel="${t.id}">キャンセル</button>` : ""}</div></article>`).join("") : '<p class="mypage-empty">現在の開催区分の有効な整理券はありません。</p>';
-        const dayFromPeriod = Number((ticketCatalog?.period?.id || "").slice(1,2));
-        const scheduleDay = dayFromPeriod || selectedDay || null;
-        const regular = scheduleDay ? scheduleEntries.filter((e) => Number(e.day) === scheduleDay && favoriteIds.has(e.organizationId)) : [];
-        const ticketSchedule = active.slice().sort((a,b) => new Date(a.gatherAt)-new Date(b.gatherAt)).map((t) => `<button class="favorite-entry" data-ticket-detail="${t.id}">${formatDateTime(t.gatherAt)}　${escapeHtml(orgFor(t)?.name || "団体")}<br><small>整理券あり · 有効</small></button>`).join("");
-        const regularSchedule = regular.map((e) => `<button class="favorite-entry" data-my-event="${e.id}">${e.start || "時間未設定"}　${escapeHtml(e.title || organizationById(e.organizationId)?.name || "予定")}<br><small>お気に入りの予定 · ${e.end || "終了時刻未設定"}</small></button>`).join("");
-        schedule.innerHTML = ticketSchedule + regularSchedule || '<p class="mypage-empty">現在の開催区分の有効な整理券、またはお気に入り団体の予定はありません。</p>';
         root.querySelectorAll("[data-ticket-detail]").forEach((b) => b.onclick = () => verifyAndShowTicket(b.dataset.ticketDetail));
-        schedule.querySelectorAll("[data-ticket-detail]").forEach((b) => b.onclick = () => verifyAndShowTicket(b.dataset.ticketDetail));
-        schedule.querySelectorAll("[data-my-event]").forEach((b) => b.onclick = () => openEventDetail(scheduleEntries.find((e) => e.id === b.dataset.myEvent)));
         root.querySelectorAll("[data-ticket-cancel]").forEach((b) => b.onclick = () => cancelTicket(b.dataset.ticketCancel));
       }
       function renderTicketReceipt(ticket) {
@@ -2635,6 +2851,8 @@ document.getElementById("prevBtn").addEventListener("click", () => {
       $("#closeTicketDialog").onclick = () => $("#ticketDialog").close();
       $("#ticketDialog").addEventListener("close", () => { currentlyDisplayedTicketId = null; });
       let selectedOrganization = null,
+        selectedOrganizationMapIndex = 0,
+        selectedOrganizationMapLocations = [],
         routeSlides = [],
         routeIndex = 0,
         routeDestination = null,
@@ -2655,7 +2873,7 @@ document.getElementById("prevBtn").addEventListener("click", () => {
         const performances = selectedFestivalDay === null ? [] : scheduleEntries
           .filter(
             (e) =>
-              e.kind === "performance" &&
+              e.scheduleCategory === "公演" &&
               (!ticketBackendReady() || Boolean(ticketCatalog)) &&
               !ticketOrgConfig(e.organizationId)?.enabled &&
               e.day === selectedFestivalDay &&
@@ -2688,32 +2906,13 @@ document.getElementById("prevBtn").addEventListener("click", () => {
         );
         el.querySelectorAll("[data-reminder-id]").forEach((b) => b.addEventListener("click", () => verifyAndShowTicket(b.dataset.reminderId)));
       }
-      function organizationMatchesCategory(item, category) {
-        const f = {
-          展示団体: ["文化系クラブ", "有志"],
-          運動系クラブ: ["運動系クラブ"],
-          公演: ["公演団体"],
-          食品販売: ["食品販売"],
-        };
-        return (f[category] || []).includes(item.type);
-      }
       function organizationTags(item) {
-        if (Array.isArray(item.categories)) {
-          return [...new Set(item.categories.filter((tag) => organizationFilterOptions.includes(tag) && tag !== "すべて"))];
-        }
-        const text = `${item.name || ""} ${item.listDescription || ""}`;
-        const tags = [];
-        let hasSpecialty = false;
-        if (item.type === "文化系クラブ") tags.push("文化系クラブ");
-        if (item.type === "運動系クラブ") tags.push("運動系クラブ");
-        if (item.type === "食品販売") tags.push("食べ物販売");
-        if (item.type === "公演団体") tags.push("パフォーマンス");
-        if (item.type === "有志") tags.push("その他");
-        if (/(音楽|軽音|吹奏|バンド|演奏|歌|合唱)/.test(text)) { tags.push("音楽系", "パフォーマンス"); hasSpecialty = true; }
-        if (/(演劇|劇|芝居|おばけ屋敷)/.test(text)) { tags.push("演劇", "パフォーマンス"); hasSpecialty = true; }
-        if (/(体験|ゲーム|遊び|実験|クイズ|迷路)/.test(text)) { tags.push("体験・ゲーム"); hasSpecialty = true; }
-        if (!hasSpecialty && item.type !== "有志") tags.push("その他");
-        return [...new Set(tags)];
+        if (!Array.isArray(item.categories)) return [];
+        return [...new Set(
+          item.categories.filter(
+            (tag) => organizationFilterOptions.includes(tag) && tag !== "すべて",
+          ),
+        )];
       }
       function renderCategoryFilters() {
         const root = $("#categoryFilterGrid");
@@ -2748,13 +2947,16 @@ document.getElementById("prevBtn").addEventListener("click", () => {
         return organizations.filter((x) =>
           (!favoritesOnly || favoriteIds.has(x.id)) &&
           (filters.length === 0 ||
-          filters.every((tag) => organizationTags(x).includes(tag))) &&
-          [x.name, x.type, x.listDescription, formatOrganizationLocation(x), ...organizationTags(x)]
+          filters.some((tag) => organizationTags(x).includes(tag))) &&
+          [x.name, x.listDescription, formatOrganizationLocation(x), ...organizationTags(x)]
             .join(" ").toLocaleLowerCase().includes(q)
         );
       }
       function formatOrganizationLocation(item) {
-        const l = item.location;
+        return formatLocation(item.location);
+      }
+      function formatLocation(l) {
+        if (!l) return "場所未登録";
         return [
           l.building,
           l.floor ? l.floor + "階" : "",
@@ -2778,7 +2980,7 @@ document.getElementById("prevBtn").addEventListener("click", () => {
         $("#exCount").textContent = items.length + " 団体";
         list.innerHTML = items.length
           ? items.map((x) => {
-              const media = x.image ? `<img src="${escapeHtml(x.image)}" alt="${escapeHtml(x.name)}の写真" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'organization-image-placeholder',textContent:'写真未登録'}))">` : '<span class="organization-image-placeholder">写真未登録</span>';
+              const media = x.image ? `<img data-image-source="${escapeHtml(x.image)}" alt="${escapeHtml(x.name)}の写真">` : '<span class="organization-image-placeholder">写真未登録</span>';
               return `<div class="ex-row"><div class="ex-card ${selectedOrganization?.id === x.id ? "selected" : ""}" data-id="${x.id}"><button class="ex-card-main" type="button" data-id="${x.id}" aria-expanded="${keepDetailOpen && selectedOrganization?.id === x.id}"><span class="organization-photo-frame">${media}</span><span class="ex-info"><span class="ex-title">${escapeHtml(x.name)}</span><span class="ex-desc">${escapeHtml(x.listDescription || "説明は登録されていません。")}</span><span class="ex-tags">${organizationTags(x).map(escapeHtml).join(" · ")}</span></span></button><button class="favorite-button ${favoriteIds.has(x.id) ? "is-favorite" : ""}" type="button" aria-label="お気に入り${favoriteIds.has(x.id) ? "解除" : "追加"}" aria-pressed="${favoriteIds.has(x.id)}" data-favorite-toggle="${x.id}">${favoriteGlyph(x.id)}</button></div></div>`;
             }).join("")
           : '<div class="empty">該当する展示団体はありません</div>';
@@ -2793,6 +2995,7 @@ document.getElementById("prevBtn").addEventListener("click", () => {
             card.addEventListener("click", toggle);
           });
         list.querySelectorAll("[data-favorite-toggle]").forEach((button) => button.addEventListener("click", (event) => { event.stopPropagation(); toggleFavorite(button.dataset.favoriteToggle); }));
+        loadLazyImages(list);
         list.querySelectorAll("[data-issue-session]").forEach((button) => button.addEventListener("click", () => prepareTicket(button.dataset.issueSession)));
         if (keepDetailOpen && selectedOrganization) {
           const selectedCard = list.querySelector(`.ex-card[data-id="${CSS.escape(selectedOrganization.id)}"]`);
@@ -2806,26 +3009,24 @@ document.getElementById("prevBtn").addEventListener("click", () => {
       function openOrganizationDetail(item) {
         if (!item) return;
         selectedOrganization = item;
-        const photo = $("#detailPhoto");
-        photo.replaceChildren();
-        if (item.image) {
-          const image = document.createElement("img");
-          image.src = item.image;
-          image.alt = item.name + "の写真";
-          image.onerror = () => { photo.innerHTML = '<span class="organization-image-placeholder">写真未登録</span>'; };
-          photo.appendChild(image);
-        } else {
-          const placeholder = document.createElement("span");
-          placeholder.className = "organization-image-placeholder";
-          placeholder.textContent = "写真未登録";
-          photo.appendChild(placeholder);
-        }
+        selectedOrganizationMapIndex = 0;
         $("#detailName").textContent = item.name;
         $("#detailDescription").textContent = item.listDescription || "説明は登録されていません。";
         syncFavoriteButton($("#detailFavorite"), item.id);
+        const performances = scheduleEntries
+          .filter((entry) => entry.organizationId === item.id && entry.scheduleCategory === "公演")
+          .sort((a, b) => Number(a.day) - Number(b.day) || (parseClock(a.start) ?? 0) - (parseClock(b.start) ?? 0));
+        const performanceList = $("#detailPerformances");
+        performanceList.hidden = performances.length === 0;
+        performanceList.innerHTML = performances.map((entry) => {
+          const time = entry.start && entry.end ? `${escapeHtml(entry.start)}～${escapeHtml(entry.end)}` : "時刻未登録";
+          const place = entry.place || formatOrganizationLocation(item);
+          return `<div class="detail-performance-row">${escapeHtml(entry.day)}日目 ${time}　📍${escapeHtml(place)}</div>`;
+        }).join("");
+        selectedOrganizationMapLocations = getOrganizationMapLocations(item, performances);
+        renderOrganizationMapTabs(item);
         $("#mapCard").classList.add("visible");
-        $("#mapLocation").textContent = formatOrganizationLocation(item);
-        renderCampusMap(item);
+        selectOrganizationMap(0);
         $("#organizationDetail").hidden = false;
         renderOrganizationList($("#exSearch").value);
       }
@@ -2837,8 +3038,63 @@ document.getElementById("prevBtn").addEventListener("click", () => {
         $("#exList").querySelectorAll(".ex-card").forEach((card) => card.classList.remove("selected"));
         $("#exList").querySelectorAll(".ex-card-main").forEach((button) => button.setAttribute("aria-expanded", "false"));
         selectedOrganization = null;
+        selectedOrganizationMapLocations = [];
+        $("#detailMapTabs").replaceChildren();
+        $("#detailMapTabs").hidden = true;
       }
-      function renderCampusMap(item = selectedOrganization) {
+      function getOrganizationMapLocations(item, performances) {
+        const entries = Array.isArray(item.mapLocations) && item.mapLocations.length
+          ? item.mapLocations
+          : performances.length ? performances : [null];
+        const variants = [];
+        for (const entry of entries) {
+          let location = entry?.location || (entry?.building ? entry : item.location);
+          if (!entry?.location && entry?.place) {
+            const building = BUILDING_TYPES.find((candidate) => entry.place.includes(candidate.name));
+            if (building) location = { ...item.location, building: building.name, floor: null, classroom: null };
+          }
+          const label = entry?.label || entry?.place || formatLocation(location);
+          const sameLocation = location.building === item.location.building &&
+            location.floor === item.location.floor && location.classroom === item.location.classroom;
+          const map = entry?.map || buildingMapPoint(location) || (sameLocation ? item.map : null);
+          const key = `${label}|${location.building}|${location.floor || ""}|${location.classroom || ""}`;
+          if (!variants.some((variant) => variant.key === key)) {
+            variants.push({ key, label, location, map });
+          }
+        }
+        return variants.length ? variants : [{ key: "default", label: formatOrganizationLocation(item), location: item.location, map: item.map }];
+      }
+      function buildingMapPoint(location) {
+        const building = BUILDING_TYPES.find((candidate) => candidate.name === location?.building);
+        return building && Number.isFinite(building.x) && Number.isFinite(building.y)
+          ? { x: building.x, y: building.y }
+          : null;
+      }
+      function renderOrganizationMapTabs(item) {
+        const root = $("#detailMapTabs");
+        root.replaceChildren();
+        root.hidden = selectedOrganizationMapLocations.length < 2;
+        if (root.hidden) return;
+        root.innerHTML = selectedOrganizationMapLocations.map((variant, index) =>
+          `<button type="button" class="detail-map-tab ${index === selectedOrganizationMapIndex ? "active" : ""}" role="tab" aria-selected="${index === selectedOrganizationMapIndex}" data-map-index="${index}">${escapeHtml(variant.label)}</button>`,
+        ).join("");
+        root.querySelectorAll("[data-map-index]").forEach((button) => {
+          button.addEventListener("click", () => selectOrganizationMap(Number(button.dataset.mapIndex)));
+        });
+      }
+      function selectOrganizationMap(index) {
+        if (!selectedOrganization || !selectedOrganizationMapLocations[index]) return;
+        selectedOrganizationMapIndex = index;
+        const variant = selectedOrganizationMapLocations[index];
+        $("#mapLocation").textContent = variant.label;
+        $("#detailMapTabs").querySelectorAll("[data-map-index]").forEach((button) => {
+          const active = Number(button.dataset.mapIndex) === index;
+          button.classList.toggle("active", active);
+          button.setAttribute("aria-selected", String(active));
+        });
+        renderCampusMap(selectedOrganization, variant);
+      }
+      function renderCampusMap(item = selectedOrganization, variant = null) {
         const m = $("#mapArt");
         m.replaceChildren();
         if (!item) {
@@ -2846,35 +3102,37 @@ document.getElementById("prevBtn").addEventListener("click", () => {
             '<div class="map-placeholder"><strong>校内マップPNG</strong>団体を選択すると建物別マップを表示します。</div>';
           return;
         }
+        const location = variant?.location || item.location;
+        const marker = variant ? variant.map : (buildingMapPoint(location) || item.map);
         const src =
-          item.location.building === "東館"
+          location.building === "東館"
             ? CAMPUS_MAP_IMAGES.east
             : CAMPUS_MAP_IMAGES.other;
         const img = document.createElement("img");
         img.className = "campus-map-image";
-        img.alt = item.location.building + " 校内マップ";
-        img.src = src;
-        img.onerror = () => {
-          m.innerHTML =
-            '<div class="map-placeholder"><strong>校内マップPNGは未配置です</strong>画像を ' +
-            src +
-            " に追加してください。</div>";
-        };
+        img.alt = location.building + " 校内マップ";
+        setLazyImage(img, src, () => {
+          m.innerHTML = '<div class="map-placeholder"><strong>校内マップWebP/PNGは未配置です</strong>画像を ' + src + " に追加してください。</div>";
+        });
         m.appendChild(img);
-        const pin = document.createElement("span");
-        pin.className = "pin";
-        pin.style.left = item.map.x + "%";
-        pin.style.top = item.map.y + "%";
-        const label = document.createElement("span");
-        label.className = "pin-label";
-        label.textContent = item.location.classroom
-          ? item.location.classroom + "教室"
-          : item.location.floor
-            ? item.location.floor + "階"
-            : item.location.building;
-        label.style.left = item.map.x + "%";
-        label.style.top = item.map.y + "%";
-        m.append(pin, label);
+        const hasMarker = marker && Number.isFinite(marker.x) && Number.isFinite(marker.y);
+        $("#mapLocationNotice").hidden = hasMarker;
+        if (hasMarker) {
+          const pin = document.createElement("span");
+          pin.className = "pin";
+          pin.style.left = marker.x + "%";
+          pin.style.top = marker.y + "%";
+          const label = document.createElement("span");
+          label.className = "pin-label";
+          label.textContent = location.classroom
+            ? location.classroom + "教室"
+            : location.floor
+              ? location.floor + "階"
+              : location.building;
+          label.style.left = marker.x + "%";
+          label.style.top = marker.y + "%";
+          m.append(pin, label);
+        }
       }
       function suggestions(input, box, source, onPick) {
         input.addEventListener("input", () => {
@@ -2886,7 +3144,7 @@ document.getElementById("prevBtn").addEventListener("click", () => {
           const candidates = typeof source === "function" ? source() : source;
           const found = candidates
             .filter((x) =>
-              [x.name, x.type, x.listDescription]
+              [x.name, x.listDescription]
                 .join(" ")
                 .toLocaleLowerCase()
                 .includes(q),
@@ -2923,8 +3181,7 @@ document.getElementById("prevBtn").addEventListener("click", () => {
       const scheduleCategories = ["公演", "試合", "部活", "有志"];
       let selectedDay = null,
         selectedCategory = "公演";
-      let selectedFestivalDay = null,
-        selectedOrganizationCategory = "展示団体";
+      let selectedFestivalDay = null;
       const targetSelection = new Map();
       function scheduleRows() {
         return scheduleEntries.filter(
@@ -2937,13 +3194,7 @@ document.getElementById("prevBtn").addEventListener("click", () => {
         return organizations.find((x) => x.id === id) || null;
       }
       function scheduleCategory(e) {
-        return e.kind === "performance"
-          ? "公演"
-          : e.kind === "match"
-            ? "試合"
-            : organizationById(e.organizationId)?.type === "有志"
-              ? "有志"
-              : "部活";
+        return e.scheduleCategory;
       }
       function targetKey(e) {
         const o = organizationById(e.organizationId);
@@ -3213,12 +3464,11 @@ document.getElementById("prevBtn").addEventListener("click", () => {
         $("#selectedDayLabel").textContent = `${selectedDay}日目`;
         document
           .querySelectorAll(".category-tab")
-          .forEach((b) =>
-            b.classList.toggle(
-              "active",
-              b.dataset.category === selectedCategory,
-            ),
-          );
+          .forEach((b) => {
+            const active = b.dataset.category === selectedCategory;
+            b.classList.toggle("active", active);
+            b.setAttribute("aria-selected", String(active));
+          });
         renderTargetChoices();
         renderSchedule();
       }
@@ -3629,7 +3879,9 @@ document.getElementById("prevBtn").addEventListener("click", () => {
         const src = routeSlides[routeIndex],
           img = document.createElement("img");
         img.alt = `案内 ${routeIndex + 1}`;
-        img.src = src;
+        setLazyImage(img, src, () => {
+          wrap.innerHTML = `<div class="slide-fallback"><div class="big">🧭</div><strong>案内画像を読み込めません</strong><span>画像：${src}</span></div>`;
+        });
         img.onerror = () => {
           wrap.innerHTML = `<div class="slide-fallback"><div class="big">${routeIndex === 0 ? "🚶" : "➡️"}</div><strong>${
             routeIndex === 0
