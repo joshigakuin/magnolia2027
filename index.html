@@ -24,13 +24,11 @@
       @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800;900&display=swap");
 
       :root {
-        --ink: #343344;
-        --muted: #A99BDF;
-        --paper: #fafafc;
-        --card: #FFFFFF;
-        --green: #C8B7D8;
-        --lime: #D9E8FA;
-        --line: #e8e9e1;
+        --black: #000000;
+        --muted: #fe0b0b;
+        --green: #1623e0;
+
+        --line: #e8e9e1;/*すべてのタブの枠組み*/
         --orange: #ffb44c;
         --shadow: 0 12px 34px #1821170d;
       }
@@ -239,7 +237,6 @@
       .material-symbols-rounded {
         display: block;
         font-size: 25px;
-        color: #747a71;
         font-variation-settings:
           "FILL" 0,
           "wght" 1,
@@ -258,6 +255,7 @@
       .tab.active .material-symbols-rounded {
         color: #fff;
       }
+      .tab .material-symbols-rounded { color: #747a71; }
 
       .content {
         padding: 0 16px;
@@ -304,21 +302,23 @@
       /*探すの表示団体数*/
       .count {
         font-size: 10px;
-        color: var(--muted);
+        color: var(--black);
         font-weight: 700;
       }
 
       .search-wrap {
         position: relative;
-        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
       }
 
       .search {
         width: 100%;
+        box-sizing: border-box;
         border: 1px solid var(--line);
         background: white;
         border-radius: 14px;
-        padding: 14px 42px 14px 42px;
+        padding: 14px 42px;
         font-family: inherit;
         font-size: 13px;
         font-weight: 500;
@@ -330,25 +330,33 @@
         border-color: #85a591;
       }
 
+      /* 虫眼鏡 */
       .search-icon {
         position: absolute;
         left: 15px;
-        top: 13px;
-        font-size: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 18px;
         color: #7d857b;
+        pointer-events: none;
       }
 
+      /* クリアボタン */
       .clear {
         position: absolute;
         right: 12px;
-        top: 11px;
+        top: 50%;
+        transform: translateY(-50%);
         border: 0;
-        background: none;
+        background: transparent;
         color: #8b9089;
         font-size: 18px;
+        padding: 4px;
+        cursor: pointer;
         display: none;
       }
 
+      /* 検索候補 */
       .suggestions {
         position: absolute;
         top: calc(100% + 5px);
@@ -361,6 +369,10 @@
         box-shadow: var(--shadow);
         overflow: hidden;
         display: none;
+      }
+
+      .suggestions.show {
+        display: block;
       }
 
       .suggestions.show {
@@ -426,7 +438,7 @@
         padding: 0;
         border: 1px solid var(--line);
         border-radius: 18px;
-        color: var(--ink);
+        color: var(--black);
         box-shadow: var(--shadow);
       }
       .event-dialog::backdrop {
@@ -625,8 +637,7 @@
         line-height: 1.8;
       }
       .map-directions-button,
-      .location-input-row button,
-      .scanner-stop {
+      .location-input-row button {
         border: 0;
         border-radius: 10px;
         padding: 10px 12px;
@@ -676,10 +687,6 @@
         border: 1px solid var(--line);
         border-radius: 10px;
         font: inherit;
-      }
-      .scanner-stop {
-        color: var(--green);
-        background: #edf2e9;
       }
 
       .map-placeholder {
@@ -735,7 +742,7 @@
       }
 
       .map-bottom strong {
-        color: var(--ink);
+        color: var(--black);
       }
 
       /*pulseというアニメーション。脈打つアニメーション。現在地ピン*/
@@ -768,11 +775,11 @@
       }
 
       .day-choice {
-        border: 1px solid #dce5d9;
-        background: #f5f7f0;
+        border: 3px solid var(--black);/*日程を選択するボタンの枠線*/
+        background: white;/*日程を選択するボタンの色*/
         border-radius: 14px;
         padding: 15px 8px;
-        color: var(--green);
+        color: black;/*1日目、2日目の文字の色*/
         font-family: inherit;
         font-size: 15px;
         font-weight: 900;
@@ -784,7 +791,7 @@
         font-size: 9px;
         letter-spacing: 0.14em;
         margin-top: 5px;
-        color: #8b9587;
+        color: black;/*DAY 1 DAY 2の色*/
       }
 
       .selected-day-bar {
@@ -821,13 +828,14 @@
         cursor: pointer;
       }
 
+      /*スケジュールタイムテーブルの種類切り替え*/
       .category-tabs,
       .detail-map-tabs {
         display: flex;
         gap: 0;
         margin-bottom: 12px;
         padding: 0;
-        border-bottom: 1px solid var(--line);
+        
         overflow-x: auto;
         scrollbar-width: none;
       }
@@ -842,7 +850,7 @@
         border-bottom: 3px solid transparent;
         border-radius: 0;
         background: transparent;
-        color: var(--muted);
+        color: var(--black);
         font-family: inherit;
         font-size: 13px;
         font-weight: 800;
@@ -923,7 +931,7 @@
       .unscheduled strong {
         display: block;
         margin-bottom: 6px;
-        color: var(--ink);
+        color: var(--black);
         font-size: 11px;
       }
 
@@ -991,109 +999,53 @@
         font-size: 9px;
         line-height: 1.35;
       }
-      .loc-card {
-        border-radius: 17px;
-        background: var(--green);
-        color: white;
-        padding: 16px;
-        margin: 4px 0 17px;
-        display: flex;
-        align-items: center;
-        gap: 12px;
-      }
+      .nav-setup-view { max-width: 620px; margin: 0 auto; }
+      .nav-field-label { margin: 16px 2px 7px; color: var(--muted); font-size: 13px; font-weight: 800; }
+      .nav-field-row { display: grid; grid-template-columns: minmax(0,1fr) 82px; gap: 9px; }
+      .nav-field-row .location-code-input { width:100%; min-width:0; height:68px; border:1px solid var(--line); border-radius:16px; padding:0 14px; background:#fff; color:var(--ink); font:inherit; box-shadow:var(--shadow); }
+      .nav-select-field { display:flex; align-items:center; gap:12px; width:100%; min-width:0; min-height:68px; padding:12px 15px; border:1px solid var(--line); border-radius:16px; background:#fff; color:var(--ink); text-align:left; box-shadow:var(--shadow); cursor:pointer; }
+      .nav-origin-status { cursor:default; margin-top:8px; }
+      .nav-origin-status[hidden] { display:none; }
+      .nav-select-copy { display:grid; gap:3px; min-width:0; flex:1; }
+      .nav-select-copy small { color:var(--muted); font-size:11px; font-weight:700; }
+      .nav-select-copy strong { overflow:hidden; color:var(--green); font-size:16px; text-overflow:ellipsis; white-space:nowrap; }
+      .nav-select-field .nav-chevron { flex:none; color:var(--muted); font-size:20px; transition:transform .18s ease; }
+      .nav-select-field[aria-expanded="true"] .nav-chevron { transform:rotate(180deg); }
+      .nav-qr-button { display:grid; place-content:center; gap:3px; min-height:68px; border:0; border-radius:15px; background:#00a9b1; color:#fff; font:inherit; font-size:11px; font-weight:900; cursor:pointer; }
+      .nav-qr-button:disabled { opacity:.72; cursor:wait; }
+      .nav-expand-panel { margin-top:8px; padding:12px; border:1px solid var(--line); border-radius:14px; background:#ffffffee; box-shadow:var(--shadow); }
+      .nav-expand-panel[hidden] { display:none; }
+      .nav-camera-view { max-width:620px; margin:0 auto; }
+      .nav-camera-view[hidden] { display:none; }
+      body.qr-camera-active .tabs { display:none; }
+      .nav-camera-header { display:grid; grid-template-columns:44px minmax(0,1fr); align-items:center; gap:10px; margin:0 0 14px; }
+      .nav-camera-title { margin:0; font-size:20px; font-weight:900; }
+      .nav-camera-view .scanner-video-wrap { width:min(100%,520px); min-height:280px; margin:0 auto 10px; }
+      .nav-camera-view video { width:100%; height:100%; min-height:280px; object-fit:cover; }
+      .nav-camera-view .scanner-status { text-align:center; }
+      .nav-message { min-height:1.35em; margin:8px 2px; color:var(--muted); font-size:12px; text-align:center; }
+      .nav-go-button { display:block; width:100%; min-height:64px; margin:16px 0 4px; border:0; border-radius:15px; background:linear-gradient(100deg,#5540a6,#155c91); box-shadow:0 8px 20px #3355a333; color:#fff; font-family:inherit; font-size:34px; font-style:italic; font-weight:1000; letter-spacing:.04em; cursor:pointer; }
+      .nav-go-button:active { transform:translateY(1px); }
+      .nav-destination-search-label { margin:2px 0 9px; color:var(--muted); font-size:12px; font-weight:800; }
+      .nav-route-view { max-width:720px; margin:0 auto; }
+      .nav-route-header { display:grid; grid-template-columns:46px minmax(0,1fr) auto; align-items:center; gap:9px; margin:0 0 12px; }
+      #backNavigatorSetup, #backNavigatorCamera { width:44px; height:44px; border:0; border-radius:14px; background:transparent; color:var(--ink); font-size:25px; cursor:pointer; }
+      .nav-route-title { min-width:0; color:var(--ink); font-size:16px; font-weight:900; overflow-wrap:anywhere; }
+      .nav-route-step { color:var(--muted); font-size:12px; font-weight:900; white-space:nowrap; }
+      .nav-route-view .slide-wrap { min-height:260px; margin:0; }
+      .nav-route-view .slide-wrap img { height:auto; min-height:260px; max-height:62vh; object-fit:contain; }
+      .nav-route-view .slide-fallback { min-height:260px; height:auto; }
 
-      .loc-icon {
-        width: 42px;
-        height: 42px;
-        border-radius: 14px;
-        background: #ffffff20;
-        display: grid;
-        place-items: center;
-        font-size: 21px;
-      }
-
-      .loc-label {
-        font-size: 9px;
-        color: #c8d9c9;
-        letter-spacing: 0.1em;
-        font-weight: 800;
-      }
-
-      .loc-value {
-        font-size: 13px;
-        font-weight: 900;
-        margin-top: 4px;
-      }
-
-      .loc-id {
-        font: 10px monospace;
-        color: #d2e0d0;
-        margin-left: auto;
-      }
-
-      .quick-label {
-        font-size: 10px;
-        font-weight: 900;
-        color: var(--muted);
-        margin: 17px 1px 9px;
-      }
-
-      .quick-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 8px;
-      }
-
-      .quick {
-        border: 1px solid var(--line);
-        background: white;
-        border-radius: 12px;
-        padding: 11px 5px;
-        font-family: inherit;
-        font-size: 10px;
-        font-weight: 700;
-        color: #4a5148;
-        cursor: pointer;
-      }
-
-      .quick:active,
-      .quick.selected {
-        background: var(--green);
-        color: white;
-        border-color: var(--green);
-      }
-
-      .route-result {
-        display: none;
-        margin-top: 15px;
-        background: #fff;
-        border: 1px solid var(--line);
-        border-radius: 18px;
-        overflow: hidden;
-        box-shadow: var(--shadow);
-      }
-
-      .route-result.show {
-        display: block;
-      }
-
-      .route-header {
-        padding: 14px 15px 10px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-
-      .route-dest {
-        font-size: 13px;
-        font-weight: 900;
-      }
-
-      .route-step {
-        font-size: 10px;
-        color: var(--muted);
-        font-weight: 800;
-      }
+      .destination-parts { display:flex; align-items:center; gap:7px; margin:10px 0 14px; flex-wrap:nowrap; }
+      .destination-part { flex:0 0 auto; min-width:0; max-width:100%; height:48px; border:1px solid var(--line); border-radius:12px; padding:0 8px; background:#fff; color:var(--ink); font:inherit; font-size:12px; font-weight:800; cursor:pointer; }
+      .destination-part-separator { color:var(--muted); font-weight:900; }
+      .destination-part[hidden], .destination-part-separator[hidden] { display:none; }
+      #destinationFloor[hidden], #destinationRoom[hidden], #destinationFloorSeparator[hidden], #destinationRoomSeparator[hidden] { display:none !important; }
+      /* Keep the available selectors tied to the selected destination type. */
+      .destination-parts[data-building]:not([data-building=""]):not([data-building="北館"]):not([data-building="南館"]):not([data-building="東館"]) #destinationFloor,
+      .destination-parts[data-building]:not([data-building=""]):not([data-building="北館"]):not([data-building="南館"]):not([data-building="東館"]) #destinationFloorSeparator,
+      .destination-parts[data-building]:not([data-building=""]):not([data-building="北館"]):not([data-building="南館"]) #destinationRoom,
+      .destination-parts[data-building]:not([data-building=""]):not([data-building="北館"]):not([data-building="南館"]) #destinationRoomSeparator { display:none !important; }
 
       .slide-wrap {
         margin: 0 12px;
@@ -1203,7 +1155,7 @@
       .section-head h2 { font-size:23px; }
       .ex-row .favorite-button { justify-self:center; }
       .search-filters { display:flex; justify-content:flex-start; align-items:center; gap:8px; margin:10px 0 6px; }
-      .search-filter-button { min-height:40px; width:auto; padding:7px 12px; border:1px solid var(--line); border-radius:999px; background:#fff; color:var(--ink); font:inherit; font-size:14px; font-weight:800; cursor:pointer; }
+      .search-filter-button { min-height:40px; width:auto; padding:7px 12px; border:1px solid var(--line); border-radius:999px; background:#fff; color:var(--black); font:inherit; font-size:14px; font-weight:800; cursor:pointer; }
       .search-filter-button.active { color:#8b4878; background:#faedf5; border-color:#dfbdd1; }
       .category-filter-panel { margin:7px 0 12px; padding:10px; border:1px solid var(--line); border-radius:14px; background:#fff; }
       .category-filter-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
@@ -1223,7 +1175,7 @@
       .organization-description { margin:8px 0 14px; font-size:15px; line-height:1.75; white-space:pre-line; }
       .organization-detail .map-card { display:block; }
       .ticket-organization-list { display:grid; gap:10px; }
-      .ticket-organization { width:100%; padding:15px; text-align:left; border:1px solid var(--line); border-radius:16px; background:#fff; box-shadow:var(--shadow); color:var(--ink); font:inherit; cursor:pointer; }
+      .ticket-organization { width:100%; padding:15px; text-align:left; border:1px solid var(--line); border-radius:16px; background:#fff; box-shadow:var(--shadow); color:var(--black); font:inherit; cursor:pointer; }
       .ticket-organization:disabled { cursor:default; opacity:.72; }
       .ticket-org-name { display:block; margin-bottom:8px; font-size:17px; font-weight:900; }
       .ticket-org-meta { display:block; font-size:14px; line-height:1.7; }
@@ -1243,18 +1195,18 @@
       .ex-row { display:block; min-width:0; }
       .ex-card-main { min-width:0; width:100%; padding:0; border:0; background:transparent; color:inherit; font:inherit; display:grid; grid-template-columns:minmax(66px,.85fr) minmax(0,2fr); align-items:center; gap:10px; text-align:left; cursor:pointer; }
       .organization-photo-frame { width:100%; aspect-ratio:1; height:auto; min-width:0; min-height:0; overflow:hidden; border-radius:12px; }
-      .organization-image-placeholder { display:grid; place-items:center; width:100%; height:100%; min-height:0; padding:7px; background:linear-gradient(145deg,#eee8f3,#d9e8fa); color:var(--ink); text-align:center; font-size:12px; font-weight:800; }
+      .organization-image-placeholder { display:grid; place-items:center; width:100%; height:100%; min-height:0; padding:7px; background:linear-gradient(145deg,#eee8f3,#d9e8fa); color:var(--black); text-align:center; font-size:12px; font-weight:800; }
       .organization-photo-frame img { display:block; width:100%; height:100%; object-fit:cover; border-radius:12px; }
       .ex-row .ex-title { font-size:15px; line-height:1.4; overflow-wrap:anywhere; }
       .ex-row .ex-desc { display:-webkit-box; margin-top:5px; overflow:hidden; -webkit-box-orient:vertical; -webkit-line-clamp:2; font-size:12px; line-height:1.5; color:var(--muted); }
       .ex-tags { display:block; margin-top:5px; font-size:11px; line-height:1.4; color:#8b7188; }
       .ex-card-main:focus-visible, .favorite-button:focus-visible { outline:3px solid #ad8bc5; outline-offset:2px; }
       .detail-performances { display:grid; gap:7px; margin:0 0 14px; }
-      .detail-performance-row { padding:9px 11px; border-radius:10px; background:#f5f5f1; color:var(--ink); font-size:13px; font-weight:700; line-height:1.55; }
+      .detail-performance-row { padding:9px 11px; border-radius:10px; background:#f5f5f1; color:var(--black); font-size:13px; font-weight:700; line-height:1.55; }
       .map-location-notice { color:var(--muted); font-size:11px; }
       .favorite-button { appearance:none; display:grid; place-items:center; width:46px; height:46px; padding:0; border:1px solid transparent; border-radius:12px; background:transparent; color:#C76B91; font-family:inherit; font-size:27px; line-height:1; text-align:center; cursor:pointer; }
       .target-choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
-      .target-option { display:flex; align-items:center; gap:8px; min-height:44px; padding:7px 9px; border-radius:10px; background:#f5f5f1; color:var(--ink); font-size:13px; font-weight:700; cursor:pointer; }
+      .target-option { display:flex; align-items:center; gap:8px; min-height:44px; padding:7px 9px; border-radius:10px; background:#f5f5f1; color:var(--black); font-size:13px; font-weight:700; cursor:pointer; }
       .target-option:has(input:checked) { background:#eee6f2; color:#683d72; }
       .target-option input { width:19px; height:19px; flex:none; accent-color:#8c5c95; }
       .organization-detail { grid-column:1/-1; width:100%; margin:6px 0 14px; padding:14px; border:1px solid var(--line); border-radius:16px; background:#ffffffed; box-shadow:var(--shadow); }
@@ -1264,6 +1216,7 @@
       @media(max-width:380px){ .ex-card { grid-template-columns:minmax(0,1fr) 50px; gap:3px; padding:7px; } .ex-card-main { grid-template-columns:minmax(58px,.8fr) minmax(0,2fr); gap:7px; } }
       .cancel-confirm { background:#9c3d32; color:white; }
       @media(max-width:360px){ .tab{font-size:10px}.ticket-org-meta{font-size:13px}.organization-detail-title h2{font-size:18px} }
+      @media(max-width:390px){ .nav-field-row{grid-template-columns:minmax(0,1fr) 72px;gap:7px}.nav-select-field{padding:10px;gap:8px}.nav-select-copy strong{font-size:14px}.nav-qr-button{font-size:10px}.nav-go-button{min-height:58px;font-size:30px}.nav-route-header{grid-template-columns:42px minmax(0,1fr) auto;gap:6px}.nav-route-title{font-size:14px} }
       @media(min-width:700px){ .app{max-width:850px}.ex-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))} }
     </style>
   </head>
@@ -1315,7 +1268,7 @@
             <span class="count" id="exCount"></span>
           </div>
           <div class="search-wrap">
-            <span class="search-icon">⌕</span>
+            <span class="material-symbols-rounded search-icon" aria-hidden="true">search</span>
             <input
               id="exSearch"
               class="search"
@@ -1371,78 +1324,81 @@
           </section>
           
         <section class="panel" id="panel-navigator">
-          <div class="section-head">
-            <div>
-              <div class="eyebrow">LET'S GO</div>
-              <h2>行き先ナビ</h2>
+          <div class="nav-setup-view" id="navigatorSetupView">
+            <div class="section-head">
+              <div><div class="eyebrow">CAMPUS NAVIGATION</div><h2>行き先ナビ</h2></div>
             </div>
+            <div class="nav-field-label">現在地</div>
+          <div class="nav-field-row">
+              <input id="locationNumber" class="location-code-input" inputmode="text" autocomplete="off" placeholder="現在地コードを入力" aria-label="現在地コード" />
+              <button type="button" class="nav-qr-button" id="startQrButton" aria-expanded="false" aria-controls="qrScannerPanel">
+                <span class="material-symbols-rounded" aria-hidden="true">Qr_Code_2</span><span id="qrButtonLabel">QRを読む</span>
+              </button>
+            </div>
+            <span id="currentId" hidden></span>
+            <div class="nav-select-field nav-origin-status" id="originStatus" aria-live="polite" hidden>
+              <span class="nav-select-copy"><small>あなたの現在地</small><strong id="currentLocation"></strong></span>
+            </div>
+            <div class="nav-field-label">目的地</div>
+            <button type="button" class="nav-select-field" id="destinationToggle" aria-expanded="false" aria-controls="destinationPicker">
+              <span class="nav-select-copy"><strong id="destinationSummary">目的地を選んでください</strong></span>
+              <span class="nav-chevron" aria-hidden="true">⌄</span>
+            </button>
+            <div class="nav-expand-panel" id="destinationPicker" hidden>
+              <div class="nav-destination-search-label">団体名・建物名から探す</div>
+              <div class="search-wrap">
+                <span class="material-symbols-rounded search-icon">search</span>
+                <input id="destSearch" class="search" placeholder="団体名を入力" autocomplete="off" />
+                <div class="suggestions" id="destSuggest"></div>
+              </div>
+              <div class="nav-destination-search-label">建物・施設から選ぶ</div>
+              <div class="destination-parts">
+                <select class="destination-part" id="destinationBuilding" aria-label="建物名">
+                  <option value="">建物名</option>
+                </select>
+                <select class="destination-part" id="destinationFloor" aria-label="階数">
+                  <option value="">階数（任意）</option>
+                  <option value="1">1階</option><option value="2">2階</option><option value="3">3階</option><option value="4">4階</option>
+                </select>
+                <span class="destination-part-separator" id="destinationRoomSeparator">–</span>
+                <select class="destination-part" id="destinationRoom" aria-label="位置">
+                  <option value="">位置（任意）</option>
+                  <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option>
+                </select>
+              </div>
+            </div>
+            <p id="navigatorMessage" class="nav-message" aria-live="polite"></p>
+            <button type="button" class="nav-go-button" id="goRouteButton">GO!</button>
           </div>
 
-          <div class="scanner-card">
-            <strong>現在地を設定</strong>
+          <div class="nav-camera-view" id="qrScannerPanel" hidden>
+            <div class="nav-camera-header">
+              <button type="button" class="material-symbols-rounded" id="backNavigatorCamera" aria-label="行き先設定に戻る">arrow_back_ios</button>
+              <h3 class="nav-camera-title">QRコードを読み取る</h3>
+            </div>
             <div class="scanner-video-wrap">
-              <span
-                id="scannerPlaceholder"
-                style="
-                  color: #fff;
-                  font-size: 12px;
-                  padding: 12px;
-                  text-align: center;
-                "
-                >QRコードを読み取るか、案内番号を入力してください</span
-              ><video id="locationVideo" playsinline muted hidden></video>
+              <span id="scannerPlaceholder" style="color:#fff;font-size:12px;padding:12px;text-align:center">カメラを起動しています</span>
+              <video id="locationVideo" playsinline muted hidden></video>
             </div>
-            <button class="scanner-stop" id="stopScanner" type="button" hidden>
-              カメラを停止
-            </button>
-            <div class="scanner-status" id="scannerStatus" aria-live="polite">
-              カメラが使えない場合は番号を入力してください。
-            </div>
-            <div class="location-input-row">
-              <input
-                id="locationNumber"
-                inputmode="text"
-                autocomplete="off"
-                placeholder="案内番号を入力"
-              /><button id="confirmLocation" type="button">現在地を確定</button>
-            </div>
+            <div class="scanner-status" id="scannerStatus" aria-live="polite">QRコードをカメラに映してください。</div>
             <details class="qr-test-panel">
               <summary>動作確認用QRコード（別端末で表示してください）</summary>
               <div class="qr-test-grid" id="qrTestGrid"></div>
             </details>
           </div>
-                    <div class="quick-label">行き先を選ぶ</div>
-          <div class="quick-grid" id="quickGrid"></div>
-          <div class="quick-label">または、団体一覧から探す</div>
-          <div class="search-wrap">
-            <span class="search-icon">⌕</span
-            ><input
-              id="destSearch"
-              class="search"
-              placeholder="団体名を入力"
-              autocomplete="off"
-            />
-            <div class="suggestions" id="destSuggest"></div>
-          </div>
-          <div class="loc-card">
-            <div class="loc-icon">⌖</div>
-            <div>
-              <div class="loc-label">YOUR CURRENT LOCATION</div>
-              <div class="loc-value" id="currentLocation">出発地を確認中</div>
-            </div>
-            <span class="loc-id" id="currentId"></span>
-          </div>
-          <div class="route-result" id="routeResult">
-            <div class="route-header">
-              <span class="route-dest" id="routeDest"></span
-              ><span class="route-step" id="routeStep"></span>
+
+          <div class="nav-route-view" id="navigatorRouteView" hidden>
+            <div class="nav-route-header">
+              <button type="button" class="material-symbols-rounded" id="backNavigatorSetup" aria-label="設定に戻る">arrow_back_ios</button>
+              <strong class="nav-route-title" id="routeTitle">現在地 → 目的地</strong>
+              <span class="nav-route-step" id="routeStep"></span>
             </div>
             <div class="route-caption" id="routeFloorNote" hidden></div>
             <div class="slide-wrap" id="slideWrap"></div>
             <div class="route-caption" id="routeCaption"></div>
             <div class="route-controls">
-              <button id="prevBtn">◀ 前へ</button
-              ><button class="next" id="nextBtn">次へ ▶</button>
+              <button id="prevBtn">◀ 前へ</button>
+              <button class="next" id="nextBtn">次へ ▶</button>
             </div>
           </div>
         </section>
@@ -1490,8 +1446,8 @@
               <button class="category-tab active" role="tab" aria-selected="true" data-category="公演">
                 公演</button
               ><button class="category-tab" role="tab" aria-selected="false" data-category="試合">試合</button
-              ><button class="category-tab" role="tab" aria-selected="false" data-category="部活">部活</button
-              ><button class="category-tab" role="tab" aria-selected="false" data-category="有志">有志</button>
+              ><button class="category-tab" role="tab" aria-selected="false" data-category="体験・展示">体験・展示</button
+              >
             </div>
             <details class="target-panel" id="targetPanel">
               <summary id="targetSummary">
@@ -1818,380 +1774,696 @@
           },
         },
         {
-          id: "tea",
-          name: "茶道部 お茶会",
-          categories: ["文化系クラブ", "その他"],
+          id: "q",
+          name: "Luciole",
+          categories: ["パフォーマンス"],
+          hasTimetable: true,
+          listDescription: "",
+          timetableDescription: "",
+          location: {
+            building: "マグノリアホール"
+          },
+        },
+        {
+          id: "r",
+          name: "こんとろん",
+          categories: ["パフォーマンス"],
+          hasTimetable: true,
+          listDescription: "",
+          timetableDescription: "",
+          location: {
+            building: "マグノリアホール"
+          },
+        },{
+          id: "s",
+          name: "Lunit",
+          categories: ["音楽系"],
+          hasTimetable: true,
+          listDescription: "",
+          timetableDescription: "",
+          location: {
+            building: "マグノリアホール"
+          },
+        },{
+          id: "t",
+          name: "中学バレーボール班",
+          categories: ["運動系クラブ"],
+          hasTimetable: true,
+          listDescription: "",
+          timetableDescription: "",
+          location: {
+            building: "大体育館"
+          },
+        },{
+          id: "u",
+          name: "高校バレーボール班",
+          categories: ["運動系クラブ"],
+          hasTimetable: true,
+          listDescription: "",
+          timetableDescription: "",
+          location: {
+            building: "大体育館"
+          },
+        },{
+          id: "v",
+          name: "中学バスケットボール班",
+          categories: ["運動系クラブ"],
+          hasTimetable: true,
+          listDescription: "",
+          timetableDescription: "",
+          location: {
+            building: "大体育館"
+          },
+        },{
+          id: "w",
+          name: "高校バスケットボール班",
+          categories: ["運動系クラブ"],
+          hasTimetable: true,
+          listDescription: "",
+          timetableDescription: "",
+          location: {
+            building: "大体育館"
+          },
+        },{
+          id: "x",
+          name: "卓球班",
+          categories: ["運動系クラブ"],
+          hasTimetable: true,
+          listDescription: "",
+          timetableDescription: "",
+          location: {
+            building: "小体育館"
+          },
+        },{
+          id: "y",
+          name: "軟式テニス班",
+          categories: ["運動系クラブ"],
+          hasTimetable: true,
+          listDescription: "",
+          timetableDescription: "",
+          location: {
+            building: "校庭"
+          },
+        },{
+          id: "z",
+          name: "硬式テニス班",
+          categories: ["運動系クラブ"],
+          hasTimetable: true,
+          listDescription: "",
+          timetableDescription: "",
+          location: {
+            building: "校庭"
+          },
+        },{
+          id: "kagaku",
+          name: "化学班",
+          categories: ["文化系クラブ"],
+          hasTimetable: true,
+          listDescription: "",
+          timetableDescription: "",
+          location: {
+            building: "化学AB"
+          },
+        },{
+          id: "jie",
+          name: "j1e",
+          categories: ["その他"],
           hasTimetable: false,
-          listDescription: "和室でほっと一息、季節のお菓子も",
+          listDescription: "",
           timetableDescription: "",
           location: {
             building: "南館",
-            floor: 2,
-            classroom: "B",
+            floor: 3,
+            classroom: "E",
           },
           map: {
             x: 69,
             y: 42,
           },
-          sample: true,
-        },
-        {
-          id: "science",
-          name: "科学部 ふしぎ実験室",
-          categories: ["文化系クラブ", "体験・ゲーム", "パフォーマンス"],
-          hasTimetable: true,
-          listDescription: "見てびっくり！参加できる実験ショー",
-          timetableDescription: "【動作確認用】科学部 ふしぎ実験室の予定です。",
-          location: {
-            building: "化学AB",
-          },
-          sample: true,
-        },
-        {
-          id: "physics",
-          name: "物理部 実験展示（仮）",
-          categories: ["文化系クラブ", "体験・ゲーム"],
-          hasTimetable: true,
-          listDescription: "身近な物理をためす体験展示",
-          timetableDescription:
-            "【動作確認用】物理部 実験展示（仮）の予定です。",
-          location: {
-            building: "物理AB",
-          },
-          sample: true,
-        },
-        {
-          id: "photo",
-          name: "写真部 青春フォトスポット",
-          categories: ["文化系クラブ", "体験・ゲーム"],
+        },{
+          id: "art22",
+          name: "22アートギャラリー",
+          categories: ["その他"],
           hasTimetable: false,
-          listDescription: "今日の思い出を撮っていこう",
-          timetableDescription: "",
-          location: {
-            building: "東館",
-            floor: 2,
-          },
-          map: {
-            x: 29,
-            y: 55,
-          },
-          sample: true,
-        },
-        {
-          id: "cafe",
-          name: "家庭科部 あおばカフェ",
-          categories: ["食べ物販売"],
-          hasTimetable: false,
-          listDescription: "手作りスイーツとドリンク",
+          listDescription: "",
           timetableDescription: "",
           location: {
             building: "南館",
-            floor: 1,
-            classroom: "C",
+            floor: 3,
+            classroom: "D"
           },
-          map: {
-            x: 75,
-            y: 60,
-          },
-          sample: true,
-        },
-        {
-          id: "music",
-          name: "軽音楽部 ミニライブ",
-          categories: ["音楽系", "パフォーマンス"],
+        },{
+          id: "puranaria",
+          name: "宇宙船からの脱出",
+          categories: ["体験・ゲーム"],
           hasTimetable: true,
-          listDescription: "放課後の熱量をそのままに！",
-          timetableDescription: "【動作確認用】軽音楽部 ミニライブの予定です。",
+          listDescription: "",
+          timetableDescription: "",
           location: {
-            building: "講堂",
+            building: "南館",
+            floor: 3,
+            classroom: "D"
           },
-          sample: true,
-        },
-        {
-          id: "book",
-          name: "図書委員会 古本市",
-          categories: ["文化系クラブ", "その他"],
+        },{
+          id: "j1c",
+          name: "j1c",
+          categories: ["その他"],
           hasTimetable: false,
-          listDescription: "お気に入りの一冊に出会えるかも",
+          listDescription: "",
+          timetableDescription: "",
+          location: {
+            building: "南館",
+            floor: 3,
+            classroom: "C"
+          },
+        },{
+          id: "quiz",
+          name: "クイズ研究会",
+          categories: ["体験・ゲーム"],
+          hasTimetable: true,
+          listDescription: "",
+          timetableDescription: "",
+          location: {
+            building: "南館",
+            floor: 3,
+            classroom: "B"
+          },
+        },{
+          id: "j1a",
+          name: "j1a",
+          categories: ["その他"],
+          hasTimetable: false,
+          listDescription: "",
+          timetableDescription: "",
+          location: {
+            building: "南館",
+            floor: 3,
+            classroom: "A"
+          },
+        },{
+          id: "syodo",
+          name: "書道班",
+          categories: ["文化系クラブ"],
+          hasTimetable: true,
+          listDescription: "",
           timetableDescription: "",
           location: {
             building: "北館",
-            floor: 2,
-            classroom: "D",
+            floor:3,
+            classroom: "D"
           },
-          map: {
-            x: 57,
-            y: 48,
-          },
-          sample: true,
-        },
-        {
-          id: "astro",
-          name: "天文班 星空展示（仮）",
-          categories: ["文化系クラブ", "その他"],
+        },{
+          id: "seitokai",
+          name: "生徒会インフォメーション",
+          categories: ["その他"],
           hasTimetable: true,
-          listDescription: "星空の見どころを紹介します",
-          timetableDescription:
-            "【動作確認用】天文班 星空展示（仮）の予定です。",
-          location: {
-            building: "東館",
-            floor: 4,
-          },
-          map: {
-            x: 42,
-            y: 39,
-          },
-          sample: true,
-        },
-        {
-          id: "sportsclub",
-          name: "バスケットボール部 体験（仮）",
-          categories: ["運動系クラブ", "体験・ゲーム"],
-          hasTimetable: true,
-          listDescription: "シュート体験と部活動紹介",
-          timetableDescription:
-            "【動作確認用】バスケットボール部 体験（仮）の予定です。",
-          location: {
-            building: "大体育館",
-          },
-          map: {
-            x: 48,
-            y: 55,
-          },
-          sample: true,
-        },
-        {
-          id: "volunteerBand",
-          name: "有志バンド 公開ステージ（仮）",
-          categories: ["その他", "音楽系", "パフォーマンス"],
-          hasTimetable: true,
-          listDescription: "有志メンバーによる音楽企画",
-          timetableDescription:
-            "【動作確認用】有志バンド 公開ステージ（仮）の予定です。",
-          location: {
-            building: "講堂",
-          },
-          sample: true,
-        },
-        {
-          id: "brass",
-          name: "吹奏楽部",
-          categories: ["音楽系", "パフォーマンス"],
-          hasTimetable: true,
-          listDescription: "吹奏楽部による演奏をお楽しみください",
-          timetableDescription: "【動作確認用】吹奏楽部の発表・企画です。",
-          location: {
-            building: "大体育館",
-          },
-          map: {
-            x: 80,
-            y: 48,
-          },
-          sample: true,
-        },
-        {
-          id: "dance",
-          name: "ダンス部",
-          categories: ["パフォーマンス"],
-          hasTimetable: true,
-          listDescription: "ダンス部のステージパフォーマンス",
-          timetableDescription: "【動作確認用】ダンス部の発表・企画です。",
-          location: {
-            building: "講堂",
-          },
-          sample: true,
-        },
-        {
-          id: "drama",
-          name: "演劇部",
-          categories: ["演劇", "パフォーマンス"],
-          hasTimetable: true,
-          listDescription: "演劇部による舞台公演",
-          timetableDescription: "【動作確認用】演劇部の発表・企画です。",
-          location: {
-            building: "大体育館",
-          },
-          map: {
-            x: 80,
-            y: 48,
-          },
-          sample: true,
-        },
-        {
-          id: "tabletennis",
-          name: "卓球部（仮）",
-          categories: ["運動系クラブ"],
-          hasTimetable: true,
-          listDescription: "卓球部の試合を行います",
-          timetableDescription: "【動作確認用】卓球部（仮）の発表・企画です。",
-          location: {
-            building: "小体育館",
-          },
-          sample: true,
-        },
-        {
-          id: "rakugo",
-          name: "落語研究班（仮）",
-          categories: ["文化系クラブ", "パフォーマンス"],
-          hasTimetable: true,
-          listDescription: "落語を気軽にお楽しみください",
-          timetableDescription:
-            "【動作確認用】落語研究班（仮）の発表・企画です。",
+          listDescription: "",
+          timetableDescription: "",
           location: {
             building: "北館",
-            floor: 3,
-            classroom: "B",
+            floor:3,
+            classroom: "D"
           },
-          map: {
-            x: 48,
-            y: 60,
-          },
-          sample: true,
-        },
-        {
-          id: "calligraphy",
-          name: "書道部（仮）",
-          categories: ["文化系クラブ", "パフォーマンス"],
+        },{
+          id: "tenmon",
+          name: "天文班",
+          categories: ["文化系クラブ"],
           hasTimetable: true,
-          listDescription: "書道作品の展示と実演を行います",
-          timetableDescription: "【動作確認用】書道部（仮）の発表・企画です。",
+          listDescription: "月華星彩",
+          timetableDescription: "",
           location: {
-            building: "マグノリアホール",
+            building: "物理AB"
           },
-          sample: true,
+        },{
+          id: "anime",
+          name: "アニメーション研究会",
+          categories: ["文化系クラブ"],
+          hasTimetable: true,
+          listDescription: "",
+          timetableDescription: "",
+          location: {
+            building: "南館",
+            floor:4,
+            classroom: "E"
+          },
+        },{
+          id: "bungei",
+          name: "文芸同好会",
+          categories: ["文化系クラブ"],
+          hasTimetable: true,
+          listDescription: "",
+          timetableDescription: "",
+          location: {
+            building: "南館",
+            floor: 4,
+            classroom: "D"
+          },
+        },{
+          id: "bange",
+          name: "盤上ゲーム同好会",
+          categories: ["文化系クラブ", "体験・ゲーム"],
+          hasTimetable: false,
+          listDescription: "",
+          timetableDescription: "",
+          location: {
+            building: "南館",
+            floor:4,
+            classroom: "C"
+          },
+        },{
+          id: "23unkura",
+          name: "カジノ",
+          categories: ["体験・ゲーム"],
+          hasTimetable: false,
+          listDescription: "高1運動系クラブ所属の班員による手作りカジノ",
+          timetableDescription: "",
+          location: {
+            building: "南館",
+            floor:4,
+            classroom: "B"
+          },
+        },{
+          id: "25gakunen",
+          name: "中2学年展示",
+          categories: ["その他"],
+          hasTimetable: false,
+          listDescription: "",
+          timetableDescription: "",
+          location: {
+            building: "南館",
+            floor:4,
+            classroom: "A"
+          },
+        },{
+          id: "23gakunen",
+          name: "高1学年展示",
+          categories: [""],
+          hasTimetable: false,
+          listDescription: "",
+          timetableDescription: "",
+          location: {
+            building: "南館",
+            floor:4,
+            classroom: "A"
+          },
+        },{
+          id: "tireki",
+          name: "地歴班",
+          categories: ["文化系クラブ"],
+          hasTimetable: false,
+          listDescription: "爆裂地図してる",
+          timetableDescription: "",
+          location: {
+            building: "北館",
+            floor:4,
+            classroom: "E"
+          },
+        },{
+          id: "syasin",
+          name: "写真同好会",
+          categories: ["文化系クラブ"],
+          hasTimetable: false,
+          listDescription: "",
+          timetableDescription: "",
+          location: {
+            building: "北館",
+            floor:4,
+            classroom: "D"
+          },
+        },{
+          id: "rakugo",
+          name: "落語研究班",
+          categories: ["文化系クラブ"],
+          hasTimetable: true,
+          listDescription: "",
+          timetableDescription: "",
+          location: {
+            building: "北館",
+            floor:4,
+            classroom: "A"
+          },
+        },{
+          id: "",
+          name: "",
+          categories: [""],
+          hasTimetable: true,
+          listDescription: "",
+          timetableDescription: "",
+          location: {
+            building: "",
+            floor:"",
+            classroom: ""
+          },
+        },{
+          id: "",
+          name: "",
+          categories: [""],
+          hasTimetable: true,
+          listDescription: "",
+          timetableDescription: "",
+          location: {
+            building: "",
+            floor:"",
+            classroom: ""
+          },
+        },{
+          id: "",
+          name: "",
+          categories: [""],
+          hasTimetable: true,
+          listDescription: "",
+          timetableDescription: "",
+          location: {
+            building: "",
+            floor:"",
+            classroom: ""
+          },
+        },{
+          id: "",
+          name: "",
+          categories: [""],
+          hasTimetable: true,
+          listDescription: "",
+          timetableDescription: "",
+          location: {
+            building: "",
+            floor:"",
+            classroom: ""
+          },
+        },{
+          id: "",
+          name: "",
+          categories: [""],
+          hasTimetable: true,
+          listDescription: "",
+          timetableDescription: "",
+          location: {
+            building: "",
+            floor:"",
+            classroom: ""
+          },
+        },{
+          id: "",
+          name: "",
+          categories: [""],
+          hasTimetable: true,
+          listDescription: "",
+          timetableDescription: "",
+          location: {
+            building: "",
+            floor:"",
+            classroom: ""
+          },
+        },{
+          id: "",
+          name: "",
+          categories: [""],
+          hasTimetable: true,
+          listDescription: "",
+          timetableDescription: "",
+          location: {
+            building: "",
+            floor:"",
+            classroom: ""
+          },
+        },{
+          id: "",
+          name: "",
+          categories: [""],
+          hasTimetable: true,
+          listDescription: "",
+          timetableDescription: "",
+          location: {
+            building: "",
+            floor:"",
+            classroom: ""
+          },
         },
       ];
+      const repeatedScheduleEntries = (baseEntry, times, firstId) =>
+        times.map(([start, end], index) => ({
+          ...baseEntry,
+          id: `schedule-${String(firstId + index).padStart(3, "0")}`,
+          start,
+          end,
+        }));
+
       const scheduleEntries = [
+        // 公演ごとに会場が異なる場合は、各開催情報へ location: { building: "屋上庭園" }
+        // のように設定します。省略した開催情報は団体の location を既定値として使います。
         {
           id: "schedule-001",
-          organizationId: "brass",
-          scheduleCategory: "公演",
-          day: 1,
-          start: "09:00",
-          end: "09:40",
-          title: "吹奏楽部 オープニング演奏",
-          sample: true,
-        },
-        {
-          id: "schedule-002",
-          organizationId: "dance",
+          organizationId: "brassband",
           scheduleCategory: "公演",
           day: 1,
           start: "10:00",
-          end: "10:45",
-          title: "ダンス部 ステージ",
-          sample: true,
+          end: "11:00",
+          title: "吹奏楽班",
+        },
+        {
+          id: "schedule-002",
+          organizationId: "mandolin",
+          scheduleCategory: "公演",
+          day: 1,
+          start: "11:40",
+          end: "12:50",
+          title: "マンギ",
         },
         {
           id: "schedule-003",
-          organizationId: "drama",
+          organizationId: "choir",
           scheduleCategory: "公演",
           day: 1,
-          start: "13:00",
-          end: "14:00",
-          title: "演劇部 公演",
-          sample: true,
+          start: "13:50",
+          end: "14:40",
+          title: "聖歌隊",
         },
         {
           id: "schedule-004",
-          organizationId: "music",
+          organizationId: "ess",
           scheduleCategory: "公演",
           day: 1,
-          start: "15:00",
-          end: "16:00",
-          title: "軽音楽部 ファイナルライブ",
-          sample: true,
+          start: "15:40",
+          end: "16:50",
+          title: "ess班",
         },
         {
           id: "schedule-005",
-          organizationId: "science",
-          scheduleCategory: "部活",
-          day: 1,
-          start: "09:00",
-          end: "12:00",
-          title: "化学班 展示",
-          sample: true,
+          organizationId: "theater",
+          scheduleCategory: "公演",
+          day: 2,
+          start: "09:20",
+          end: "10:30",
+          title: "げきはん",
         },
+        
         {
           id: "schedule-006",
-          organizationId: "rakugo",
-          scheduleCategory: "部活",
-          day: 1,
-          start: "09:00",
-          end: "12:00",
-          title: "落語研究班",
-          sample: true,
+          organizationId: "dance",
+          scheduleCategory: "公演",
+          day: 2,
+          start: "11:10",
+          end: "12:20",
+          title: "ダンス班",
+          
         },
         {
           id: "schedule-007",
-          organizationId: "astro",
-          scheduleCategory: "部活",
-          day: 1,
-          start: "09:20",
-          end: "12:00",
-          title: "天文班",
-          sample: true,
+          organizationId: "orchestral",
+          scheduleCategory: "公演",
+          day: 2,
+          start: "13:30",
+          end: "14:40",
+          title: "管弦楽班",
+          
         },
         {
           id: "schedule-008",
-          organizationId: "calligraphy",
-          scheduleCategory: "部活",
+          organizationId: "theater",
+          scheduleCategory: "公演",
           day: 1,
-          start: "15:00",
-          end: "16:00",
-          title: "書道",
-          sample: true,
+          start: "10:30",
+          end: "11:00",
+          title: "演劇班",
+          location:{
+            building: "屋上庭園"
+          }
         },
         {
           id: "schedule-009",
-          organizationId: "volunteerBand",
-          scheduleCategory: "有志",
-          day: 2,
-          start: "10:15",
-          end: "11:00",
-          title: "有志バンド 公開ステージ（仮）",
-          sample: true,
+          organizationId: "syodo",
+          scheduleCategory: "体験・展示",
+          day: 1,
+          start: "12:00",
+          end: "12:15",
+          title: "書道班",
+          location:{
+            building: "屋上庭園"
+          }
         },
         {
           id: "schedule-010",
-          organizationId: "sportsclub",
-          scheduleCategory: "試合",
-          day: 2,
-          start: "09:05",
-          end: "09:50",
-          title: "バスケットボール部 交流戦（仮）",
-          sample: true,
+          organizationId: "band",
+          scheduleCategory: "公演",
+          day: 1,
+          start: "14:30",
+          end: "15:00",
+          title: "軽音楽班",
+          
         },
         {
           id: "schedule-011",
-          organizationId: "tabletennis",
+          organizationId: "t",
           scheduleCategory: "試合",
-          day: 2,
-          start: "10:15",
-          end: "11:00",
-          title: "卓球部 交流戦（仮）",
-          sample: true,
+          day: 1,
+          start: "09:30",
+          end: "11:05",
+          title: "中学バスケットボール班",
+          
         },
         {
           id: "schedule-012",
-          organizationId: "physics",
-          scheduleCategory: "部活",
-          day: 2,
-          start: "09:30",
-          end: "11:00",
-          title: "物理部 実験展示（仮）",
-          sample: true,
+          organizationId: "u",
+          scheduleCategory: "試合",
+          day: 1,
+          start: "11:05",
+          end: "12:45",
+          title: "高校バレーボール班",
+          
         },
+        ...repeatedScheduleEntries(
+          {
+            organizationId: "syodo",
+            scheduleCategory: "体験・展示",
+            day: 1,
+            title: "書道パフォーマンスします",
+          },
+          [
+            ["10:15", "10:30"],
+            ["11:30", "11:45"],
+            ["14:15", "14:30"],
+            ["15:15", "15:30"],
+          ],
+          13,
+        ),
+        ...repeatedScheduleEntries(
         {
-          id: "schedule-013",
-          organizationId: "volunteerBand",
-          scheduleCategory: "有志",
-          day: 2,
-          start: "13:05",
-          end: "14:00",
-          title: "有志クイズ企画（仮）",
-          sample: true,
+          organizationId: "puranaria",
+          scheduleCategory: "体験・展示",
+          day: 1,
+          title: "白いプラナリア",
         },
+        [
+          ["10:00", "10:15"],
+          ["10:20", "10:35"],
+          ["10:40", "10:55"],
+          ["11:00", "11:15"],
+          ["11:20", "11:35"],
+          ["11:40", "11:55"],
+        ],
+        17,
+        ),
+        ...repeatedScheduleEntries(
+          {
+            organizationId: "quiz",
+            scheduleCategory: "体験・展示",
+            day: 1,
+            title: "クイズ研究会",
+          },
+          [
+            ["10:00", "10:15"],
+            ["10:20", "10:35"],
+            ["10:40", "10:55"],
+            ["11:00", "11:15"],
+            ["11:20", "11:35"],
+            ["11:40", "11:55"],
+          ],
+          23,
+        ),
+        ...repeatedScheduleEntries(
+          {
+            organizationId: "kagaku",
+            scheduleCategory: "体験・展示",
+            day: 1,
+            title: "化学班",
+          },
+          [
+            ["10:00", "10:15"],
+            ["11:00", "11:15"],
+            ["12:00", "12:15"],
+            ["14:00", "14:15"],
+            ["15:00", "15:15"],
+            ["16:00", "16:15"],
+          ],
+          29,
+        ),
+        ...repeatedScheduleEntries(
+          {
+            organizationId: "tenmon",
+            scheduleCategory: "体験・展示",
+            day: 1,
+            title: "天文班",
+          },
+          [
+            ["09:50", "10:10"],
+            ["10:10", "10:30"],
+            ["10:30", "10:50"],
+            ["10:50", "11:10"],
+            ["11:10", "11:30"],
+            ["11:30", "11:50"],
+            ["11:50", "12:10"],
+            ["12:10", "12:30"],
+            ["13:50", "14:10"],
+            ["14:10", "14:30"],
+            ["14:30", "14:50"],
+            ["14:50", "15:10"],
+            ["15:10", "15:30"],
+            ["15:30", "15:50"],
+            ["15:50", "16:10"],
+            ["16:10", "16:30"],
+          ],
+          35,
+        ),
+        ...repeatedScheduleEntries(
+          {
+            organizationId: "rakugo",
+            scheduleCategory: "体験・展示",
+            day: 1,
+            title: "落語研究班",
+          },
+          [
+            ["09:30", "12:30"],
+            ["13:30", "16:30"],
+          ],
+          51,
+        ),
+        ...repeatedScheduleEntries(
+          {
+            organizationId: "bungei",
+            scheduleCategory: "体験・展示",
+            day: 1,
+            title: "文芸同好会",
+          },
+          [
+            ["10:30", "11:00"],
+            ["14:00", "14:30"],
+          ],
+          53,
+        ),
+        ...repeatedScheduleEntries(
+          {
+            organizationId: "anime",
+            scheduleCategory: "体験・展示",
+            day: 1,
+            title: "アニメーション研究会",
+          },
+          [
+            ["10:30", "11:00"],
+            ["12:00", "12:30"],
+            ["15:00", "15:30"],
+          ],
+          56,
+        ),
       ];
       const BUILDING_TYPES = [
         {
@@ -2305,10 +2577,19 @@
             issues.push("開催情報の団体IDが不明: " + entry.id);
             continue;
           }
-          if (!['公演', '試合', '部活', '有志'].includes(entry.scheduleCategory))
+          if (entry.location) {
+            const { building, floor, classroom } = entry.location;
+            if (!BUILDING_TYPES.some((item) => item.name === building))
+              issues.push("開催場所の建物名が不正: " + entry.id);
+            if (floor != null && (!FLOOR_BUILDINGS.includes(building) || !Number.isInteger(floor) || floor < 1))
+              issues.push("開催場所のフロア情報が不正: " + entry.id);
+            if (classroom != null && (!['北館', '南館'].includes(building) || !CLASSROOMS.includes(classroom)))
+              issues.push("開催場所の教室情報が不正: " + entry.id);
+          }
+          if (!['公演', '試合', '体験・展示'].includes(entry.scheduleCategory))
             issues.push("スケジュール分類が不正: " + entry.id);
           if (
-            ['部活', '有志'].includes(entry.scheduleCategory) &&
+            ['体験・展示'].includes(entry.scheduleCategory) &&
             organization.hasTimetable !== true
           )
             issues.push("タイムテーブル対象の設定がありません: " + entry.id);
@@ -2888,7 +3169,7 @@ document.getElementById("prevBtn").addEventListener("click", () => {
         let html = '<span class="alert-icon">⏰</span><div class="alert-copy"><div class="alert-label">もうすぐ始まるイベント</div>';
         if (performances.length) html += performances.map((e) => {
           const o = organizationById(e.organizationId);
-          return `<div class="alert-event"><div><div class="alert-title">${e.title || o?.name || "公演"}</div><div class="alert-meta">${o?.location.building || e.place || "場所未登録"} · ${e.start}〜${e.end}</div></div><button type="button" data-alert-id="${e.id}">行き方が分からない</button></div>`;
+          return `<div class="alert-event"><div><div class="alert-title">${e.title || o?.name || "公演"}</div><div class="alert-meta">${escapeHtml(formatLocation(locationForScheduleEntry(e, o)))} · ${e.start}〜${e.end}</div></div><button type="button" data-alert-id="${e.id}">行き方が分からない</button></div>`;
         }).join("");
         if (reminders.length) html += reminders.map((t) => {
           const o = organizationById(t.organizationId);
@@ -3020,7 +3301,7 @@ document.getElementById("prevBtn").addEventListener("click", () => {
         performanceList.hidden = performances.length === 0;
         performanceList.innerHTML = performances.map((entry) => {
           const time = entry.start && entry.end ? `${escapeHtml(entry.start)}～${escapeHtml(entry.end)}` : "時刻未登録";
-          const place = entry.place || formatOrganizationLocation(item);
+          const place = formatLocation(locationForScheduleEntry(entry, item));
           return `<div class="detail-performance-row">${escapeHtml(entry.day)}日目 ${time}　📍${escapeHtml(place)}</div>`;
         }).join("");
         selectedOrganizationMapLocations = getOrganizationMapLocations(item, performances);
@@ -3043,9 +3324,19 @@ document.getElementById("prevBtn").addEventListener("click", () => {
         $("#detailMapTabs").hidden = true;
       }
       function getOrganizationMapLocations(item, performances) {
-        const entries = Array.isArray(item.mapLocations) && item.mapLocations.length
-          ? item.mapLocations
-          : performances.length ? performances : [null];
+        const scheduledLocations = performances
+          .filter((entry) => entry.location || entry.place)
+          .map((entry) => ({
+            label: formatLocation(locationForScheduleEntry(entry, item)),
+            location: locationForScheduleEntry(entry, item),
+            map: entry.map,
+          }));
+        const savedMapLocations = Array.isArray(item.mapLocations) ? item.mapLocations : [];
+        const entries = scheduledLocations.length
+          ? [...scheduledLocations, ...savedMapLocations]
+          : savedMapLocations.length
+            ? savedMapLocations
+            : performances.length ? performances : [null];
         const variants = [];
         for (const entry of entries) {
           let location = entry?.location || (entry?.building ? entry : item.location);
@@ -3056,9 +3347,17 @@ document.getElementById("prevBtn").addEventListener("click", () => {
           const label = entry?.label || entry?.place || formatLocation(location);
           const sameLocation = location.building === item.location.building &&
             location.floor === item.location.floor && location.classroom === item.location.classroom;
-          const map = entry?.map || buildingMapPoint(location) || (sameLocation ? item.map : null);
-          const key = `${label}|${location.building}|${location.floor || ""}|${location.classroom || ""}`;
-          if (!variants.some((variant) => variant.key === key)) {
+          const key = `${location.building}|${location.floor || ""}|${location.classroom || ""}`;
+          const existing = variants.find((variant) => variant.key === key);
+          const savedMapLocation = savedMapLocations.find((saved) => {
+            const savedLocation = saved.location || (saved.building ? saved : null);
+            return savedLocation && savedLocation.building === location.building &&
+              savedLocation.floor === location.floor && savedLocation.classroom === location.classroom;
+          });
+          const map = entry?.map || savedMapLocation?.map || buildingMapPoint(location) || (sameLocation ? item.map : null);
+          if (existing) {
+            if (entry?.map || savedMapLocation?.map) existing.map = map;
+          } else {
             variants.push({ key, label, location, map });
           }
         }
@@ -3178,7 +3477,7 @@ document.getElementById("prevBtn").addEventListener("click", () => {
             box.classList.remove("show");
         });
       }
-      const scheduleCategories = ["公演", "試合", "部活", "有志"];
+      const scheduleCategories = ["公演", "試合", "体験・展示"];
       let selectedDay = null,
         selectedCategory = "公演";
       let selectedFestivalDay = null;
@@ -3198,11 +3497,21 @@ document.getElementById("prevBtn").addEventListener("click", () => {
       }
       function targetKey(e) {
         const o = organizationById(e.organizationId);
-        return scheduleCategory(e) === "部活"
+        if (scheduleCategory(e) === "公演" || scheduleCategory(e) === "試合") {
+          const location = locationForScheduleEntry(e, o);
+          return location
+            ? `place:${location.building}|${location.floor || ""}|${location.classroom || ""}`
+            : "place:場所未登録||";
+        }
+        return scheduleCategory(e) === "体験・展示"
           ? e.organizationId
           : o?.location.building || "場所未登録";
       }
       function targetLabel(key) {
+        if (key.startsWith("place:")) {
+          const [building, floor, classroom] = key.slice(6).split("|");
+          return formatLocation({ building, floor: floor || null, classroom: classroom || null });
+        }
         return organizationById(key)?.name || key;
       }
       function descriptionForTarget(key) {
@@ -3277,6 +3586,24 @@ document.getElementById("prevBtn").addEventListener("click", () => {
       function organizationForScheduleEntry(e) {
         return organizationById(e?.organizationId);
       }
+      // An individual scheduled occurrence can override the organization's usual location.
+      // This lets one organization perform at different venues at different times.
+      function locationForScheduleEntry(entry, organization = organizationForScheduleEntry(entry)) {
+        if (entry?.location && typeof entry.location === "object") return entry.location;
+        if (entry?.place) {
+          const building = BUILDING_TYPES.find((candidate) =>
+            entry.place === candidate.name || entry.place.includes(candidate.name),
+          )?.name;
+          if (building) {
+            const sameBuildingLocation = organization?.location?.building === building
+              ? organization.location
+              : {};
+            return { ...sameBuildingLocation, building };
+          }
+          return { building: entry.place };
+        }
+        return organization?.location || null;
+      }
       function destinationForBuilding(b) {
         return (
           quickDestinations.find((x) => x.name === b) || {
@@ -3288,46 +3615,46 @@ document.getElementById("prevBtn").addEventListener("click", () => {
       }
       function floorForOrganization(o) {
         const l = o?.location;
+        const floorText = l?.floor == null ? "" : String(l.floor).trim().replace(/階$/, "");
+        const floor = Number(floorText);
         return l &&
           ["東館", "北館", "南館"].includes(l.building) &&
-          Number.isInteger(l.floor) &&
-          l.floor > 0
-          ? l.floor + "階"
+          Number.isInteger(floor) &&
+          floor > 0
+          ? floor + "階"
           : null;
       }
       function eventVenueDestination(e, o) {
-        return destinationForBuilding(o?.location.building || e?.place || "");
+        return destinationForBuilding(locationForScheduleEntry(e, o)?.building || "");
       }
       function navigateToOrganization(o) {
+        if (!o) return;
         setTab("navigator");
-        chooseDestination(
-          destinationForBuilding(o.location.building),
-          false,
-          floorForOrganization(o),
-          o.name,
-          o.id,
-        );
+        chooseDestination(destinationForBuilding(o.location.building), floorForOrganization(o), o.name, o.id, o.location);
+        if (startId) openNavigatorRoute();
+        else {
+          $("#navigatorSetupView").hidden = false;
+          $("#qrScannerPanel").hidden = true;
+          $("#navigatorRouteView").hidden = true;
+          $("#navigatorMessage").textContent = "目的地を設定しました。現在地を番号入力またはQRコードで設定してください。";
+          $("#locationNumber").focus();
+        }
       }
       function navigateToScheduleEntry(e) {
         if (!e) return;
         const o = organizationForScheduleEntry(e);
+        const location = locationForScheduleEntry(e, o);
         setTab("navigator");
-        if (o)
-          chooseDestination(
-            destinationForBuilding(o.location.building),
-            false,
-            floorForOrganization(o),
-            e.title || o.name,
-            o.id,
-          );
-        else
-          chooseDestination(
-            eventVenueDestination(e, null),
-            false,
-            null,
-            e.title || "",
-            null,
-          );
+        if (o) chooseDestination(destinationForBuilding(location?.building), floorForOrganization({ location }), e.title || o.name, o.id, location);
+        else chooseDestination(eventVenueDestination(e, null), null, e.title || "", null);
+        if (startId) openNavigatorRoute();
+        else {
+          $("#navigatorSetupView").hidden = false;
+          $("#qrScannerPanel").hidden = true;
+          $("#navigatorRouteView").hidden = true;
+          $("#navigatorMessage").textContent = "目的地を設定しました。現在地を番号入力またはQRコードで設定してください。";
+          $("#locationNumber").focus();
+        }
       }
       let activeDetailEvent = null;
       function openEventDetail(e) {
@@ -3339,7 +3666,7 @@ document.getElementById("prevBtn").addEventListener("click", () => {
         body.replaceChildren();
         const lines = [
           o && "団体：" + o.name,
-          o && "場所：" + formatOrganizationLocation(o),
+          "場所：" + formatLocation(locationForScheduleEntry(e, o)),
           e.start && "時間：" + e.start + "〜" + (e.end || "未登録"),
           e.timetableDescription ||
             o?.timetableDescription ||
@@ -3430,7 +3757,7 @@ document.getElementById("prevBtn").addEventListener("click", () => {
           }).join("");
           const rowHeight = Math.max(78, 78 + Math.max(0, laneEnds.length - 1) * 47);
           let label = targetLabel(target);
-          if (selectedCategory === "部活" || selectedCategory === "有志") {
+          if (selectedCategory === "体験・展示" ) {
             const desc = Array.from(descriptionForTarget(target)).slice(0,10).join("");
             label = `${label}<br><small>${desc}</small>`;
           }
@@ -3516,9 +3843,17 @@ document.getElementById("prevBtn").addEventListener("click", () => {
           .forEach((p) =>
             p.classList.toggle("active", p.id === "panel-" + name),
           );
-        if (name === "navigator") startLocationScanner();
-        else if (scannerState !== "off")
-          stopLocationScanner("行き先ナビを離れたため、カメラを停止しました。");
+        if (name === "navigator") renderDestinationSummary();
+        if (name !== "navigator") {
+          if (scannerState !== "off")
+            stopLocationScanner("行き先ナビを離れたため、カメラを停止しました。");
+          else {
+            $("#qrScannerPanel").hidden = true;
+            $("#navigatorSetupView").hidden = false;
+            $("#navigatorRouteView").hidden = true;
+            document.body.classList.remove("qr-camera-active");
+          }
+        }
         if (name === "tickets") {
           if (ticketView === "my") refreshTicketData();
           if (selectedTicketSessionId) renderTicketSelection(selectedTicketSessionId);
@@ -3571,18 +3906,16 @@ document.getElementById("prevBtn").addEventListener("click", () => {
         if (selectedOrganization) navigateToOrganization(selectedOrganization);
       });
       function resolveStart() {
-        const queryValue = new URLSearchParams(window.location.search).get(
-          "start",
-        );
-        const place = queryValue ? resolveQrLocation(queryValue) : null;
-        if (place) {
-          $("#currentLocation").textContent = place.name;
-          $("#currentId").textContent = place.id;
-          return place.id;
+        // 現在地はページを開くたびに未設定へ戻し、前回の値を復元しない。
+        const url = new URL(window.location.href);
+        if (url.searchParams.has("start")) {
+          url.searchParams.delete("start");
+          history.replaceState({}, "", url);
         }
-        $("#currentLocation").textContent =
-          "現在地は未設定です。校内のQRコードを読み取ってください。";
+        $("#currentLocation").textContent = "";
         $("#currentId").textContent = "";
+        $("#locationNumber").value = "";
+        $("#originStatus").hidden = true;
         return null;
       }
       let startId = resolveStart();
@@ -3590,22 +3923,11 @@ document.getElementById("prevBtn").addEventListener("click", () => {
         startId = place.id;
         $("#currentLocation").textContent = place.name;
         $("#currentId").textContent = place.id;
-        const u = new URL(location.href);
-        u.searchParams.set("start", place.id);
-        history.replaceState({}, "", u);
-        if (routeDestination)
-          chooseDestination(
-            routeDestination,
-            false,
-            routeFloor,
-            routeTargetLabel,
-            routeTargetId,
-          );
-        else
-          $("#scannerStatus").textContent =
-            "現在地を設定しました：" +
-            place.name +
-            "。カメラは読み取り中です。";
+        $("#originStatus").hidden = false;
+        $("#navigatorMessage").textContent = `現在地を設定しました：${place.name}`;
+        $("#locationNumber").value = place.number || "";
+        if (!$("#navigatorRouteView").hidden && routeDestination)
+          renderRouteForSelection();
       }
       function resolveQrLocation(value) {
         let raw = String(value || "").trim();
@@ -3631,18 +3953,17 @@ document.getElementById("prevBtn").addEventListener("click", () => {
       let scannerLocked = false;
       let lastRejectedQr = "";
 
-      function updateCameraButton() {
-        const b = $("#stopScanner");
-        b.hidden = false;
-        b.disabled = scannerState === "starting";
-        b.textContent =
-          scannerState === "on" || scannerState === "starting"
-            ? "カメラを停止"
-            : "カメラを再開";
+      function updateScannerView() {
+        const button = $("#startQrButton");
+        button.disabled = scannerState === "starting" || scannerState === "on";
+        $("#qrButtonLabel").textContent = scannerState === "starting"
+          ? "起動中…"
+          : scannerState === "on" ? "読み取り中" : "QRを読む";
+        button.setAttribute("aria-expanded", String(!$("#qrScannerPanel").hidden));
         $("#locationVideo").hidden = scannerState !== "on";
         $("#scannerPlaceholder").hidden = scannerState === "on";
       }
-      function stopLocationScanner(message = "カメラを停止しました。") {
+      function stopLocationScanner(message = "カメラを停止しました。", hidePanel = true) {
         scannerGeneration++;
         scannerState = "off";
         scannerLocked = false;
@@ -3656,7 +3977,13 @@ document.getElementById("prevBtn").addEventListener("click", () => {
         v.pause();
         v.srcObject = null;
         $("#scannerStatus").textContent = message;
-        updateCameraButton();
+        if (hidePanel) {
+          $("#qrScannerPanel").hidden = true;
+          $("#navigatorSetupView").hidden = false;
+          $("#navigatorRouteView").hidden = true;
+          document.body.classList.remove("qr-camera-active");
+        }
+        updateScannerView();
       }
       function cameraErrorMessage(error) {
         const messages = {
@@ -3679,30 +4006,34 @@ document.getElementById("prevBtn").addEventListener("click", () => {
 
       async function startLocationScanner() {
         if (scannerState === "on" || scannerState === "starting") return;
+        $("#qrScannerPanel").hidden = false;
+        $("#navigatorSetupView").hidden = true;
+        $("#navigatorRouteView").hidden = true;
+        document.body.classList.add("qr-camera-active");
         const generation = ++scannerGeneration;
         scannerState = "starting";
         scannerLocked = false;
         lastRejectedQr = "";
-        updateCameraButton();
+        updateScannerView();
         const status = $("#scannerStatus"),
           video = $("#locationVideo");
         if (!window.isSecureContext) {
           scannerState = "off";
-          updateCameraButton();
+          updateScannerView();
           status.textContent =
             "カメラにはHTTPSまたはlocalhostが必要です。VS Code Live ServerかHTTPSで開いてください。";
           return;
         }
         if (!navigator.mediaDevices?.getUserMedia) {
           scannerState = "off";
-          updateCameraButton();
+          updateScannerView();
           status.textContent =
             "このブラウザーからカメラを利用できません。HTTPS接続とブラウザー設定を確認してください。";
           return;
         }
         if (!window.ZXingBrowser?.BrowserQRCodeReader) {
           scannerState = "off";
-          updateCameraButton();
+          updateScannerView();
           status.textContent = window.zxingLibraryLoadError
             ? "QR読取ライブラリを読み込めません。scripts/zxing-browser.min.jsを確認してください。"
             : "QR読取機能を初期化できません。ページを再読み込みしてください。";
@@ -3731,16 +4062,14 @@ document.getElementById("prevBtn").addEventListener("click", () => {
                 return;
               }
               lastRejectedQr = "";
-              if (place.id === startId) return;
+              if (place.id === startId) {
+                scannerLocked = true;
+                stopLocationScanner(`現在地はすでに${place.name}です。`);
+                return;
+              }
               scannerLocked = true;
               setCurrentLocation(place);
-              status.textContent =
-                "現在地を更新しました：" +
-                place.name +
-                "。カメラは読み取り中です。";
-              window.setTimeout(() => {
-                if (generation === scannerGeneration) scannerLocked = false;
-              }, 1200);
+              stopLocationScanner(`QRコードから現在地を設定しました：${place.name}`);
             },
           );
           if (generation !== scannerGeneration || scannerState === "off") {
@@ -3749,112 +4078,265 @@ document.getElementById("prevBtn").addEventListener("click", () => {
           }
           scannerControls = controls;
           scannerState = "on";
-          updateCameraButton();
+          updateScannerView();
           status.textContent =
             "QRコードをカメラに映してください。読み取り中です。";
         } catch (error) {
           if (generation !== scannerGeneration) return;
           scannerState = "off";
           scannerControls = null;
-          updateCameraButton();
+          updateScannerView();
           status.textContent = cameraErrorMessage(error);
         }
       }
-      $("#confirmLocation").onclick = () => {
+
+      $("#startQrButton").addEventListener("click", startLocationScanner);
+      $("#backNavigatorCamera").addEventListener("click", () => {
+        stopLocationScanner("QR読み取りを終了しました。");
+      });
+      $("#destinationToggle").addEventListener("click", () => {
+        const panel = $("#destinationPicker");
+        renderDestinationSummary();
+        panel.hidden = !panel.hidden;
+        $("#destinationToggle").setAttribute("aria-expanded", String(!panel.hidden));
+        if (!panel.hidden) $("#destSearch").focus();
+      });
+      $("#destinationBuilding").addEventListener("change", () => {
+        const building = $("#destinationBuilding").value;
+        updateDestinationParts(building);
+        if (!building) {
+          routeDestination = null;
+          routeFloor = null;
+          routeTargetLabel = null;
+          routeTargetId = null;
+          renderDestinationSummary();
+          $("#navigatorMessage").textContent = "";
+          return;
+        }
+        syncManualDestination();
+      });
+      $("#destinationFloor").addEventListener("change", (event) => {
+        fitDestinationPart(event.currentTarget);
+        syncManualDestination();
+      });
+      $("#destinationRoom").addEventListener("change", (event) => {
+        fitDestinationPart(event.currentTarget);
+        syncManualDestination();
+      });
+      $("#goRouteButton").addEventListener("click", openNavigatorRoute);
+      $("#backNavigatorSetup").addEventListener("click", () => {
+        $("#navigatorRouteView").hidden = true;
+        $("#navigatorSetupView").hidden = false;
+        $("#navigatorMessage").textContent = "";
+      });
+      let routeState = "missing";
+      function confirmCurrentLocation() {
         const value = $("#locationNumber").value.trim();
-        const place = placeData.find(
-          (x) => x.number && x.number.trim() === value,
-        );
+        const place = resolveQrLocation(value);
         if (!value || !place) {
-          $("#scannerStatus").textContent =
-            "番号が正しくありません。設置番号を確認してください。";
+          $("#navigatorMessage").textContent = "現在地コードが見つかりません。番号を確認してください。";
           return;
         }
         setCurrentLocation(place);
-      };
-      $("#stopScanner").onclick = () =>
-        scannerState === "off" ? startLocationScanner() : stopLocationScanner();
-      $("#locationNumber").addEventListener("keydown", (e) => {
-        if (e.key === "Enter") $("#confirmLocation").click();
+      }
+      $("#locationNumber").addEventListener("keydown", (event) => {
+        if (event.key !== "Enter") return;
+        event.preventDefault();
+        confirmCurrentLocation();
       });
 
-      function getHub(id) {
-        const filename = nearestHubImages[id];
-        if (!filename) return null;
-        const match = filename.match(/to_(.+)\.png$/);
-        return match ? match[1] : null;
+      let selectedDestinationBuilding = null;
+      function shortBuildingName(building) {
+        return ({ 北館: "北", 南館: "南", 東館: "東" })[building] || building;
       }
-
-      function chooseDestination(
-        dest,
-        startScanner = false,
-        floor = null,
-        targetLabel = null,
-        targetId = null,
-      ) {
+      function renderDestinationBuildingOptions() {
+        const select = $("#destinationBuilding");
+        const buildingNames = ["北館", "南館", "東館"];
+        const groups = [
+          { label: "建物名", places: quickDestinations.filter((place) => buildingNames.includes(place.name)) },
+          { label: "施設", places: quickDestinations.filter((place) => !buildingNames.includes(place.name)) },
+        ];
+        for (const groupData of groups) {
+          const group = document.createElement("optgroup");
+          group.label = groupData.label;
+          for (const place of groupData.places) {
+            const option = document.createElement("option");
+            option.value = place.name;
+            option.textContent = shortBuildingName(place.name);
+            group.appendChild(option);
+          }
+          select.appendChild(group);
+        }
+        fitDestinationPart(select);
+      }
+      function fitDestinationPart(select) {
+        const label = select.options[select.selectedIndex]?.textContent || "";
+        const styles = getComputedStyle(select);
+        const canvas = fitDestinationPart.canvas || (fitDestinationPart.canvas = document.createElement("canvas"));
+        const context = canvas.getContext("2d");
+        context.font = `${styles.fontWeight} ${styles.fontSize} ${styles.fontFamily}`;
+        const textWidth = context.measureText(label).width;
+        const fontSize = Number.parseFloat(styles.fontSize) || 12;
+        // Text width plus padding, border, and room for the native dropdown arrow.
+        select.style.width = `${Math.ceil(textWidth + fontSize * 3 + 18)}px`;
+      }
+      function updateDestinationParts(building, location = null) {
+        const selectedBuilding = building || "";
+        selectedDestinationBuilding = selectedBuilding || null;
+        $(".destination-parts").dataset.building = selectedBuilding;
+        $("#destinationBuilding").value = selectedBuilding;
+        const hasFloor = !selectedBuilding || ["北館", "南館", "東館"].includes(selectedBuilding);
+        const hasRoom = !selectedBuilding || ["北館", "南館"].includes(selectedBuilding);
+        const setVisible = (id, visible) => {
+          const element = $(id);
+          element.hidden = !visible;
+          element.style.display = visible ? "" : "none";
+        };
+        setVisible("#destinationFloor", hasFloor);
+        setVisible("#destinationFloorSeparator", hasFloor);
+        setVisible("#destinationRoom", hasRoom);
+        setVisible("#destinationRoomSeparator", hasRoom);
+        const floorValue = location?.floor == null
+          ? ""
+          : String(location.floor).trim().replace(/階$/, "");
+        const roomValue = String(location?.classroom || "")
+          .trim()
+          .replace(/教室$/, "")
+          .toUpperCase();
+        const floorSelect = $("#destinationFloor");
+        if (/^\d+$/.test(floorValue) && !Array.from(floorSelect.options).some((option) => option.value === floorValue)) {
+          const option = document.createElement("option");
+          option.value = floorValue;
+          option.textContent = `${floorValue}階`;
+          floorSelect.appendChild(option);
+        }
+        floorSelect.value = floorValue;
+        $("#destinationRoom").value = roomValue;
+        [$("#destinationBuilding"), $("#destinationFloor"), $("#destinationRoom")].forEach(fitDestinationPart);
+      }
+      function manualDestinationLabel(building, floor, room) {
+        const label = floor || room ? shortBuildingName(building) : building;
+        return label + (floor || "") + (room ? `-${room}` : "");
+      }
+      function renderDestinationSummary() {
+        const summary = $("#destinationSummary");
+        if (!routeDestination) {
+          summary.textContent = "目的地を選んでください";
+          return;
+        }
+        if (routeTargetId) {
+          const organization = organizationById(routeTargetId);
+          const location = organization?.location;
+          const building = location?.building || routeDestination.name;
+          const floor = $("#destinationFloor").hidden
+            ? ""
+            : $("#destinationFloor").value || (location?.floor == null ? "" : String(location.floor).trim().replace(/階$/, ""));
+          const room = $("#destinationRoom").hidden
+            ? ""
+            : $("#destinationRoom").value || String(location?.classroom || "").trim().replace(/教室$/, "").toUpperCase();
+          const place = [building, floor && `${floor}階`, room && `${room}教室`]
+            .filter(Boolean)
+            .join(" ");
+          summary.textContent = `${routeTargetLabel || organization?.name || "目的地"}（${place}）`;
+          return;
+        }
+        if (routeTargetLabel && $("#destSearch").value === routeTargetLabel) {
+          summary.textContent = routeTargetLabel;
+          return;
+        }
+        const building = selectedDestinationBuilding || routeDestination.name;
+        const floor = $("#destinationFloor").hidden ? "" : $("#destinationFloor").value;
+        const room = $("#destinationRoom").hidden ? "" : $("#destinationRoom").value;
+        summary.textContent = `${building}${floor ? ` ${floor}階` : ""}${room ? ` ${room}教室` : ""}`;
+      }
+      function syncManualDestination() {
+        if (!selectedDestinationBuilding) return;
+        const floor = $("#destinationFloor").hidden ? "" : $("#destinationFloor").value;
+        const room = $("#destinationRoom").hidden ? "" : $("#destinationRoom").value;
+        routeDestination = destinationForBuilding(selectedDestinationBuilding);
+        routeFloor = floor ? `${floor}階${room ? `・${room}教室` : ""}` : room ? `${room}教室` : null;
+        routeTargetLabel = manualDestinationLabel(selectedDestinationBuilding, floor, room);
+        routeTargetId = null;
+        renderDestinationSummary();
+        $("#destSearch").value = "";
+        $("#navigatorMessage").textContent = "";
+      }
+      function chooseDestination(dest, floor = null, targetLabel = null, targetId = null, location = null) {
+        if (!dest) return;
         routeDestination = dest;
-        routeFloor = floor;
+        const organization = targetId ? organizationById(targetId) : null;
+        const organizationLocation = location || organization?.location || null;
+        const building = organizationLocation?.building || dest.name;
+        updateDestinationParts(building, organizationLocation);
+        const selectedFloor = $("#destinationFloor").hidden ? "" : $("#destinationFloor").value;
+        const selectedRoom = $("#destinationRoom").hidden ? "" : $("#destinationRoom").value;
+        routeFloor = selectedFloor ? `${selectedFloor}階${selectedRoom ? `・${selectedRoom}教室` : ""}` : selectedRoom ? `${selectedRoom}教室` : floor;
         routeTargetLabel = targetLabel;
         routeTargetId = targetId;
-        const note = $("#routeFloorNote");
-        note.hidden = !floor;
-        note.textContent = floor
-          ? "建物に到着後、" +
-            floor +
-            "へ移動してください。階段・エレベーターの位置と経路は未登録です。"
-          : "";
         $("#destSearch").value = targetLabel || dest.name;
-        if (!startId)
-          $("#scannerStatus").textContent =
-            "目的地を設定しました。現在地をQRコードで読み取ってください。";
-        document
-          .querySelectorAll(".quick")
-          .forEach((b) =>
-            b.classList.toggle("selected", b.dataset.id === dest.id),
-          );
-        $("#routeResult").classList.add("show");
-        $("#routeDest").textContent =
-          "目的地：" +
-          (targetLabel ? targetLabel + "（" + dest.name + "）" : dest.name);
+        renderDestinationSummary();
+        $("#destinationPicker").hidden = true;
+        $("#destinationToggle").setAttribute("aria-expanded", "false");
+        $("#navigatorMessage").textContent = "";
+      }
+      function openNavigatorRoute() {
+        if (!startId) {
+          $("#navigatorMessage").textContent = "現在地を番号入力またはQRコードで設定してください。";
+          $("#locationNumber").focus();
+          return;
+        }
+        if (!routeDestination) {
+          $("#navigatorMessage").textContent = "先に目的地を選択してください。";
+          $("#destinationPicker").hidden = false;
+          $("#destinationToggle").setAttribute("aria-expanded", "true");
+          return;
+        }
+        $("#navigatorSetupView").hidden = true;
+        $("#navigatorRouteView").hidden = false;
+        renderRouteForSelection();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      function renderRouteForSelection() {
+        if (!startId || !routeDestination) return;
+        const current = placeData.find((place) => place.id === startId);
+        const organization = organizationById(routeTargetId);
+        const destinationLabel = routeTargetLabel
+          ? routeTargetId
+            ? `${routeTargetLabel}（${routeDestination.name}）`
+            : routeTargetLabel
+          : routeDestination.name;
+        $("#routeTitle").textContent = `${current?.name || startId} → ${destinationLabel}`;
+        const floorNote = $("#routeFloorNote");
+        floorNote.hidden = !routeFloor;
+        floorNote.textContent = routeFloor
+          ? `到着後、${routeFloor}へ移動してください。階段・エレベーターの位置と経路は未登録です。`
+          : "";
         if (!startId) {
           routeSlides = [];
           routeIndex = 0;
-          $("#routeCaption").textContent =
-            "現在地は未設定です。QRコードを読み取ると案内を更新します。";
+          routeState = "missing";
           renderSlide();
           return;
         }
-        const current = placeData.find((p) => p.id === startId),
-          org = organizationById(routeTargetId);
         const same =
-          startId === dest.id ||
-          (!routeTargetId && current && current.building === dest.name) ||
-          (org &&
+          startId === routeDestination.id ||
+          (!routeTargetId && current && current.building === routeDestination.name) ||
+          (organization &&
             current &&
-            current.building === org.location.building &&
-            current.floor === org.location.floor &&
+            current.building === organization.location.building &&
+            current.floor === organization.location.floor &&
             current.floor &&
-            !org.location.classroom);
+            !organization.location.classroom);
         if (same) {
           routeSlides = [];
           routeIndex = 0;
-          $("#routeCaption").textContent =
-            "現在地と目的地が同じ場所です。移動は不要です。";
-          renderSlide();
-          return;
-        }
-        routeSlides = directRoutes[startId]?.[dest.id] || [];
-        routeIndex = 0;
-        if (!hub || !individual || !Array.isArray(shared) || !shared.length) {
-          routeSlides = [];
-          $("#routeCaption").textContent =
-            "この出発地・目的地の案内画像は未設定です。経路データを確認してください。";
+          routeState = "same";
+        } else {
+          routeSlides = directRoutes[startId]?.[routeDestination.id] || [];
+          routeIndex = 0;
+          routeState = routeSlides.length ? "ready" : "missing";
         }
         renderSlide();
-        $("#routeResult").scrollIntoView({
-          behavior: "smooth",
-          block: "nearest",
-        });
       }
       function renderSlide() {
         const wrap = $("#slideWrap"),
@@ -3868,12 +4350,13 @@ document.getElementById("prevBtn").addEventListener("click", () => {
           !routeSlides.length || routeIndex >= routeSlides.length - 1;
         wrap.innerHTML = "";
         if (!routeSlides.length) {
-          const sameLocation = /移動は不要/.test(
-            $("#routeCaption").textContent,
-          );
+          const sameLocation = routeState === "same";
           wrap.innerHTML = sameLocation
             ? '<div class="slide-fallback"><div class="big">📍</div><strong>目的地にいます</strong><span>現在地と目的地が同じ場所です。</span></div>'
-            : '<div class="slide-fallback"><div class="big">🧭</div><strong>ルートを準備できません</strong><span>start の値、または目的地の経路データがありません。</span></div>';
+            : '<div class="slide-fallback"><div class="big">🧭</div><strong>ルート画像が未登録です</strong><span>現在地と目的地は設定できました。案内画像が登録されると、ここに表示されます。</span></div>';
+          $("#routeCaption").textContent = sameLocation
+            ? "現在地と目的地が同じ場所です。移動は不要です。"
+            : "この現在地・目的地の組み合わせには、まだルート画像がありません。";
           return;
         }
         const src = routeSlides[routeIndex],
@@ -3882,15 +4365,6 @@ document.getElementById("prevBtn").addEventListener("click", () => {
         setLazyImage(img, src, () => {
           wrap.innerHTML = `<div class="slide-fallback"><div class="big">🧭</div><strong>案内画像を読み込めません</strong><span>画像：${src}</span></div>`;
         });
-        img.onerror = () => {
-          wrap.innerHTML = `<div class="slide-fallback"><div class="big">${routeIndex === 0 ? "🚶" : "➡️"}</div><strong>${
-            routeIndex === 0
-              ? `${locations[startId] || startId}
-    からハブへ`
-              : `ハブから ${routeDestination.name}
-    へ`
-          }</strong><span>案内画像：${src}<br>画像を配置するとここに表示されます</span></div>`;
-        };
         wrap.appendChild(img);
         $("#routeCaption").textContent =
           (routeIndex === 0
@@ -3912,20 +4386,8 @@ document.getElementById("prevBtn").addEventListener("click", () => {
           renderSlide();
         }
       };
-      $("#quickGrid").innerHTML = quickDestinations
-        .map(
-          (x) => `<button class="quick" data-id="${x.id}"> ${x.name}</button>`,
-        )
-        .join("");
-      document
-        .querySelectorAll(".quick")
-        .forEach(
-          (b) =>
-            (b.onclick = () =>
-              chooseDestination(
-                quickDestinations.find((x) => x.id === b.dataset.id),
-              )),
-        );
+      renderDestinationBuildingOptions();
+      [$("#destinationFloor"), $("#destinationRoom")].forEach(fitDestinationPart);
       $("#exSearch").addEventListener("input", (e) => {
         renderOrganizationList(e.target.value);
         $("#exClear").style.display = e.target.value ? "block" : "none";
@@ -3948,7 +4410,16 @@ document.getElementById("prevBtn").addEventListener("click", () => {
         $("#destSearch"),
         $("#destSuggest"),
         organizations,
-        navigateToOrganization,
+        (organization) => {
+          if (!organization) return;
+          chooseDestination(
+            destinationForBuilding(organization.location.building),
+            floorForOrganization(organization),
+            organization.name,
+            organization.id,
+            organization.location,
+          );
+        },
       );
       renderQrTestCodes();
       renderOrganizationList();
