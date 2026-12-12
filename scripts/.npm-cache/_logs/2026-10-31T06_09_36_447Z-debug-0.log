@@ -1,0 +1,42 @@
+0 verbose cli C:\Program Files\nodejs\node.exe C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js
+1 info using npm@11.19.0
+2 info using node@v24.21.0
+3 silly config load:file:C:\Program Files\nodejs\node_modules\npm\npmrc
+4 silly config load:file:C:\Users\matsu\OneDrive\デスクトップ\python\magnolia\.npmrc
+5 silly config load:file:C:\Users\matsu\.npmrc
+6 silly config load:file:C:\Users\matsu\AppData\Roaming\npm\etc\npmrc
+7 verbose title npm exec prettier@3.6.2 --write index.html
+8 verbose argv "exec" "--yes" "--" "prettier@3.6.2" "--write" "index.html"
+9 verbose logfile logs-max:10 dir:C:\Users\matsu\OneDrive\デスクトップ\python\magnolia\scripts\.npm-cache\_logs\2026-10-31T06_09_36_447Z-
+10 verbose logfile C:\Users\matsu\OneDrive\デスクトップ\python\magnolia\scripts\.npm-cache\_logs\2026-10-31T06_09_36_447Z-debug-0.log
+11 silly logfile done cleaning log files
+12 silly packumentCache heap:4496293888 maxSize:1124073472 maxEntrySize:562036736
+13 http fetch GET 200 https://registry.npmjs.org/prettier 359ms (cache miss)
+14 silly packumentCache heap:4496293888 maxSize:1124073472 maxEntrySize:562036736
+15 verbose Could not read global path C:\Users\matsu\AppData\Roaming\npm, ignoring
+16 silly packumentCache heap:4496293888 maxSize:1124073472 maxEntrySize:562036736
+17 silly idealTree buildDeps
+18 silly fetch manifest prettier@3.6.2
+19 silly packumentCache full:https://registry.npmjs.org/prettier cache-miss
+20 http fetch GET 200 https://registry.npmjs.org/prettier 689ms (cache miss)
+21 silly packumentCache full:https://registry.npmjs.org/prettier set size:undefined disposed:false
+22 silly placeDep ROOT prettier@3.6.2 OK for:  want: 3.6.2
+23 silly reify moves {}
+24 silly audit bulk request { prettier: [ '3.6.2' ] }
+25 http cache prettier@https://registry.npmjs.org/prettier/-/prettier-3.6.2.tgz 0ms (cache hit)
+26 silly tarball no local data for prettier@https://registry.npmjs.org/prettier/-/prettier-3.6.2.tgz. Extracting by manifest.
+27 http fetch GET 200 https://registry.npmjs.org/npm 1223ms
+28 http fetch POST 200 https://registry.npmjs.org/-/npm/v1/security/advisories/bulk 146ms
+29 silly audit report {}
+30 http fetch GET 200 https://registry.npmjs.org/prettier/-/prettier-3.6.2.tgz 3680ms (cache miss)
+31 verbose cwd C:\Users\matsu\OneDrive\デスクトップ\python\magnolia
+32 verbose os Windows_NT 10.0.26200
+33 verbose node v24.21.0
+34 verbose npm  v11.19.0
+35 notice
+35 notice New major version of npm available! 11.19.0 -> 12.2.1
+35 notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.1
+35 notice To update run: npm install -g npm@12.2.1
+35 notice  { force: true, Symbol(proc-log.meta): true }
+36 verbose exit 2
+37 verbose code 2

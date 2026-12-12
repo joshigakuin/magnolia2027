@@ -1,0 +1,4 @@
+project_id = "magnolia-festival"
+
+[functions.festival-tickets]
+verify_jwt = false
