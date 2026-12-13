@@ -25,10 +25,10 @@
 
       :root {
         --black: #000000;
-        --muted: #fe0b0b;
-        --green: #1623e0;
-
-        --line: #e8e9e1;/*すべてのタブの枠組み*/
+        --red: #fe0b0b;
+        --green: #036359;
+        --gray: #747a71;
+        --line: #036359;/*すべてのタブの枠組み*/
         --orange: #ffb44c;
         --shadow: 0 12px 34px #1821170d;
       }
@@ -60,7 +60,7 @@
         inset: 0;
         z-index: -1;
         pointer-events: none;
-        background: url("images/background.webp") center top / cover no-repeat;
+        background: white;
       }
 
       .app {
@@ -225,7 +225,7 @@
         background: transparent;
         padding: 11px 4px;
         border-radius: 11px;
-        color: #747a71;
+        color: var(--gray);
         font-family: inherit;
         font-size: 11px;
         font-weight: 700;
@@ -255,7 +255,7 @@
       .tab.active .material-symbols-rounded {
         color: #fff;
       }
-      .tab .material-symbols-rounded { color: #747a71; }
+      .tab .material-symbols-rounded { color: var(--gray); }
 
       .content {
         padding: 0 16px;
@@ -301,9 +301,9 @@
 
       /*探すの表示団体数*/
       .count {
-        font-size: 10px;
+        font-size: 20px;
         color: var(--black);
-        font-weight: 700;
+        font-weight: 500;
       }
 
       .search-wrap {
@@ -312,10 +312,11 @@
         align-items: center;
       }
 
+      /*探すの検索欄、行き先ナビの団体検索欄*/
       .search {
         width: 100%;
         box-sizing: border-box;
-        border: 1px solid var(--line);
+        border: 2px solid var(--gray);
         background: white;
         border-radius: 14px;
         padding: 14px 42px;
@@ -326,8 +327,9 @@
         box-shadow: var(--shadow);
       }
 
+      /*検索欄をクリックしたときの枠の色*/
       .search:focus {
-        border-color: #85a591;
+        border-color: #e49ec6;
       }
 
       /* 虫眼鏡 */
@@ -337,7 +339,7 @@
         top: 50%;
         transform: translateY(-50%);
         font-size: 18px;
-        color: #7d857b;
+        color: var(--gray);
         pointer-events: none;
       }
 
@@ -363,7 +365,7 @@
         left: 0;
         right: 0;
         background: white;
-        border: 1px solid var(--line);
+        border: 2px solid var(--line);
         border-radius: 13px;
         z-index: 8;
         box-shadow: var(--shadow);
@@ -418,7 +420,7 @@
         min-width: 0;
         min-height: 42px;
         padding: 7px 3px;
-        border: 1px solid var(--line);
+        border: 2px solid var(--line);
         border-radius: 11px;
         background: #fff;
         color: #5c655c;
@@ -436,7 +438,7 @@
       .event-dialog {
         width: min(92vw, 420px);
         padding: 0;
-        border: 1px solid var(--line);
+        border: 2px solid var(--line);
         border-radius: 18px;
         color: var(--black);
         box-shadow: var(--shadow);
@@ -487,7 +489,7 @@
         line-height: 20px;
       }
       .time-group-short {
-        color: var(--muted);
+        color: var(--red);
         font-size: 9px;
         font-weight: 600;
       }
@@ -500,17 +502,17 @@
       }
 
       .mypage-action {
-        min-height: 40px; border: 1px solid var(--line); border-radius: 11px;
+        min-height: 40px; border: 2px solid var(--line); border-radius: 11px;
         background: #fff; color: var(--green); font: inherit; font-size: 11px;
         font-weight: 800; padding: 8px 12px; cursor: pointer;
       }
 
       .mypage-card, .ticket-card, .ticket-panel-card {
-        margin: 10px 0; padding: 14px; border: 1px solid var(--line);
+        margin: 10px 0; padding: 14px; border: 2px solid var(--line);
         border-radius: 15px; background: #fff; box-shadow: var(--shadow);
       }
       .mypage-card h3, .ticket-panel-card h3 { margin: 0 0 8px; font-size: 14px; }
-      .mypage-empty, .ticket-muted { color: var(--muted); font-size: 12px; line-height: 1.7; }
+      .mypage-empty, .ticket-red { color: var(--red); font-size: 12px; line-height: 1.7; }
       .ticket-status { display: block; margin: 5px 0 10px; color: var(--green); font-size: 12px; font-weight: 800; }
       .ticket-card { border-color: #e4d9ae; background: #fffdf3; }
       .ticket-number { margin: 8px 0; color: var(--green); font-size: 32px; font-weight: 900; letter-spacing: .04em; }
@@ -519,21 +521,21 @@
       .ticket-toolbar button { flex:1; min-height:44px; }
       .ticket-reminder { margin: 8px 0; padding: 10px; border-radius: 11px; background:#fff0d9; color:#784a11; font-size:12px; font-weight:800; }
       .favorite-list { display:grid; gap:7px; }
-      .favorite-entry { width:100%; padding:11px; text-align:left; border:1px solid var(--line); border-radius:11px; background:white; font:inherit; cursor:pointer; }
+      .favorite-entry { width:100%; padding:11px; text-align:left; border:2px solid var(--line); border-radius:11px; background:white; font:inherit; cursor:pointer; }
 
       /* Horizontal time, vertical venue/group rows. Event positions stay minute-precise. */
-      .timeline-scroll { max-width:100%; overflow:auto; border:1px solid var(--line); border-radius:14px; background:#fff; -webkit-overflow-scrolling:touch; }
+      .timeline-scroll { max-width:100%; overflow:auto; border:2px solid var(--line); border-radius:14px; background:#fff; -webkit-overflow-scrolling:touch; }
       .timeline-canvas { width:max-content; min-width:100%; }
       .timeline-ruler, .timeline-row { display:grid; grid-template-columns:132px auto; }
-      .timeline-name { position:sticky; left:0; z-index:4; width:132px; padding:8px; border-right:1px solid var(--line); background:#eef2e8; font-size:10px; font-weight:900; }
+      .timeline-name { position:sticky; left:0; z-index:4; width:132px; padding:8px; border-right:2px solid var(--line); background:#eef2e8; font-size:10px; font-weight:900; }
       .timeline-ruler { position:sticky; top:0; z-index:6; height:48px; min-height:0; box-sizing:border-box; background:#eef2e8; }
-      .timeline-ruler .timeline-name, .timeline-ruler-track { height:48px; box-sizing:border-box; border-bottom:1px solid var(--line); }
+      .timeline-ruler .timeline-name, .timeline-ruler-track { height:48px; box-sizing:border-box; border-bottom:2px solid var(--line); }
       .timeline-ruler-track { position:relative; }
       .timeline-tick { position:absolute; top:0; bottom:0; width:1px; background:#dfe5da; font-size:9px; font-weight:800; color:#526253; }
       .timeline-tick span { position:relative; left:4px; top:5px; white-space:nowrap; }
       .timeline-row { height:78px; min-height:0; border-bottom:0; }
-      .timeline-row .timeline-name { height:100%; min-height:0; box-sizing:border-box; border-bottom:1px solid var(--line); background:#fff; }
-      .timeline-track { position:relative; height:78px; min-height:0; box-sizing:border-box; border-bottom:1px solid var(--line); background-image:repeating-linear-gradient(to right, transparent 0 calc(var(--half-hour) - 1px), #e7ebe3 calc(var(--half-hour) - 1px) var(--half-hour)); }
+      .timeline-row .timeline-name { height:100%; min-height:0; box-sizing:border-box; border-bottom:2px solid var(--line); background:#fff; }
+      .timeline-track { position:relative; height:78px; min-height:0; box-sizing:border-box; border-bottom:2px solid var(--line); background-image:repeating-linear-gradient(to right, transparent 0 calc(var(--half-hour) - 1px), #e7ebe3 calc(var(--half-hour) - 1px) var(--half-hour)); }
       .timeline-event { position:absolute; top:8px; height:62px; min-width:3px; overflow:hidden; padding:5px; border:0; border-left:3px solid var(--green); border-radius:7px; background:#e9f0e8; color:#2d4435; text-align:left; font:inherit; font-size:9px; line-height:1.25; cursor:pointer; }
       .timeline-event:nth-of-type(2n) { border-left-color:#e39a38; background:#fff0d9; }
       .timeline-event strong,.timeline-event span { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
@@ -545,7 +547,7 @@
         width: 100%;
         min-width: 0;
         min-height: 116px;
-        border: 1px solid var(--line);
+        border: 2px solid var(--line);
         background: white;
         border-radius: 15px;
         padding: 9px;
@@ -575,7 +577,7 @@
 
       .ex-desc {
         font-size: 10px;
-        color: var(--muted);
+        color: var(--red);
         margin-top: 4px;
       }
 
@@ -593,7 +595,7 @@
         display: none;
         margin-top: 14px;
         background: white;
-        border: 1px solid var(--line);
+        border: 2px solid var(--line);
         border-radius: 18px;
         overflow: hidden;
         box-shadow: var(--shadow);
@@ -650,7 +652,7 @@
       .scanner-card {
         margin: 14px 0;
         padding: 14px;
-        border: 1px solid var(--line);
+        border: 2px solid var(--line);
         border-radius: 16px;
         background: #fff;
       }
@@ -684,7 +686,7 @@
         min-width: 0;
         flex: 1;
         padding: 12px;
-        border: 1px solid var(--line);
+        border: 2px solid var(--line);
         border-radius: 10px;
         font: inherit;
       }
@@ -738,7 +740,7 @@
         justify-content: space-between;
         align-items: center;
         font-size: 10px;
-        color: var(--muted);
+        color: var(--red);
       }
 
       .map-bottom strong {
@@ -755,7 +757,7 @@
 
       .day-chooser {
         background: #fff;
-        border: 1px solid var(--line);
+        border: 2px solid var(--line);
         border-radius: 18px;
         padding: 20px;
         box-shadow: var(--shadow);
@@ -779,7 +781,7 @@
         background: white;/*日程を選択するボタンの色*/
         border-radius: 14px;
         padding: 15px 8px;
-        color: black;/*1日目、2日目の文字の色*/
+        color: var(--black);/*1日目、2日目の文字の色*/
         font-family: inherit;
         font-size: 15px;
         font-weight: 900;
@@ -791,7 +793,7 @@
         font-size: 9px;
         letter-spacing: 0.14em;
         margin-top: 5px;
-        color: black;/*DAY 1 DAY 2の色*/
+        color: var(--black);/*DAY 1 DAY 2の色*/
       }
 
       .selected-day-bar {
@@ -867,7 +869,7 @@
 
       .target-panel {
         background: #fff;
-        border: 1px solid var(--line);
+        border: 2px solid var(--line);
         border-radius: 14px;
         margin-bottom: 12px;
         overflow: hidden;
@@ -896,7 +898,7 @@
       }
 
       .target-panel-body {
-        border-top: 1px solid var(--line);
+        border-top: 2px solid var(--line);
         padding: 12px;
       }
 
@@ -907,7 +909,7 @@
       }
 
       .target-actions button {
-        border: 1px solid var(--line);
+        border: 2px solid var(--line);
         background: #f7f8f4;
         border-radius: 8px;
         padding: 8px 10px;
@@ -922,10 +924,10 @@
         margin-top: 10px;
         padding: 12px;
         background: #fff;
-        border: 1px solid var(--line);
+        border: 2px solid var(--line);
         border-radius: 12px;
         font-size: 10px;
-        color: var(--muted);
+        color: var(--red);
       }
 
       .unscheduled strong {
@@ -938,10 +940,10 @@
       .schedule-empty {
         padding: 21px 14px;
         text-align: center;
-        color: var(--muted);
+        color: var(--red);
         font-size: 11px;
         background: #fff;
-        border: 1px solid var(--line);
+        border: 2px solid var(--line);
         border-radius: 14px;
       }
 
@@ -952,6 +954,7 @@
 
       }
 
+      /*いらない。試験用qrコード*/
       .qr-test-panel {
         margin: 10px 0 2px;
         padding: 10px;
@@ -999,21 +1002,28 @@
         font-size: 9px;
         line-height: 1.35;
       }
+      /*ここまでいらない*/
+
       .nav-setup-view { max-width: 620px; margin: 0 auto; }
-      .nav-field-label { margin: 16px 2px 7px; color: var(--muted); font-size: 13px; font-weight: 800; }
+      /*行き先ナビの「目的地、現在地」など*/
+      .nav-field-label { margin: 16px 2px 7px; color: var(--green); font-size: 13px; font-weight: 800; }
       .nav-field-row { display: grid; grid-template-columns: minmax(0,1fr) 82px; gap: 9px; }
-      .nav-field-row .location-code-input { width:100%; min-width:0; height:68px; border:1px solid var(--line); border-radius:16px; padding:0 14px; background:#fff; color:var(--ink); font:inherit; box-shadow:var(--shadow); }
-      .nav-select-field { display:flex; align-items:center; gap:12px; width:100%; min-width:0; min-height:68px; padding:12px 15px; border:1px solid var(--line); border-radius:16px; background:#fff; color:var(--ink); text-align:left; box-shadow:var(--shadow); cursor:pointer; }
+      /*現在地コード入力欄*/
+      .nav-field-row .location-code-input { width:100%; min-width:0; height:68px; border:2px solid var(--line); border-radius:16px; padding:0 14px; background:#fff; color:var(--black); font:inherit; box-shadow:var(--shadow); }
+      /*目的地の入力欄*/
+      .nav-select-field { display:flex; align-items:center; gap:12px; width:100%; min-width:0; min-height:68px; padding:12px 15px; border:2px solid var(--line); border-radius:16px; background:#fff;  text-align:left; box-shadow:var(--shadow); cursor:pointer; }
       .nav-origin-status { cursor:default; margin-top:8px; }
       .nav-origin-status[hidden] { display:none; }
       .nav-select-copy { display:grid; gap:3px; min-width:0; flex:1; }
-      .nav-select-copy small { color:var(--muted); font-size:11px; font-weight:700; }
+      .nav-select-copy small { color:var(--red); font-size:11px; font-weight:700; }
       .nav-select-copy strong { overflow:hidden; color:var(--green); font-size:16px; text-overflow:ellipsis; white-space:nowrap; }
-      .nav-select-field .nav-chevron { flex:none; color:var(--muted); font-size:20px; transition:transform .18s ease; }
-      .nav-select-field[aria-expanded="true"] .nav-chevron { transform:rotate(180deg); }
-      .nav-qr-button { display:grid; place-content:center; gap:3px; min-height:68px; border:0; border-radius:15px; background:#00a9b1; color:#fff; font:inherit; font-size:11px; font-weight:900; cursor:pointer; }
+      /*目的地の入力欄の下矢印*/
+      .nav-select-field .material-symbols-rounded { flex:none; color:var(--gray); font-size:30px; }
+      .nav-select-field[aria-expanded="true"] .material-symbols-rounded { transform:rotate(180deg); }
+      /*QR読み取りのボタン*/
+      .nav-qr-button { display:grid; place-content:center; gap:3px; min-height:68px; border:0; border-radius:15px; background: var(--green); color:#fff; font:inherit; font-size:11px; font-weight:900; cursor:pointer; }
       .nav-qr-button:disabled { opacity:.72; cursor:wait; }
-      .nav-expand-panel { margin-top:8px; padding:12px; border:1px solid var(--line); border-radius:14px; background:#ffffffee; box-shadow:var(--shadow); }
+      .nav-expand-panel { margin-top:8px; padding:12px; border:2px solid var(--line); border-radius:14px; background:#ffffffee; box-shadow:var(--shadow); }
       .nav-expand-panel[hidden] { display:none; }
       .nav-camera-view { max-width:620px; margin:0 auto; }
       .nav-camera-view[hidden] { display:none; }
@@ -1023,22 +1033,25 @@
       .nav-camera-view .scanner-video-wrap { width:min(100%,520px); min-height:280px; margin:0 auto 10px; }
       .nav-camera-view video { width:100%; height:100%; min-height:280px; object-fit:cover; }
       .nav-camera-view .scanner-status { text-align:center; }
-      .nav-message { min-height:1.35em; margin:8px 2px; color:var(--muted); font-size:12px; text-align:center; }
-      .nav-go-button { display:block; width:100%; min-height:64px; margin:16px 0 4px; border:0; border-radius:15px; background:linear-gradient(100deg,#5540a6,#155c91); box-shadow:0 8px 20px #3355a333; color:#fff; font-family:inherit; font-size:34px; font-style:italic; font-weight:1000; letter-spacing:.04em; cursor:pointer; }
+      .nav-message { min-height:1.35em; margin:8px 2px; color:var(--green); font-size:12px; text-align:center; }
+      /*goボタン*/
+      .nav-go-button { display:block; width:100%; min-height:64px; margin:16px 0 4px; border:0; border-radius:15px; background: var(--green); box-shadow:0 8px 20px #3355a333; color:#fff; font-family:inherit; font-size:34px; font-style:italic; font-weight:1000; letter-spacing:.04em; cursor:pointer; }
       .nav-go-button:active { transform:translateY(1px); }
-      .nav-destination-search-label { margin:2px 0 9px; color:var(--muted); font-size:12px; font-weight:800; }
+      .nav-destination-search-label { margin:2px 0 9px; color:var(--green); font-size:12px; font-weight:800; }
       .nav-route-view { max-width:720px; margin:0 auto; }
       .nav-route-header { display:grid; grid-template-columns:46px minmax(0,1fr) auto; align-items:center; gap:9px; margin:0 0 12px; }
-      #backNavigatorSetup, #backNavigatorCamera { width:44px; height:44px; border:0; border-radius:14px; background:transparent; color:var(--ink); font-size:25px; cursor:pointer; }
-      .nav-route-title { min-width:0; color:var(--ink); font-size:16px; font-weight:900; overflow-wrap:anywhere; }
-      .nav-route-step { color:var(--muted); font-size:12px; font-weight:900; white-space:nowrap; }
+      #backNavigatorSetup, #backNavigatorCamera { width:44px; height:44px; border:0; border-radius:14px; background:transparent; color:var(--green); font-size:25px; cursor:pointer; }
+      .nav-route-title { min-width:0; color:var(--green); font-size:16px; font-weight:900; overflow-wrap:anywhere; }
+      .nav-route-step { color:var(--red); font-size:12px; font-weight:900; white-space:nowrap; }
       .nav-route-view .slide-wrap { min-height:260px; margin:0; }
       .nav-route-view .slide-wrap img { height:auto; min-height:260px; max-height:62vh; object-fit:contain; }
       .nav-route-view .slide-fallback { min-height:260px; height:auto; }
 
       .destination-parts { display:flex; align-items:center; gap:7px; margin:10px 0 14px; flex-wrap:nowrap; }
-      .destination-part { flex:0 0 auto; min-width:0; max-width:100%; height:48px; border:1px solid var(--line); border-radius:12px; padding:0 8px; background:#fff; color:var(--ink); font:inherit; font-size:12px; font-weight:800; cursor:pointer; }
-      .destination-part-separator { color:var(--muted); font-weight:900; }
+      /*建物施設の枠組み*/
+      .destination-part { flex:0 0 auto; min-width:0; max-width:100%; height:48px; border:2px solid var(--line); border-radius:12px; padding:0 8px; background:#fff; color:var(--green); font:inherit; font-size:12px; font-weight:800; cursor:pointer; }
+      /*フロアと位置の間のハイフン*/
+      .destination-part-separator { color:var(--green); font-weight:900; }
       .destination-part[hidden], .destination-part-separator[hidden] { display:none; }
       #destinationFloor[hidden], #destinationRoom[hidden], #destinationFloorSeparator[hidden], #destinationRoomSeparator[hidden] { display:none !important; }
       /* Keep the available selectors tied to the selected destination type. */
@@ -1093,7 +1106,7 @@
       .route-caption {
         padding: 10px 15px 2px;
         font-size: 10px;
-        color: var(--muted);
+        color: var(--red);
       }
 
       .route-controls {
@@ -1136,7 +1149,7 @@
         padding: 20px;
         text-align: center;
         font-size: 11px;
-        color: var(--muted);
+        color: var(--red);
       }
 
       .footer {
@@ -1155,13 +1168,15 @@
       .section-head h2 { font-size:23px; }
       .ex-row .favorite-button { justify-self:center; }
       .search-filters { display:flex; justify-content:flex-start; align-items:center; gap:8px; margin:10px 0 6px; }
-      .search-filter-button { min-height:40px; width:auto; padding:7px 12px; border:1px solid var(--line); border-radius:999px; background:#fff; color:var(--black); font:inherit; font-size:14px; font-weight:800; cursor:pointer; }
-      .search-filter-button.active { color:#8b4878; background:#faedf5; border-color:#dfbdd1; }
-      .category-filter-panel { margin:7px 0 12px; padding:10px; border:1px solid var(--line); border-radius:14px; background:#fff; }
+      .search-filters .material-symbols-rounded{ color: var(--black); }
+      /*絞り込む、お気に入りボタン*/
+      .search-filter-button { display: flex; justify-content: center; align-items: center; min-height:50px; width:auto; padding:7px 12px; border:0px solid var(--line); border-radius:999px; background:#e6f1e9; color:var(--black); font:inherit; font-size:14px; font-weight:800; cursor:pointer; }
+      .search-filter-button.active { color:#8b4878/*お気に入りの文字色*/; background:#faedf5; border-color:#dfbdd1; }
+      .category-filter-panel { margin:7px 0 12px; padding:10px; border:2px solid var(--line); border-radius:14px; background:#fff; }
       .category-filter-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
       .category-filter-option { display:flex; align-items:center; gap:8px; min-height:44px; padding:7px 9px; border-radius:10px; background:#f5f5f1; font-size:13px; font-weight:700; cursor:pointer; }
       .category-filter-option:first-child { grid-column:1/-1; }
-      .category-filter-option:has(input:checked) { background:#eee6f2; color:#683d72; }
+      .category-filter-option:has(input:checked) { background:#eee6f2/*絞り込みのチェックをつけている項目の背景*/; color:#683d72; }
       .category-filter-option input { width:19px; height:19px; flex:none; accent-color:#8c5c95; }
       .tickets-switch { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:0 0 14px; padding:5px; border-radius:14px; background:#eceee8; }
       .tickets-view-button { min-height:48px; border:0; border-radius:10px; background:transparent; color:#61695f; font:inherit; font-weight:900; }
@@ -1175,13 +1190,13 @@
       .organization-description { margin:8px 0 14px; font-size:15px; line-height:1.75; white-space:pre-line; }
       .organization-detail .map-card { display:block; }
       .ticket-organization-list { display:grid; gap:10px; }
-      .ticket-organization { width:100%; padding:15px; text-align:left; border:1px solid var(--line); border-radius:16px; background:#fff; box-shadow:var(--shadow); color:var(--black); font:inherit; cursor:pointer; }
+      .ticket-organization { width:100%; padding:15px; text-align:left; border:2px solid var(--line); border-radius:16px; background:#fff; box-shadow:var(--shadow); color:var(--black); font:inherit; cursor:pointer; }
       .ticket-organization:disabled { cursor:default; opacity:.72; }
       .ticket-org-name { display:block; margin-bottom:8px; font-size:17px; font-weight:900; }
       .ticket-org-meta { display:block; font-size:14px; line-height:1.7; }
       .ticket-low { color:#a14f18; font-weight:900; }
       .attendee-picker { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
-      .attendee-choice { min-width:54px; min-height:48px; border:1px solid var(--line); border-radius:12px; background:white; font:inherit; font-size:16px; font-weight:900; }
+      .attendee-choice { min-width:54px; min-height:48px; border:2px solid var(--line); border-radius:12px; background:white; font:inherit; font-size:16px; font-weight:900; }
       .attendee-choice.active { background:var(--green); color:#fff; }
       .condition-check { display:flex; gap:10px; align-items:flex-start; margin:14px 0; font-size:14px; line-height:1.6; }
       .condition-check input { width:22px; height:22px; flex:none; accent-color:var(--green); }
@@ -1195,21 +1210,25 @@
       .ex-row { display:block; min-width:0; }
       .ex-card-main { min-width:0; width:100%; padding:0; border:0; background:transparent; color:inherit; font:inherit; display:grid; grid-template-columns:minmax(66px,.85fr) minmax(0,2fr); align-items:center; gap:10px; text-align:left; cursor:pointer; }
       .organization-photo-frame { width:100%; aspect-ratio:1; height:auto; min-width:0; min-height:0; overflow:hidden; border-radius:12px; }
-      .organization-image-placeholder { display:grid; place-items:center; width:100%; height:100%; min-height:0; padding:7px; background:linear-gradient(145deg,#eee8f3,#d9e8fa); color:var(--black); text-align:center; font-size:12px; font-weight:800; }
+      /*写真未登録の団体の表示*/
+      .organization-image-placeholder { display:grid; place-items:center; width:100%; height:100%; min-height:0; padding:7px; background:linear-gradient(145deg,#eee8f3,#d9faf0); }
       .organization-photo-frame img { display:block; width:100%; height:100%; object-fit:cover; border-radius:12px; }
-      .ex-row .ex-title { font-size:15px; line-height:1.4; overflow-wrap:anywhere; }
-      .ex-row .ex-desc { display:-webkit-box; margin-top:5px; overflow:hidden; -webkit-box-orient:vertical; -webkit-line-clamp:2; font-size:12px; line-height:1.5; color:var(--muted); }
-      .ex-tags { display:block; margin-top:5px; font-size:11px; line-height:1.4; color:#8b7188; }
+      /*団体名*/
+      .ex-row .ex-title { font-size:17px; line-height:2; overflow-wrap:anywhere; color: var(--black); }
+      /*団体の説明文*/
+      .ex-row .ex-desc { display:-webkit-box; margin-top:5px; overflow:hidden; -webkit-box-orient:vertical; -webkit-line-clamp:2; font-size:12px; line-height:1.5; color:var(--black); }
+      /*団体の区分け（絞り込み）*/ 
+      .ex-tags { display:block; margin-top:5px; font-size:11px; line-height:1.4; color:var(--black);}
       .ex-card-main:focus-visible, .favorite-button:focus-visible { outline:3px solid #ad8bc5; outline-offset:2px; }
       .detail-performances { display:grid; gap:7px; margin:0 0 14px; }
       .detail-performance-row { padding:9px 11px; border-radius:10px; background:#f5f5f1; color:var(--black); font-size:13px; font-weight:700; line-height:1.55; }
-      .map-location-notice { color:var(--muted); font-size:11px; }
+      .map-location-notice { color:var(--red); font-size:11px; }
       .favorite-button { appearance:none; display:grid; place-items:center; width:46px; height:46px; padding:0; border:1px solid transparent; border-radius:12px; background:transparent; color:#C76B91; font-family:inherit; font-size:27px; line-height:1; text-align:center; cursor:pointer; }
       .target-choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
       .target-option { display:flex; align-items:center; gap:8px; min-height:44px; padding:7px 9px; border-radius:10px; background:#f5f5f1; color:var(--black); font-size:13px; font-weight:700; cursor:pointer; }
       .target-option:has(input:checked) { background:#eee6f2; color:#683d72; }
       .target-option input { width:19px; height:19px; flex:none; accent-color:#8c5c95; }
-      .organization-detail { grid-column:1/-1; width:100%; margin:6px 0 14px; padding:14px; border:1px solid var(--line); border-radius:16px; background:#ffffffed; box-shadow:var(--shadow); }
+      .organization-detail { grid-column:1/-1; width:100%; margin:6px 0 14px; padding:14px; border:2px solid var(--line); border-radius:16px; background:#ffffffed; box-shadow:var(--shadow); }
       .favorite-mark { display:inline-grid; place-items:center; width:46px; height:46px; color:#C76B91; font-size:27px; line-height:1; vertical-align:middle; }
       #favoritesOnlyToggle { display:inline-flex; align-items:center; gap:4px; min-height:46px; padding:0 12px; }
       .target-option:first-child { grid-column:auto; }
@@ -1279,7 +1298,9 @@
             <div class="suggestions" id="exSuggest"></div>
           </div>
           <div class="search-filters">
-            <button id="categoryFilterToggle" class="search-filter-button" type="button" aria-expanded="false">絞り込む <span id="categoryFilterArrow" aria-hidden="true">⌄</span></button>
+            <button id="categoryFilterToggle" class="search-filter-button" type="button" aria-expanded="false">
+              絞り込む 
+              <span id="categoryFilterArrow" class="material-symbols-rounded" aria-hidden="true"></span></button>
             <button id="favoritesOnlyToggle" class="search-filter-button" type="button" aria-pressed="false"><span class="favorite-mark" aria-hidden="true">♡</span><span>お気に入り</span></button>
           </div>
           <div id="categoryFilterPanel" class="category-filter-panel" hidden>
@@ -1342,7 +1363,7 @@
             <div class="nav-field-label">目的地</div>
             <button type="button" class="nav-select-field" id="destinationToggle" aria-expanded="false" aria-controls="destinationPicker">
               <span class="nav-select-copy"><strong id="destinationSummary">目的地を選んでください</strong></span>
-              <span class="nav-chevron" aria-hidden="true">⌄</span>
+              <span class="material-symbols-rounded" aria-hidden="true">arrow_drop_down</span>
             </button>
             <div class="nav-expand-panel" id="destinationPicker" hidden>
               <div class="nav-destination-search-label">団体名・建物名から探す</div>
@@ -1378,7 +1399,7 @@
             </div>
             <div class="scanner-video-wrap">
               <span id="scannerPlaceholder" style="color:#fff;font-size:12px;padding:12px;text-align:center">カメラを起動しています</span>
-              <video id="locationVideo" playsinline muted hidden></video>
+              <video id="locationVideo" playsinline red hidden></video>
             </div>
             <div class="scanner-status" id="scannerStatus" aria-live="polite">QRコードをカメラに映してください。</div>
             <details class="qr-test-panel">
@@ -2832,11 +2853,9 @@ document.getElementById("prevBtn").addEventListener("click", () => {
         root.querySelectorAll("img[data-image-source]").forEach((image) => {
           const source = image.dataset.imageSource;
           delete image.dataset.imageSource;
+
           setLazyImage(image, source, () => {
-            image.replaceWith(Object.assign(document.createElement("span"), {
-              className: "organization-image-placeholder",
-              textContent: "写真未登録",
-            }));
+            image.style.display = "none";
           });
         });
       }
@@ -3216,9 +3235,15 @@ document.getElementById("prevBtn").addEventListener("click", () => {
         const button = $("#categoryFilterToggle");
         const arrow = $("#categoryFilterArrow");
         if (!button) return;
+
         const activeCount = selectedOrganizationFilters.has("すべて") ? 0 : selectedOrganizationFilters.size;
-        button.firstChild.textContent = activeCount ? `条件を変更（${activeCount}件選択中） ` : "絞り込む ";
-        arrow.textContent = categoryFilterOpen ? "⌃" : "⌄";
+
+        button.firstChild.textContent = activeCount
+          ? `条件を変更（${activeCount}件選択中） `
+          : "絞り込む ";
+
+        arrow.textContent = categoryFilterOpen ? "arrow_drop_up" : "arrow_drop_down";
+
         button.setAttribute("aria-expanded", String(categoryFilterOpen));
       }
       function getFilteredOrganizations(query = "") {
@@ -3261,7 +3286,7 @@ document.getElementById("prevBtn").addEventListener("click", () => {
         $("#exCount").textContent = items.length + " 団体";
         list.innerHTML = items.length
           ? items.map((x) => {
-              const media = x.image ? `<img data-image-source="${escapeHtml(x.image)}" alt="${escapeHtml(x.name)}の写真">` : '<span class="organization-image-placeholder">写真未登録</span>';
+              const media = x.image ? `<img data-image-source="${escapeHtml(x.image)}" alt="${escapeHtml(x.name)}の写真">` : '<span class="organization-image-placeholder"></span>';
               return `<div class="ex-row"><div class="ex-card ${selectedOrganization?.id === x.id ? "selected" : ""}" data-id="${x.id}"><button class="ex-card-main" type="button" data-id="${x.id}" aria-expanded="${keepDetailOpen && selectedOrganization?.id === x.id}"><span class="organization-photo-frame">${media}</span><span class="ex-info"><span class="ex-title">${escapeHtml(x.name)}</span><span class="ex-desc">${escapeHtml(x.listDescription || "説明は登録されていません。")}</span><span class="ex-tags">${organizationTags(x).map(escapeHtml).join(" · ")}</span></span></button><button class="favorite-button ${favoriteIds.has(x.id) ? "is-favorite" : ""}" type="button" aria-label="お気に入り${favoriteIds.has(x.id) ? "解除" : "追加"}" aria-pressed="${favoriteIds.has(x.id)}" data-favorite-toggle="${x.id}">${favoriteGlyph(x.id)}</button></div></div>`;
             }).join("")
           : '<div class="empty">該当する展示団体はありません</div>';
