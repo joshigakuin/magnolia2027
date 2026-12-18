@@ -191,22 +191,20 @@
       /*画面下部の4つのタブ*/
       .tabs {
         position: fixed;
-        left: 16px;
-        right: 16px;
+        left: 0px;
+        right: 0px;
         bottom: 0;
         z-index: 1000;
-        height: 70px;
-
-        margin: 0 0 12px;
-        padding: 6px;
+        height: 65px;
+        margin: 0;
+        padding: 0px;
 
         display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: repeat(5, minmax(0, 1fr));
         gap: 8px;
 
         background: #ffffff;
         border: 1px solid #e3e7df;
-        border-radius: 20px;
         box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
 
         box-sizing: border-box;
@@ -1160,8 +1158,6 @@
         letter-spacing: 0.06em;
       }
       /* Main navigation and planning subviews use larger, phone-friendly hit areas. */
-      .tabs { left: 8px; right: 8px; padding: 5px; gap: 3px; }
-      .tab { min-height: 52px; padding: 9px 2px; font-size: 13px; line-height: 1.2; }
       .planning-switch { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:5px 0 16px; padding:5px; border-radius:15px; background:#e9ebe4; }
       .planning-choice { min-height:54px; border:0; border-radius:11px; background:transparent; color:#626b61; font:inherit; font-size:15px; font-weight:900; cursor:pointer; }
       .planning-choice.active { background:white; color:var(--green); box-shadow:0 2px 8px #18211712; }
@@ -1271,6 +1267,11 @@
         <button class="tab" data-tab="tickets">
           <span class="material-symbols-rounded" aria-hidden="true">confirmation_number</span>
           <span>整理券</span>
+        </button>
+
+        <button class="tab">
+          <span class="material-symbols-rounded" aria-hidden="true">fastfood</span>
+          <span>食事メニュー</span>
         </button>
 
       </nav>
