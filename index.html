@@ -47,7 +47,7 @@
 
       body {
         margin: 0;
-        font-family: "DM Sans", "Noto Sans JP", sans-serif;
+        font-family: "DM Sans", "Zen Kaku Gothic New", sans-serif;
         /*左から順に使えるフォントを探す*/
         -webkit-font-smoothing: antialiased;
         isolation: isolate;
@@ -222,7 +222,6 @@
         border: 0;
         background: transparent;
         padding: 11px 4px;
-        border-radius: 11px;
         color: var(--gray);
         font-family: inherit;
         font-size: 11px;
@@ -244,20 +243,16 @@
 
       /*選択中のタブ*/
       .tab.active {
-        background: var(--green);
-        color: #fff;
-        box-shadow: 0 2px 8px #18211712;
-        
+        background: transparent;
+        color: var(--green);        
       }
 
       .tab.active .material-symbols-rounded {
-        color: #fff;
+        color: var(--green);
       }
       .tab .material-symbols-rounded { color: var(--gray); }
 
-      .content {
-        padding: 0 16px;
-      }
+      .content {padding: 0 16px;}
 
       /*fadeは0.2秒かけて動かす*/
       .panel {
