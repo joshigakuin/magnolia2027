@@ -1001,7 +1001,10 @@
       .nav-setup-view { max-width: 620px; margin: 0 auto; }
       /*行き先ナビの「目的地、現在地」など*/
       .nav-field-label { margin: 16px 2px 7px; color: var(--green); font-size: 13px; font-weight: 800; }
-      .nav-field-row { display: grid; grid-template-columns: minmax(0,1fr) 82px; gap: 9px; }
+      .nav-origin-picker { display:grid; gap:14px; }
+      .nav-origin-or { margin:0; color:#929a92; font-size:16px; text-align:center; }
+      .nav-origin-search { box-sizing:border-box; width:100%; height:68px; padding:0 16px 0 46px; border:2px solid var(--line); border-radius:15px; background:#fff; box-shadow:var(--shadow); font:inherit; }
+      .nav-origin-picker .nav-qr-button { width:100%; }
       /*現在地コード入力欄*/
       .nav-field-row .location-code-input { width:100%; min-width:0; height:68px; border:2px solid var(--line); border-radius:16px; padding:0 14px; background:#fff; color:var(--black); font:inherit; box-shadow:var(--shadow); }
       /*目的地の入力欄*/
@@ -1353,16 +1356,24 @@
               <div><div class="eyebrow">CAMPUS NAVIGATION</div><h2>行き先ナビ</h2></div>
             </div>
             <div class="nav-field-label">現在地</div>
-          <div class="nav-field-row">
-              <input id="locationNumber" class="location-code-input" inputmode="text" autocomplete="off" placeholder="現在地コードを入力" aria-label="現在地コード" />
+            <button type="button" class="nav-select-field" id="currentLocationToggle" aria-expanded="false" aria-controls="currentLocationPicker">
+              <span class="nav-select-copy"><strong id="currentLocation">現在地を設定</strong></span>
+              <span class="material-symbols-rounded" aria-hidden="true">arrow_drop_down</span>
+            </button>
+            <div class="nav-expand-panel nav-origin-picker" id="currentLocationPicker" hidden>
               <button type="button" class="nav-qr-button" id="startQrButton" aria-expanded="false" aria-controls="qrScannerPanel">
                 <span class="material-symbols-rounded" aria-hidden="true">Qr_Code_2</span><span id="qrButtonLabel">QRを読む</span>
               </button>
+              <p class="nav-origin-or">または</p>
+              <input id="locationNumber" class="location-code-input nav-origin-search" inputmode="text" autocomplete="off" placeholder="現在地コードを入力" aria-label="現在地コード" />
+              <p class="nav-origin-or">または</p>
+              <div class="search-wrap">
+                <span class="material-symbols-rounded search-icon">search</span>
+                <input id="originSearch" class="nav-origin-search" placeholder="団体名を検索" autocomplete="off" aria-label="団体名を検索" />
+                <div class="suggestions" id="originSuggest"></div>
+              </div>
             </div>
             <span id="currentId" hidden></span>
-            <div class="nav-select-field nav-origin-status" id="originStatus" aria-live="polite" hidden>
-              <span class="nav-select-copy"><small>あなたの現在地</small><strong id="currentLocation"></strong></span>
-            </div>
             <div class="nav-field-label">目的地</div>
             <button type="button" class="nav-select-field" id="destinationToggle" aria-expanded="false" aria-controls="destinationPicker">
               <span class="nav-select-copy"><strong id="destinationSummary">目的地を選んでください</strong></span>
@@ -3874,19 +3885,30 @@
         $("#currentLocation").textContent = "";
         $("#currentId").textContent = "";
         $("#locationNumber").value = "";
-        $("#originStatus").hidden = true;
         return null;
       }
       let startId = resolveStart();
       function setCurrentLocation(place) {
         startId = place.id;
-        $("#currentLocation").textContent = place.name;
+        const locationName = place.label || place.name;
+        $("#currentLocation").textContent = locationName;
         $("#currentId").textContent = place.id;
-        $("#originStatus").hidden = false;
-        $("#navigatorMessage").textContent = `現在地を設定しました：${place.name}`;
+        $("#navigatorMessage").textContent = `現在地を設定しました：${locationName}`;
         $("#locationNumber").value = place.number || "";
+        $("#originSearch").value = "";
+        $("#originSuggest").classList.remove("show");
+        $("#currentLocationPicker").hidden = true;
+        $("#currentLocationToggle").setAttribute("aria-expanded", "false");
         if (!$("#navigatorRouteView").hidden && routeDestination)
           renderRouteForSelection();
+      }
+      function setOrganizationAsCurrentLocation(organization) {
+        const location = organization?.location;
+        if (!location?.building) return;
+        const candidates = placeData.filter((place) => place.building === location.building);
+        const place = candidates.find((candidate) => candidate.floor === location.floor) || candidates[0];
+        if (place) setCurrentLocation({ ...place, label: organization.name });
+        else $("#navigatorMessage").textContent = "この団体の現在地を設定できませんでした。";
       }
       function resolveQrLocation(value) {
         let raw = String(value || "").trim();
@@ -4023,6 +4045,7 @@
               lastRejectedQr = "";
               if (place.id === startId) {
                 scannerLocked = true;
+                setCurrentLocation(place);
                 stopLocationScanner(`現在地はすでに${place.name}です。`);
                 return;
               }
@@ -4050,6 +4073,11 @@
       }
 
       $("#startQrButton").addEventListener("click", startLocationScanner);
+      $("#currentLocationToggle").addEventListener("click", () => {
+        const panel = $("#currentLocationPicker");
+        panel.hidden = !panel.hidden;
+        $("#currentLocationToggle").setAttribute("aria-expanded", String(!panel.hidden));
+      });
       $("#backNavigatorCamera").addEventListener("click", () => {
         stopLocationScanner("QR読み取りを終了しました。");
       });
@@ -4267,7 +4295,7 @@
             ? `${routeTargetLabel}（${routeDestination.name}）`
             : routeTargetLabel
           : routeDestination.name;
-        $("#routeTitle").textContent = `${current?.name || startId} → ${destinationLabel}`;
+        $("#routeTitle").textContent = `${$("#currentLocation").textContent || current?.name || startId} → ${destinationLabel}`;
         const floorNote = $("#routeFloorNote");
         floorNote.hidden = !routeFloor;
         floorNote.textContent = routeFloor
@@ -4367,6 +4395,12 @@
         $("#exSuggest"),
         () => getFilteredOrganizations($("#exSearch").value),
         openOrganizationDetail,
+      );
+      suggestions(
+        $("#originSearch"),
+        $("#originSuggest"),
+        organizations,
+        setOrganizationAsCurrentLocation,
       );
       suggestions(
         $("#destSearch"),
