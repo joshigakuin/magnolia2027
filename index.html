@@ -19,7 +19,8 @@
     />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">    <style>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
       :root {
         --black: #000000;
         --red: #fe0b0b;
@@ -222,7 +223,7 @@
         padding: 11px 4px;
         color: var(--gray);
         font-family: inherit;
-        font-size: 11px;
+        font-size: 13px;
         font-weight: 700;
         cursor: pointer;
         transition: 0.2s;
@@ -1295,7 +1296,7 @@
             <button id="categoryFilterToggle" class="search-filter-button" type="button" aria-expanded="false">
               カテゴリー
               <span id="categoryFilterArrow" class="material-symbols-rounded" aria-hidden="true"></span></button>
-            <button id="favoritesOnlyToggle" class="search-filter-button" type="button" aria-pressed="false"><span class="favorite-mark" aria-hidden="true">♡</span><span>お気に入り</span></button>
+            <button id="favoritesOnlyToggle" class="search-filter-button" type="button" aria-pressed="false"><span class="favorite-mark" aria-hidden="true">♡</span></button>
           </div>
           <div id="categoryFilterPanel" class="category-filter-panel" hidden>
             <div class="category-filter-grid" id="categoryFilterGrid" role="group" aria-label="カテゴリで絞り込む"></div>
@@ -3233,6 +3234,9 @@ document.getElementById("prevBtn").addEventListener("click", () => {
         const activeCount = selectedOrganizationFilters.has("すべて") ? 0 : selectedOrganizationFilters.size;
 
         button.classList.toggle("active", activeCount > 0);
+        button.firstChild.textContent = activeCount
+          ? "選択中"
+          : "カテゴリー";
 
         arrow.textContent = categoryFilterOpen ? "arrow_drop_up" : "arrow_drop_down";
 
