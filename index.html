@@ -46,7 +46,7 @@
 
       body {
         margin: 0;
-        font-family: "DM Sans", "Noto Sans JP", sans-serif;
+        font-family: "Noto Sans JP", "DM Sans", sans-serif;
         /*左から順に使えるフォントを探す*/
         -webkit-font-smoothing: antialiased;
         isolation: isolate;
@@ -243,7 +243,7 @@
       /*選択中のタブ*/
       .tab.active {
         background: transparent;
-        color: var(--green);        
+        color: var(--green);
       }
 
       .tab.active .material-symbols-rounded {
@@ -528,10 +528,12 @@
       .timeline-row { height:78px; min-height:0; border-bottom:0; }
       .timeline-row .timeline-name { height:100%; min-height:0; box-sizing:border-box; border-bottom:2px solid var(--line); background:#fff; }
       .timeline-track { position:relative; height:78px; min-height:0; box-sizing:border-box; border-bottom:2px solid var(--line); background-image:repeating-linear-gradient(to right, transparent 0 calc(var(--half-hour) - 1px), #e7ebe3 calc(var(--half-hour) - 1px) var(--half-hour)); }
-      .timeline-event { position:absolute; top:8px; height:62px; min-width:3px; overflow:hidden; padding:5px; border:0; border-left:3px solid var(--green); border-radius:7px; background:#e9f0e8; color:#2d4435; text-align:left; font:inherit; font-size:9px; line-height:1.25; cursor:pointer; }
-      .timeline-event:nth-of-type(2n) { border-left-color:#e39a38; background:#fff0d9; }
-      .timeline-event strong,.timeline-event span { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-      .timeline-event span { margin-top:3px; font-size:8px; font-weight:800; }
+      .timeline-event { position:absolute; top:8px; height:62px; min-width:48px; overflow:hidden; padding:4px; border:1px solid var(--green); border-radius:7px; background:#e9f0e8; color:#2d4435; text-align:center; font:inherit; font-size:16px; line-height:1.2; cursor:pointer; }
+      .timeline-event-time { display:flex; flex-direction:column; justify-content:center; height:100%; gap:2px; font-variant-numeric:tabular-nums; }
+      .timeline-event.ticket-booked::after { content:'🎟'; position:absolute; right:3px; top:2px; font-size:12px; }
+      .timeline-name, .timeline-tick, .timeline-event, .schedule-empty, .unscheduled { font-size:16px; }
+      .timeline-name small { font-size:16px; }
+      .timeline-event-time span { white-space:nowrap; }
       .timeline-event.ticket-booked::after { content:'🎟'; position:absolute; right:3px; top:2px; }
       @media(max-width:420px){ .timeline-ruler,.timeline-row{grid-template-columns:112px auto}.timeline-name{width:112px}.tab{font-size:10px;padding:10px 2px} }
 
@@ -1207,7 +1209,7 @@
       .ex-row .ex-title { font-size:17px; line-height:2; overflow-wrap:anywhere; color: var(--black); }
       /*団体の説明文*/
       .ex-row .ex-desc { display:-webkit-box; margin-top:5px; overflow:hidden; -webkit-box-orient:vertical; -webkit-line-clamp:2; font-size:12px; line-height:1.5; color:var(--black); }
-      /*団体の区分け（絞り込み）*/ 
+      /*団体の区分け（絞り込み）*/
       .ex-tags { display:block; margin-top:5px; font-size:11px; line-height:1.4; color:var(--black);}
       .ex-card-main:focus-visible, .favorite-button:focus-visible { outline:3px solid #ad8bc5; outline-offset:2px; }
       .detail-performances { display:grid; gap:7px; margin:0 0 14px; }
@@ -1227,6 +1229,12 @@
       @media(max-width:360px){ .tab{font-size:10px}.ticket-org-meta{font-size:13px}.organization-detail-title h2{font-size:18px} }
       @media(max-width:390px){ .nav-field-row{grid-template-columns:minmax(0,1fr) 72px;gap:7px}.nav-select-field{padding:10px;gap:8px}.nav-select-copy strong{font-size:14px}.nav-qr-button{font-size:10px}.nav-go-button{min-height:58px;font-size:30px}.nav-route-header{grid-template-columns:42px minmax(0,1fr) auto;gap:6px}.nav-route-title{font-size:14px} }
       @media(min-width:700px){ .app{max-width:850px}.ex-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))} }
+
+      /* Keep mobile Japanese text sans-serif and improve small-screen readability. */
+      html, body, button, input, select, textarea { font-family: "Noto Sans JP", "DM Sans", sans-serif; }
+      body { font-size:16px; }
+      button, input, select, textarea { font-size:16px; }
+      body :is(p, label, small, figcaption, .count, .nav-field-label, .nav-message, .nav-destination-search-label, .nav-select-copy, .nav-select-copy strong, .nav-route-title, .nav-route-meta, .route-caption, .timeline-name, .timeline-tick, .timeline-tick span, .schedule-empty, .unscheduled, .ex-title, .ex-desc, .ex-floor, .map-title, .map-bottom, .ticket-meta, .ticket-status, .ticket-reminder, .mypage-empty, .category-tab, .detail-map-tab) { font-size:max(16px, 1em); }
     </style>
   </head>
 
@@ -2744,76 +2752,6 @@
         }
       };
 
-// スライドの現在位置を管理する変数
-let currentSlideIndex = 0;
-let currentRouteImages = [];
-
-// ==========================================
-// 2. ナビゲーションを表示する関数（ハブ経由なし）
-// ==========================================
-function displayRoute(startId, destId) {
-  // 直行ルートデータから画像の配列を直接取得
-  const images = directRoutes[startId]?.[destId];
-  
-  if (!images || images.length === 0) {
-    console.error("指定されたルートの案内画像が見つかりません。");
-    return;
-  }
-
-  // データを変数に保存
-  currentRouteImages = images;
-  currentSlideIndex = 0;
-
-  // HTML要素の取得
-  const slideWrap = document.getElementById("slideWrap");
-  const routeStep = document.getElementById("routeStep");
-  
-  // 画面の更新（1枚目の画像を表示）
-  renderLegacyRouteImage();
-  
-  // ステップ数（例: 1 / 3）を更新
-  routeStep.textContent = `(1 / ${currentRouteImages.length})`;
-  
-  // ボタンの有効・無効を切り替え
-  updateNavButtons();
-}
-
-function renderLegacyRouteImage() {
-  const image = document.createElement("img");
-  image.alt = "ルート案内";
-  image.className = "route-img";
-  image.style.width = "100%";
-  setLazyImage(image, currentRouteImages[currentSlideIndex]);
-  document.getElementById("slideWrap").replaceChildren(image);
-}
-
-// ==========================================
-// 3. ボタンの表示切り替えとイベント処理
-// ==========================================
-function updateNavButtons() {
-  document.getElementById("prevBtn").disabled = (currentSlideIndex === 0);
-  document.getElementById("nextBtn").disabled = (currentSlideIndex === currentRouteImages.length - 1);
-}
-
-// 次へボタンの挙動
-document.getElementById("nextBtn").addEventListener("click", () => {
-  if (currentSlideIndex < currentRouteImages.length - 1) {
-    currentSlideIndex++;
-    renderLegacyRouteImage();
-    document.getElementById("routeStep").textContent = `(${currentSlideIndex + 1} / ${currentRouteImages.length})`;
-    updateNavButtons();
-  }
-});
-
-// 前へボタンの挙動
-document.getElementById("prevBtn").addEventListener("click", () => {
-  if (currentSlideIndex > 0) {
-    currentSlideIndex--;
-    renderLegacyRouteImage();
-    document.getElementById("routeStep").textContent = `(${currentSlideIndex + 1} / ${currentRouteImages.length})`;
-    updateNavButtons();
-  }
-});
       const $ = (s) => document.querySelector(s);
       // PNG/JPEGの画像はWebP版を優先し、未配置なら元画像に戻す。
       function setLazyImage(image, source, onFailure) {
@@ -3153,7 +3091,8 @@ document.getElementById("prevBtn").addEventListener("click", () => {
         routeDestination = null,
         routeFloor = null,
         routeTargetLabel = null,
-        routeTargetId = null;
+        routeTargetId = null,
+        routeTargetLocation = null;
       function mins(s) {
         const [h, m] = s.split(":").map(Number);
         return h * 60 + m;
@@ -3771,10 +3710,9 @@ document.getElementById("prevBtn").addEventListener("click", () => {
             if (lane < 0) lane = laneEnds.length;
             laneEnds[lane] = e._end;
             const org = organizationById(e.organizationId);
-            const title = e.title || org?.name || "企画名未登録";
             const ownsTicket = myTicketRows.some((ticket) => ticket.status === "active" && ticket.organizationId === e.organizationId && ticket.periodId === ticketCatalog?.period?.id && formatDateTime(ticket.programStartsAt) === e.start && formatDateTime(ticket.programEndsAt) === e.end);
-            const left = (e._start-first)*pxPerMinute, width = Math.max(8,(e._end-e._start)*pxPerMinute);
-            return `<button class="timeline-event ${ownsTicket ? "ticket-booked" : ""}" data-event-index="${e._eventIndex}" type="button" style="left:${left}px;width:${width}px;top:${8+lane*47}px" title="${title}｜${clockLabel(e._start)}〜${clockLabel(e._end)}"><strong>${title}</strong><span>${clockLabel(e._start)}〜${clockLabel(e._end)}</span></button>`;
+            const left = (e._start-first)*pxPerMinute, width = Math.max(48,(e._end-e._start)*pxPerMinute);
+            return `<button class="timeline-event ${ownsTicket ? "ticket-booked" : ""}" data-event-index="${e._eventIndex}" type="button" style="left:${left}px;width:${width}px;top:${8+lane*47}px" title="${clockLabel(e._start)}〜${clockLabel(e._end)}"><span class="timeline-event-time"><span>${clockLabel(e._start)}</span><span>${clockLabel(e._end)}</span></span></button>`;
           }).join("");
           const rowHeight = Math.max(78, 78 + Math.max(0, laneEnds.length - 1) * 47);
           let label = targetLabel(target);
@@ -4130,6 +4068,7 @@ document.getElementById("prevBtn").addEventListener("click", () => {
           routeFloor = null;
           routeTargetLabel = null;
           routeTargetId = null;
+          routeTargetLocation = null;
           renderDestinationSummary();
           $("#navigatorMessage").textContent = "";
           return;
@@ -4247,7 +4186,7 @@ document.getElementById("prevBtn").addEventListener("click", () => {
         }
         if (routeTargetId) {
           const organization = organizationById(routeTargetId);
-          const location = organization?.location;
+          const location = routeTargetLocation || organization?.location;
           const building = location?.building || routeDestination.name;
           const floor = $("#destinationFloor").hidden
             ? ""
@@ -4278,6 +4217,7 @@ document.getElementById("prevBtn").addEventListener("click", () => {
         routeFloor = floor ? `${floor}階${room ? `・${room}教室` : ""}` : room ? `${room}教室` : null;
         routeTargetLabel = manualDestinationLabel(selectedDestinationBuilding, floor, room);
         routeTargetId = null;
+        routeTargetLocation = null;
         renderDestinationSummary();
         $("#destSearch").value = "";
         $("#navigatorMessage").textContent = "";
@@ -4294,6 +4234,7 @@ document.getElementById("prevBtn").addEventListener("click", () => {
         routeFloor = selectedFloor ? `${selectedFloor}階${selectedRoom ? `・${selectedRoom}教室` : ""}` : selectedRoom ? `${selectedRoom}教室` : floor;
         routeTargetLabel = targetLabel;
         routeTargetId = targetId;
+        routeTargetLocation = organizationLocation;
         $("#destSearch").value = targetLabel || dest.name;
         renderDestinationSummary();
         $("#destinationPicker").hidden = true;
@@ -4430,9 +4371,17 @@ document.getElementById("prevBtn").addEventListener("click", () => {
       suggestions(
         $("#destSearch"),
         $("#destSuggest"),
-        organizations,
-        (organization) => {
-          if (!organization) return;
+        [
+          ...organizations.map((organization) => ({ ...organization, destinationKind: "organization" })),
+          ...quickDestinations.map((place) => ({ ...place, destinationKind: "place" })),
+        ],
+        (selection) => {
+          if (!selection) return;
+          if (selection.destinationKind === "place") {
+            chooseDestination(selection, null, selection.name, null, { building: selection.name });
+            return;
+          }
+          const organization = selection;
           chooseDestination(
             destinationForBuilding(organization.location.building),
             floorForOrganization(organization),
