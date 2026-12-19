@@ -19,10 +19,7 @@
     />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
-    <style>
-      @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800;900&display=swap");
-
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">    <style>
       :root {
         --black: #000000;
         --red: #fe0b0b;
@@ -30,6 +27,7 @@
         --gray: #747a71;
         --line: #036359;/*すべてのタブの枠組み*/
         --orange: #ffb44c;
+        --point: #c4f3d1;
         --shadow: 0 12px 34px #1821170d;
       }
 
@@ -47,7 +45,7 @@
 
       body {
         margin: 0;
-        font-family: "DM Sans", "Zen Kaku Gothic New", sans-serif;
+        font-family: "DM Sans", "Noto Sans JP", sans-serif;
         /*左から順に使えるフォントを探す*/
         -webkit-font-smoothing: antialiased;
         isolation: isolate;
@@ -314,7 +312,7 @@
         border-radius: 14px;
         padding: 14px 42px;
         font-family: inherit;
-        font-size: 13px;
+        font-size: 16px;
         font-weight: 500;
         outline: none;
         box-shadow: var(--shadow);
@@ -1162,7 +1160,7 @@
       .search-filters .material-symbols-rounded{ color: var(--black); }
       /*絞り込む、お気に入りボタン*/
       .search-filter-button { display: flex; justify-content: center; align-items: center; min-height:50px; width:auto; padding:7px 12px; border:0px solid var(--line); border-radius:999px; background:#e6f1e9; color:var(--black); font:inherit; font-size:14px; font-weight:800; cursor:pointer; }
-      .search-filter-button.active { color:#8b4878/*お気に入りの文字色*/; background:#faedf5; border-color:#dfbdd1; }
+      .search-filter-button.active { color: var(--black)/*お気に入りの文字色*/; background:var(--point); border-color:#dfbdd1; }
       .category-filter-panel { margin:7px 0 12px; padding:10px; border:2px solid var(--line); border-radius:14px; background:#fff; }
       .category-filter-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
       .category-filter-option { display:flex; align-items:center; gap:8px; min-height:44px; padding:7px 9px; border-radius:10px; background:#f5f5f1; font-size:13px; font-weight:700; cursor:pointer; }
@@ -1295,7 +1293,7 @@
           </div>
           <div class="search-filters">
             <button id="categoryFilterToggle" class="search-filter-button" type="button" aria-expanded="false">
-              絞り込む 
+              カテゴリー
               <span id="categoryFilterArrow" class="material-symbols-rounded" aria-hidden="true"></span></button>
             <button id="favoritesOnlyToggle" class="search-filter-button" type="button" aria-pressed="false"><span class="favorite-mark" aria-hidden="true">♡</span><span>お気に入り</span></button>
           </div>
@@ -3234,9 +3232,7 @@ document.getElementById("prevBtn").addEventListener("click", () => {
 
         const activeCount = selectedOrganizationFilters.has("すべて") ? 0 : selectedOrganizationFilters.size;
 
-        button.firstChild.textContent = activeCount
-          ? `条件を変更（${activeCount}件選択中） `
-          : "絞り込む ";
+        button.classList.toggle("active", activeCount > 0);
 
         arrow.textContent = categoryFilterOpen ? "arrow_drop_up" : "arrow_drop_down";
 
