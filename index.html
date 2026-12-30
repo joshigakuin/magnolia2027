@@ -516,26 +516,33 @@
       .favorite-entry { width:100%; padding:11px; text-align:left; border:2px solid var(--line); border-radius:11px; background:white; font:inherit; cursor:pointer; }
 
       /* Horizontal time, vertical venue/group rows. Event positions stay minute-precise. */
-      .timeline-scroll { max-width:100%; overflow:auto; border:2px solid var(--line); border-radius:14px; background:#fff; -webkit-overflow-scrolling:touch; }
+      .timeline-scroll { max-width:100%; overflow:auto; border:1px solid #e1e9e2; border-radius:15px; background:rgba(255,255,255,.94); box-shadow:0 6px 20px #203b2410; -webkit-overflow-scrolling:touch; }
       .timeline-canvas { width:max-content; min-width:100%; }
-      .timeline-ruler, .timeline-row { display:grid; grid-template-columns:132px auto; }
-      .timeline-name { position:sticky; left:0; z-index:4; width:132px; padding:8px; border-right:2px solid var(--line); background:#eef2e8; font-size:10px; font-weight:900; }
-      .timeline-ruler { position:sticky; top:0; z-index:6; height:48px; min-height:0; box-sizing:border-box; background:#eef2e8; }
+      .timeline-ruler, .timeline-row { display:grid; grid-template-columns:160px auto; }
+      .timeline-name { position:sticky; left:0; z-index:4; width:160px; min-width:0; padding:8px; border-right:1px solid #e5ece5; background:#f8faf8; font-size:10px; font-weight:800; }
+      .timeline-row .timeline-name { display:flex; align-items:center; }
+      .timeline-name-label { display:block; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+      .timeline-ruler { position:sticky; top:0; z-index:6; height:48px; min-height:0; box-sizing:border-box; background:#f8faf8; }
       .timeline-ruler .timeline-name, .timeline-ruler-track { height:48px; box-sizing:border-box; border-bottom:2px solid var(--line); }
       .timeline-ruler-track { position:relative; }
       .timeline-tick { position:absolute; top:0; bottom:0; width:1px; background:#dfe5da; font-size:9px; font-weight:800; color:#526253; }
       .timeline-tick span { position:relative; left:4px; top:5px; white-space:nowrap; }
-      .timeline-row { height:78px; min-height:0; border-bottom:0; }
-      .timeline-row .timeline-name { height:100%; min-height:0; box-sizing:border-box; border-bottom:2px solid var(--line); background:#fff; }
-      .timeline-track { position:relative; height:78px; min-height:0; box-sizing:border-box; border-bottom:2px solid var(--line); background-image:repeating-linear-gradient(to right, transparent 0 calc(var(--half-hour) - 1px), #e7ebe3 calc(var(--half-hour) - 1px) var(--half-hour)); }
-      .timeline-event { position:absolute; top:8px; height:62px; min-width:48px; overflow:hidden; padding:4px; border:1px solid var(--green); border-radius:7px; background:#e9f0e8; color:#2d4435; text-align:center; font:inherit; font-size:16px; line-height:1.2; cursor:pointer; }
-      .timeline-event-time { display:flex; flex-direction:column; justify-content:center; height:100%; gap:2px; font-variant-numeric:tabular-nums; }
+      .timeline-row { height:116px; min-height:0; border-bottom:0; }
+      .timeline-row .timeline-name { height:100%; min-height:0; box-sizing:border-box; border-bottom:1px solid #e8eee8; background:#fff; }
+      .timeline-track { position:relative; height:116px; min-height:0; box-sizing:border-box; border-bottom:1px solid #e8eee8; background-image:repeating-linear-gradient(to right, transparent 0 calc(var(--half-hour) - 1px), #edf2ed calc(var(--half-hour) - 1px) var(--half-hour)); }
+      .timeline-event { position:absolute; top:8px; height:100px; min-width:0; overflow:hidden; padding:5px 7px; border:1px solid #dce9dd; border-left:3px solid #a7c5ad; border-radius:10px; background:#f1f7f2; box-shadow:0 2px 8px #263d2a0c; color:#304a36; text-align:left; font:inherit; font-size:16px; line-height:1.1; cursor:pointer; }
+      .timeline-event-org, .timeline-event-program { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+      .timeline-event-org { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; white-space:normal; overflow-wrap:anywhere; color:#315b3b; font-weight:800; }
+      .timeline-event-program { margin-top:2px; color:#647466; font-size:14px; }
+      .timeline-event-time { display:flex; flex-direction:column; gap:0; margin-top:2px; color:#4e6251; font-size:14px; font-variant-numeric:tabular-nums; }
       .timeline-event.ticket-booked::after { content:'🎟'; position:absolute; right:3px; top:2px; font-size:12px; }
       .timeline-name, .timeline-tick, .timeline-event, .schedule-empty, .unscheduled { font-size:16px; }
       .timeline-name small { font-size:16px; }
       .timeline-event-time span { white-space:nowrap; }
-      .timeline-event.ticket-booked::after { content:'🎟'; position:absolute; right:3px; top:2px; }
-      @media(max-width:420px){ .timeline-ruler,.timeline-row{grid-template-columns:112px auto}.timeline-name{width:112px}.tab{font-size:10px;padding:10px 2px} }
+      .timeline-event.time-only { height:48px; min-width:0; padding:3px 1px; text-align:center; }
+      .timeline-event.time-only .timeline-event-time { margin:0; line-height:1.2; }
+      .schedule-extra { display:block; width:100%; margin-top:6px; padding:10px; border:1px solid #e1e9e2; border-radius:10px; background:#fff; color:var(--green); text-align:left; font:inherit; cursor:pointer; }
+      @media(max-width:420px){ .tab{font-size:10px;padding:10px 2px} }
 
       .ex-card {
         width: 100%;
@@ -750,67 +757,81 @@
       }
 
       .day-chooser {
-        background: #fff;
-        border: 2px solid var(--line);
-        border-radius: 18px;
-        padding: 20px;
-        box-shadow: var(--shadow);
+        display:grid;
+        grid-template-columns:minmax(0, 1.6fr) 1px minmax(0, 1fr);
+        align-items:center;
+        gap:clamp(8px, 2vw, 22px);
+        margin-bottom:16px;
+      }
+      .day-chooser::before {
+        content:"";
+        grid-column:2;
+        grid-row:1;
+        height:100%;
+        background:#dce5df;
       }
 
-      .day-chooser p {
-        margin: 0 0 15px;
-        font-size: 14px;
-        font-weight: 900;
-        text-align: center;
-      }
-
-      .day-buttons {
+      .day-buttons, .period-buttons {
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        border:1px solid #e1e9e2;
+        border-radius:999px;
+        padding:3px;
+        min-width:0;
       }
+      .day-buttons { grid-column:1; grid-row:1; }
+      .period-buttons { grid-column:3; grid-row:1; }
 
-      .day-choice {
-        border: 3px solid var(--black);/*日程を選択するボタンの枠線*/
-        background: white;/*日程を選択するボタンの色*/
-        border-radius: 14px;
-        padding: 15px 8px;
-        color: var(--black);/*1日目、2日目の文字の色*/
+      .day-choice, .period-choice {
+        min-height: 48px;
+        border: 1px solid transparent;
+        background: transparent;
+        border-radius: 999px;
+        padding: 8px 2px;
+        color: #69766c;
         font-family: inherit;
-        font-size: 15px;
-        font-weight: 900;
+        font-size: 16px;
+        font-weight: 800;
         cursor: pointer;
       }
 
-      .day-choice span {
-        display: block;
-        font-size: 9px;
-        letter-spacing: 0.14em;
-        margin-top: 5px;
-        color: var(--black);/*DAY 1 DAY 2の色*/
+      .day-choice.active, .period-choice.active {
+        border-color: transparent;
+        background: #e3f3ed;
+        color: var(--green);
       }
+      .timetable-category-select {
+        position:relative;
+        display:flex;
+        align-items:center;
+        margin-bottom:12px;
+        color:var(--green);
+      }
+      .timetable-category-select select {
+        appearance:none;
+        width:100%;
+        min-height:48px;
+        border:1px solid #e1e9e2;
+        border-radius:999px;
+        background:#fff;
+        color:#304039;
+        padding:8px 44px;
+        font:inherit;
+        font-size:16px;
+        cursor:pointer;
+      }
+      .timetable-category-select .material-symbols-rounded {
+        position:absolute;
+        pointer-events:none;
+        font-size:24px;
+      }
+      .timetable-category-select .select-icon { left:14px; }
+      .timetable-category-select .select-arrow { right:14px; }
 
-      .selected-day-bar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        background: var(--green);
-        color: #fff;
-        border-radius: 15px;
-        padding: 13px 15px;
-        margin-bottom: 12px;
-      }
-
-      .selected-day-bar .eyebrow {
-        color: #c8d9c9;
-        font-size: 8px;
-      }
-
-      .selected-day-bar strong {
-        display: block;
-        font-size: 16px;
-        margin-top: 3px;
-      }
+      .program-alert-toggle { display:flex; align-items:center; gap:10px; min-height:44px; margin:0 0 12px; color:#667269; font-size:16px; font-weight:700; cursor:pointer; }
+      .program-alert-toggle input { width:20px; height:20px; margin:0; accent-color:var(--green); }
+      .alert-more { margin-top:8px; }
+      .alert-more summary { color:#70552e; font-weight:800; cursor:pointer; }
 
       .back-days {
         border: 1px solid #62658F;
@@ -863,18 +884,19 @@
 
       .target-panel {
         background: #fff;
-        border: 2px solid var(--line);
+        border: 1px solid #e1e9e2;
         border-radius: 14px;
         margin-bottom: 12px;
         overflow: hidden;
+        box-shadow: 0 4px 16px #203b240a;
       }
 
       .target-panel summary {
         cursor: pointer;
         list-style: none;
         padding: 14px;
-        font-size: 11px;
-        font-weight: 900;
+        font-size: 16px;
+        font-weight: 800;
       }
 
       .target-panel summary::-webkit-details-marker {
@@ -1050,10 +1072,9 @@
       /*フロアと位置の間のハイフン*/
       .destination-part-separator { color:var(--green); font-weight:900; }
       .destination-part[hidden], .destination-part-separator[hidden] { display:none; }
-      #destinationFloor[hidden], #destinationRoom[hidden], #destinationFloorSeparator[hidden], #destinationRoomSeparator[hidden] { display:none !important; }
+      #destinationFloor[hidden], #destinationRoom[hidden], #destinationRoomSeparator[hidden] { display:none !important; }
       /* Keep the available selectors tied to the selected destination type. */
       .destination-parts[data-building]:not([data-building=""]):not([data-building="北館"]):not([data-building="南館"]):not([data-building="東館"]) #destinationFloor,
-      .destination-parts[data-building]:not([data-building=""]):not([data-building="北館"]):not([data-building="南館"]):not([data-building="東館"]) #destinationFloorSeparator,
       .destination-parts[data-building]:not([data-building=""]):not([data-building="北館"]):not([data-building="南館"]) #destinationRoom,
       .destination-parts[data-building]:not([data-building=""]):not([data-building="北館"]):not([data-building="南館"]) #destinationRoomSeparator { display:none !important; }
 
@@ -1460,30 +1481,31 @@
             </div>
           </div>
           <div id="dayChooser" class="day-chooser">
-            <p>日程を選択してください</p>
-            <div class="day-buttons">
-              <button class="day-choice" data-day="1">
-                1日目<span>DAY 1</span></button
-              ><button class="day-choice" data-day="2">
-                2日目<span>DAY 2</span>
-              </button>
+            <div class="day-buttons" role="group" aria-label="日程切り替え">
+              <button type="button" class="day-choice active" data-day="1" aria-pressed="true">1日目</button>
+              <button type="button" class="day-choice" data-day="2" aria-pressed="false">2日目</button>
+            </div>
+            <div class="period-buttons" role="group" aria-label="時間帯切り替え">
+              <button type="button" class="period-choice active" data-period="AM" aria-pressed="true">AM 9:30〜13:00</button>
+              <button type="button" class="period-choice" data-period="PM" aria-pressed="false">PM 13:30〜17:00</button>
             </div>
           </div>
-          <div id="timetableContent" hidden>
-            <div class="selected-day-bar">
-              <div>
-                <span class="eyebrow">SELECTED SCHEDULE</span
-                ><strong id="selectedDayLabel"></strong>
-              </div>
-              <button id="backToDays" class="back-days">日程選択に戻る</button>
+          <div id="timetableContent">
+            <div class="timetable-category-select">
+              <span class="material-symbols-rounded select-icon" aria-hidden="true">grid_view</span>
+              <select id="timetableCategory" aria-label="予定カテゴリ">
+                <option value="すべて">すべて</option>
+                <option value="公演">公演</option>
+                <option value="試合">試合</option>
+                <option value="体験">体験</option>
+                <option value="観覧">観覧</option>
+              </select>
+              <span class="material-symbols-rounded select-arrow" aria-hidden="true">expand_more</span>
             </div>
-            <div class="category-tabs" role="tablist" aria-label="予定カテゴリ">
-              <button class="category-tab active" role="tab" aria-selected="true" data-category="公演">
-                公演</button
-              ><button class="category-tab" role="tab" aria-selected="false" data-category="試合">試合</button
-              ><button class="category-tab" role="tab" aria-selected="false" data-category="体験・展示">体験・展示</button
-              >
-            </div>
+            <label class="program-alert-toggle">
+              <input type="checkbox" id="programAlertToggle" />
+              <span>もうすぐ始まるプログラムをお知らせ</span>
+            </label>
             <details class="target-panel" id="targetPanel">
               <summary id="targetSummary">
                 表示する場所・団体（0 / 0 選択中）
@@ -2325,18 +2347,6 @@
           }
         },
         {
-          id: "schedule-009",
-          organizationId: "syodo",
-          scheduleCategory: "体験・展示",
-          day: 1,
-          start: "12:00",
-          end: "12:15",
-          title: "書道班",
-          location:{
-            building: "屋上庭園"
-          }
-        },
-        {
           id: "schedule-010",
           organizationId: "band",
           scheduleCategory: "公演",
@@ -2348,7 +2358,7 @@
         },
         {
           id: "schedule-011",
-          organizationId: "t",
+          organizationId: "v",
           scheduleCategory: "試合",
           day: 1,
           start: "09:30",
@@ -2366,10 +2376,23 @@
           title: "高校バレーボール班",
           
         },
+        {
+          id: "schedule-009",
+          organizationId: "syodo",
+          scheduleCategory: "体験・展示",
+          activityType: "展示",
+          day: 1,
+          start: "12:00",
+          end: "12:15",
+          title: "書道班",
+          location:{
+            building: "屋上庭園"
+          }
+        },
         ...repeatedScheduleEntries(
           {
             organizationId: "syodo",
-            scheduleCategory: "体験・展示",
+            scheduleCategory: "観覧",
             day: 1,
             title: "書道パフォーマンスします",
           },
@@ -2384,7 +2407,7 @@
         ...repeatedScheduleEntries(
         {
           organizationId: "puranaria",
-          scheduleCategory: "体験・展示",
+          scheduleCategory: "体験",
           day: 1,
           title: "白いプラナリア",
         },
@@ -2401,7 +2424,7 @@
         ...repeatedScheduleEntries(
           {
             organizationId: "quiz",
-            scheduleCategory: "体験・展示",
+            scheduleCategory: "体験",
             day: 1,
             title: "クイズ研究会",
           },
@@ -2418,7 +2441,7 @@
         ...repeatedScheduleEntries(
           {
             organizationId: "kagaku",
-            scheduleCategory: "体験・展示",
+            scheduleCategory: "観覧",
             day: 1,
             title: "化学班",
           },
@@ -2435,7 +2458,7 @@
         ...repeatedScheduleEntries(
           {
             organizationId: "tenmon",
-            scheduleCategory: "体験・展示",
+            scheduleCategory: "観覧",
             day: 1,
             title: "天文班",
           },
@@ -2462,7 +2485,7 @@
         ...repeatedScheduleEntries(
           {
             organizationId: "rakugo",
-            scheduleCategory: "体験・展示",
+            scheduleCategory: "観覧",
             day: 1,
             title: "落語研究班",
           },
@@ -2475,7 +2498,7 @@
         ...repeatedScheduleEntries(
           {
             organizationId: "bungei",
-            scheduleCategory: "体験・展示",
+            scheduleCategory: "体験",
             day: 1,
             title: "文芸同好会",
           },
@@ -2488,7 +2511,7 @@
         ...repeatedScheduleEntries(
           {
             organizationId: "anime",
-            scheduleCategory: "体験・展示",
+            scheduleCategory: "観覧",
             day: 1,
             title: "アニメーション研究会",
           },
@@ -2564,6 +2587,16 @@
       ];
       const FLOOR_BUILDINGS = ["北館", "南館", "東館"];
       const CLASSROOMS = ["A", "B", "C", "D", "E"];
+      const TIMETABLE_PERIODS = {
+        1: { AM: [570, 780], PM: [810, 1020] },
+        2: { AM: [540, 750], PM: [780, 990] },
+      };
+      function periodForEntry(entry) {
+        const start = parseClock(entry?.start);
+        const periods = TIMETABLE_PERIODS[Number(entry?.day)];
+        if (start === null || !periods) return null;
+        return ["AM", "PM"].find((period) => start >= periods[period][0] && start < periods[period][1]) || null;
+      }
       function validateFestivalData() {
         const issues = [];
         const organizationIds = new Set();
@@ -2621,17 +2654,22 @@
             if (classroom != null && (!['北館', '南館'].includes(building) || !CLASSROOMS.includes(classroom)))
               issues.push("開催場所の教室情報が不正: " + entry.id);
           }
-          if (!['公演', '試合', '体験・展示'].includes(entry.scheduleCategory))
-            issues.push("スケジュール分類が不正: " + entry.id);
-          if (
-            ['体験・展示'].includes(entry.scheduleCategory) &&
-            organization.hasTimetable !== true
-          )
-            issues.push("タイムテーブル対象の設定がありません: " + entry.id);
-          const start = parseClock(entry.start),
-            end = parseClock(entry.end);
-          if (start == null || end == null || end <= start)
-            issues.push("開催時間が不正: " + entry.id);
+            if (!['公演', '試合', '体験', '観覧'].includes(displayScheduleCategory(entry)))
+              issues.push("スケジュール分類が不正: " + entry.id);
+
+            if (
+              ['体験', '観覧'].includes(displayScheduleCategory(entry)) &&
+              organization.hasTimetable !== true
+            )
+              issues.push("タイムテーブル対象の設定がありません: " + entry.id);
+
+            const start = parseClock(entry.start),
+              end = parseClock(entry.end);
+
+            if (start == null || end == null || end <= start)
+              issues.push("開催時間が不正: " + entry.id);
+            else if (!periodForEntry(entry))
+              issues.push("開催開始が時間帯の範囲外: " + entry.id);
         }
         if (issues.length) console.warn("文化祭データの確認事項", issues);
         return issues;
@@ -3115,31 +3153,44 @@
       function updateAlert() {
         const el = $("#alert");
         const now = nowMins();
-        const performances = selectedFestivalDay === null ? [] : scheduleEntries
+        const showPrograms = $("#programAlertToggle").checked && selectedFestivalDay !== null;
+        const upcoming = !showPrograms ? [] : scheduleEntries
           .filter(
             (e) =>
-              e.scheduleCategory === "公演" &&
-              (!ticketBackendReady() || Boolean(ticketCatalog)) &&
-              !ticketOrgConfig(e.organizationId)?.enabled &&
-              e.day === selectedFestivalDay &&
-              mins(e.start) > now &&
-              mins(e.start) - now <= 30,
+              ["公演", "試合", "体験", "観覧"].includes(displayScheduleCategory(e)) &&
+              Number(e.day) === selectedFestivalDay &&
+              periodForEntry(e) === selectedPeriod &&
+              parseClock(e.start) !== null &&
+              parseClock(e.start) > now &&
+              parseClock(e.start) - now <= 30,
           )
-          .sort((a, b) => mins(a.start) - mins(b.start));
+          .sort((a, b) => parseClock(a.start) - parseClock(b.start));
+        const seenOrganizations = new Set();
+        const performances = upcoming.filter((entry) => {
+          const key = entry.organizationId || entry.id;
+          if (seenOrganizations.has(key)) return false;
+          seenOrganizations.add(key);
+          return true;
+        });
+        const alertKey = `${selectedFestivalDay}:${selectedPeriod}`;
+        const expanded = alertExpansionKey === alertKey && el.querySelector(".alert-more")?.open;
+        alertExpansionKey = alertKey;
         const serverNow = ticketCatalog?.serverNow ? new Date(ticketCatalog.serverNow).getTime() : Date.now();
         const reminders = myTicketRows.filter((t) => t.status === "active" && t.periodId === ticketCatalog?.period?.id && new Date(t.gatherAt).getTime() >= serverNow && new Date(t.gatherAt).getTime() - serverNow <= 10 * 60000);
-        if (!performances.length && !reminders.length && selectedFestivalDay === null) { el.hidden = true; el.replaceChildren(); return; }
+        if (!showPrograms && !reminders.length) { el.hidden = true; el.replaceChildren(); return; }
         el.hidden = false;
-        let html = '<span class="alert-icon">⏰</span><div class="alert-copy"><div class="alert-label">もうすぐ始まるイベント</div>';
-        if (performances.length) html += performances.map((e) => {
+        let html = `<span class="alert-icon">⏰</span><div class="alert-copy"><div class="alert-label">${showPrograms ? "もうすぐ始まるプログラム" : "整理券の集合時刻"}</div>`;
+        const programAlert = (e) => {
           const o = organizationById(e.organizationId);
-          return `<div class="alert-event"><div><div class="alert-title">${e.title || o?.name || "公演"}</div><div class="alert-meta">${escapeHtml(formatLocation(locationForScheduleEntry(e, o)))} · ${e.start}〜${e.end}</div></div><button type="button" data-alert-id="${e.id}">行き方が分からない</button></div>`;
-        }).join("");
+          return `<div class="alert-event"><div><div class="alert-title">${escapeHtml(o?.name || e.title || "団体名未登録")}</div><div class="alert-meta">${escapeHtml(formatLocation(locationForScheduleEntry(e, o)))} · ${e.start}〜${e.end}</div></div><button type="button" data-alert-id="${e.id}">行き方が分からない</button></div>`;
+        };
+        if (performances.length) html += programAlert(performances[0]);
+        if (performances.length > 1) html += `<details class="alert-more" ${expanded ? "open" : ""}><summary>ほか${performances.length - 1}団体を表示</summary>${performances.slice(1).map(programAlert).join("")}</details>`;
         if (reminders.length) html += reminders.map((t) => {
           const o = organizationById(t.organizationId);
           return `<div class="ticket-reminder">まもなく開始 · ${escapeHtml(o?.name || "整理券企画")}<br>集合時刻：${formatDateTime(t.gatherAt)}<br><button type="button" data-reminder-id="${t.id}">整理券を表示</button></div>`;
         }).join("");
-        if (!performances.length && selectedFestivalDay !== null) html += `<div class="alert-empty">${selectedFestivalDay}日目に、まもなく始まる公演はありません</div>`;
+        if (showPrograms && !performances.length) html += `<div class="alert-empty">${selectedFestivalDay}日目に、まもなく始まるプログラムはありません</div>`;
         html += "</div>";
         el.innerHTML = html;
         el.querySelectorAll("[data-alert-id]").forEach((b) =>
@@ -3448,16 +3499,19 @@
             box.classList.remove("show");
         });
       }
-      const scheduleCategories = ["公演", "試合", "体験・展示"];
-      let selectedDay = null,
-        selectedCategory = "公演";
-      let selectedFestivalDay = null;
+      let selectedDay = 1,
+        selectedCategory = "すべて";
+      let selectedFestivalDay = 1,
+        selectedPeriod = "AM",
+        alertExpansionKey = null;
       const targetSelection = new Map();
       function scheduleRows() {
         return scheduleEntries.filter(
           (e) =>
             Number(e.day) === selectedDay &&
-            scheduleCategory(e) === selectedCategory,
+            (selectedCategory === "すべて" || displayScheduleCategory(e) === selectedCategory) &&
+            (periodForEntry(e) === selectedPeriod ||
+              (!periodForEntry(e) && selectedPeriod === "AM")),
         );
       }
       function organizationById(id) {
@@ -3465,6 +3519,11 @@
       }
       function scheduleCategory(e) {
         return e.scheduleCategory;
+      }
+      function displayScheduleCategory(e) {
+        return scheduleCategory(e) === "体験・展示"
+          ? (e.activityType === "展示" ? "観覧" : "体験")
+          : scheduleCategory(e);
       }
       function targetKey(e) {
         const o = organizationById(e.organizationId);
@@ -3474,9 +3533,7 @@
             ? `place:${location.building}|${location.floor || ""}|${location.classroom || ""}`
             : "place:場所未登録||";
         }
-        return scheduleCategory(e) === "体験・展示"
-          ? e.organizationId
-          : o?.location.building || "場所未登録";
+        return e.organizationId || e.id;
       }
       function targetLabel(key) {
         if (key.startsWith("place:")) {
@@ -3492,7 +3549,7 @@
         return [...new Set(scheduleRows().map(targetKey))];
       }
       function selectionKey() {
-        return `${selectedDay}:${selectedCategory}`;
+        return `${selectedDay}:${selectedPeriod}:${selectedCategory}`;
       }
       function ensureTargetSelection() {
         const key = selectionKey();
@@ -3504,7 +3561,7 @@
         ensureTargetSelection();
         const selected = targetSelection.get(selectionKey());
         $("#targetSummary").textContent =
-          `表示する${selectedCategory === "公演" || selectedCategory === "試合" ? "場所" : "団体"}（${all.filter((x) => selected.has(x)).length} / ${all.length} 選択中）`;
+          `表示する${selectedCategory === "すべて" ? "場所・団体" : ["公演", "試合"].includes(selectedCategory) ? "場所" : "団体"}（${all.filter((x) => selected.has(x)).length} / ${all.length} 選択中）`;
       }
       function renderTargetChoices() {
         const targets = currentTargets();
@@ -3662,110 +3719,99 @@
       });
       function renderSchedule() {
         const root = $("#schedule");
-        if (!selectedDay) {
-          root.innerHTML = "";
-          return;
-        }
+        const viewKey = selectionKey();
+        const scrollLeft = root.dataset.viewKey === viewKey ? root.querySelector(".timeline-scroll")?.scrollLeft || 0 : 0;
+        root.dataset.viewKey = viewKey;
         const rows = scheduleRows();
         if (!rows.length) {
-          root.innerHTML =
-            '<div class="schedule-empty">該当する予定はありません</div>';
+          root.innerHTML = '<div class="schedule-empty">該当する予定はありません</div>';
           return;
         }
         ensureTargetSelection();
-        const selected = targetSelection.get(selectionKey()),
-          visible = rows.filter((e) => selected.has(targetKey(e)));
+        const selected = targetSelection.get(selectionKey());
+        const visible = rows.filter((entry) => selected.has(targetKey(entry)));
         if (!visible.length) {
-          root.innerHTML =
-            '<div class="schedule-empty">表示対象が選択されていません</div>';
+          root.innerHTML = '<div class="schedule-empty">表示対象が選択されていません</div>';
           return;
         }
-        const targets = currentTargets().filter((t) => selected.has(t));
-        if (!targets.length) {
-          root.innerHTML =
-            '<div class="schedule-empty">表示対象が選択されていません</div>';
-          return;
-        }
-        const timed = visible
-          .map((e) => ({
-            ...e,
-            _eventIndex: scheduleEntries.findIndex(
-              (entry) => entry.id === e.id,
-            ),
-            _start: parseClock(e.start),
-            _end: parseClock(e.end),
-          }))
-          .filter(
-            (e) => e._start !== null && e._end !== null && e._end > e._start,
-          );
-        const untimed = visible.filter((e) => {
-          const a = parseClock(e.start),
-            b = parseClock(e.end);
-          return a === null || b === null || b <= a;
-        });
-        if (!timed.length) {
-          root.innerHTML = `<div class="schedule-empty">${visible.length ? "時刻が登録された予定はありません" : "該当する予定はありません"}</div>`;
-          return;
-        }
-        const first = Math.floor(Math.min(...timed.map((e) => e._start)) / 30) * 30;
-        const last = Math.ceil(Math.max(...timed.map((e) => e._end)) / 30) * 30;
-        const range = Math.max(30, last - first), pxPerMinute = 3.2;
-        const ticks = [];
-        for (let t = first; t <= last; t += 30) ticks.push(t);
-        const ruler = ticks.map((t) => `<div class="timeline-tick" style="left:${(t-first)*pxPerMinute}px"><span>${clockLabel(t)}</span></div>`).join("");
-        const rowsHtml = targets.map((target) => {
-          const items = timed.filter((e) => targetKey(e) === target).sort((a,b) => a._start-b._start);
-          const laneEnds = [];
-          const cards = items.map((e) => {
-            let lane = laneEnds.findIndex((end) => end <= e._start);
-            if (lane < 0) lane = laneEnds.length;
-            laneEnds[lane] = e._end;
-            const org = organizationById(e.organizationId);
-            const ownsTicket = myTicketRows.some((ticket) => ticket.status === "active" && ticket.organizationId === e.organizationId && ticket.periodId === ticketCatalog?.period?.id && formatDateTime(ticket.programStartsAt) === e.start && formatDateTime(ticket.programEndsAt) === e.end);
-            const left = (e._start-first)*pxPerMinute, width = Math.max(48,(e._end-e._start)*pxPerMinute);
-            return `<button class="timeline-event ${ownsTicket ? "ticket-booked" : ""}" data-event-index="${e._eventIndex}" type="button" style="left:${left}px;width:${width}px;top:${8+lane*47}px" title="${clockLabel(e._start)}〜${clockLabel(e._end)}"><span class="timeline-event-time"><span>${clockLabel(e._start)}</span><span>${clockLabel(e._end)}</span></span></button>`;
-          }).join("");
-          const rowHeight = Math.max(78, 78 + Math.max(0, laneEnds.length - 1) * 47);
-          let label = targetLabel(target);
-          if (selectedCategory === "体験・展示" ) {
-            const desc = Array.from(descriptionForTarget(target)).slice(0,10).join("");
-            label = `${label}<br><small>${desc}</small>`;
+        const indexed = visible.map((entry) => ({
+          ...entry,
+          _eventIndex: scheduleEntries.findIndex((item) => item.id === entry.id),
+          _start: parseClock(entry.start),
+          _end: parseClock(entry.end),
+        }));
+        const validTime = (entry) => entry._start !== null && entry._end !== null && entry._end > entry._start;
+        const timed = indexed.filter((entry) => validTime(entry) && periodForEntry(entry) === selectedPeriod);
+        const untimed = indexed.filter((entry) => !validTime(entry));
+        const outside = indexed.filter((entry) => validTime(entry) && !periodForEntry(entry));
+        const extraList = (entries, label) => entries.length ? `<div class="unscheduled"><strong>${label}</strong>${entries.map((entry) => {
+          const name = organizationById(entry.organizationId)?.name || entry.title || "団体名未登録";
+          return `<button type="button" class="schedule-extra" data-event-index="${entry._eventIndex}">${escapeHtml(name)} · ${escapeHtml(entry.start || "時刻未登録")}〜${escapeHtml(entry.end || "")}</button>`;
+        }).join("")}</div>` : "";
+        let html = "";
+        if (timed.length) {
+          const [first, last] = TIMETABLE_PERIODS[selectedDay][selectedPeriod];
+          const pxPerMinute = 4;
+          const range = last - first;
+          const ticks = [];
+          for (let time = first; time <= last; time += 30) ticks.push(time);
+          const ruler = ticks.map((time) => `<div class="timeline-tick" style="left:${(time-first)*pxPerMinute}px"><span>${clockLabel(time)}</span></div>`).join("");
+          const groups = new Map();
+          for (const entry of timed) {
+            const key = targetKey(entry);
+            if (!groups.has(key)) groups.set(key, []);
+            groups.get(key).push(entry);
           }
-          return `<div class="timeline-row" style="height:${rowHeight}px"><div class="timeline-name">${label}</div><div class="timeline-track" style="height:${rowHeight}px;width:${range*pxPerMinute}px;--half-hour:${30*pxPerMinute}px">${cards}</div></div>`;
-        }).join("");
-        const targetHeader = selectedCategory === "公演" || selectedCategory === "試合" ? "会場" : "団体";
-        let html = `<div class="timeline-scroll"><div class="timeline-canvas"><div class="timeline-ruler"><div class="timeline-name">${targetHeader}</div><div class="timeline-ruler-track" style="width:${range*pxPerMinute}px">${ruler}</div></div>${rowsHtml}</div></div>`;
-        if (untimed.length)
-          html += `<div class="unscheduled"><strong>時間未登録の予定</strong>${untimed
-            .map(
-              (e) => `${targetKey(e)}
-  ：${e.title || organizationById(e.organizationId)?.name || "企画名未登録"}
-  `,
-            )
-            .join("<br>")}</div>`;
-        root.innerHTML = html;
-        root.querySelectorAll(".timeline-event").forEach((card) => {
-          const open = () =>
-            openEventDetail(scheduleEntries[Number(card.dataset.eventIndex)]);
-          card.addEventListener("click", open);
-          card.addEventListener("keydown", (event) => {
-            if (event.key === "Enter" || event.key === " ") {
-              event.preventDefault();
-              open();
-            }
-          });
+          const rowsHtml = [...groups].map(([id, items]) => {
+            const name = targetLabel(id);
+            const compact = items.every((entry) => ["体験", "観覧"].includes(displayScheduleCategory(entry)));
+            const laneEnds = [];
+            const cards = items.sort((a, b) => a._start - b._start).map((entry) => {
+              const timeOnly = ["体験", "観覧"].includes(displayScheduleCategory(entry));
+              const organizationName = organizationById(entry.organizationId)?.name || entry.title || "団体名未登録";
+              const left = (entry._start - first) * pxPerMinute;
+              const durationWidth = (Math.min(entry._end, last) - entry._start) * pxPerMinute;
+              const width = Math.min((last - entry._start) * pxPerMinute, timeOnly ? durationWidth : Math.max(140, durationWidth));
+              let lane = laneEnds.findIndex((end) => end <= entry._start);
+              if (lane < 0) lane = laneEnds.length;
+              laneEnds[lane] = entry._start + width / pxPerMinute;
+              const ownsTicket = myTicketRows.some((ticket) => ticket.status === "active" && ticket.organizationId === entry.organizationId && ticket.periodId === ticketCatalog?.period?.id && formatDateTime(ticket.programStartsAt) === entry.start && formatDateTime(ticket.programEndsAt) === entry.end);
+              const program = entry.title && entry.title !== organizationName ? `<span class="timeline-event-program">${escapeHtml(entry.title)}</span>` : "";
+              const time = `${clockLabel(entry._start)}〜${clockLabel(entry._end)}`;
+              const content = timeOnly ? "" : `<span class="timeline-event-org">${escapeHtml(organizationName)}</span>${program}`;
+              return `<button class="timeline-event ${timeOnly ? "time-only" : ""} ${ownsTicket ? "ticket-booked" : ""}" data-event-index="${entry._eventIndex}" type="button" style="left:${left}px;width:${width}px;top:${8+lane*(timeOnly ? 52 : 108)}px" title="${escapeHtml(organizationName)} ${time}" aria-label="${escapeHtml(organizationName)} ${time}">${content}<span class="timeline-event-time"><span>${clockLabel(entry._start)}</span><span>${clockLabel(entry._end)}</span></span></button>`;
+            }).join("");
+            const rowHeight = (compact ? 64 : 116) + Math.max(0, laneEnds.length - 1) * (compact ? 52 : 108);
+            return `<div class="timeline-row" style="height:${rowHeight}px"><div class="timeline-name" title="${escapeHtml(name)}"><span class="timeline-name-label" style="font-size:${name.length > 11 ? 12 : name.length > 7 ? 14 : 16}px">${escapeHtml(name)}</span></div><div class="timeline-track" style="height:${rowHeight}px;width:${range*pxPerMinute}px;--half-hour:${30*pxPerMinute}px">${cards}</div></div>`;
+          }).join("");
+          html = `<div class="timeline-scroll"><div class="timeline-canvas"><div class="timeline-ruler"><div class="timeline-name">${selectedCategory === "すべて" ? "場所・団体" : ["公演", "試合"].includes(selectedCategory) ? "会場" : "団体"}</div><div class="timeline-ruler-track" style="width:${range*pxPerMinute}px">${ruler}</div></div>${rowsHtml}</div></div>`;
+        }
+        html += extraList(untimed, "時間未登録の予定") + extraList(outside, "時間帯外の予定");
+        root.innerHTML = html || '<div class="schedule-empty">該当する予定はありません</div>';
+        const scroll = root.querySelector(".timeline-scroll");
+        if (scroll) scroll.scrollLeft = scrollLeft;
+        root.querySelectorAll("[data-event-index]").forEach((card) => {
+          card.addEventListener("click", () => openEventDetail(scheduleEntries[Number(card.dataset.eventIndex)]));
         });
       }
       function renderTimetable() {
         if (!selectedDay) return;
-        $("#selectedDayLabel").textContent = `${selectedDay}日目`;
-        document
-          .querySelectorAll(".category-tab")
-          .forEach((b) => {
-            const active = b.dataset.category === selectedCategory;
-            b.classList.toggle("active", active);
-            b.setAttribute("aria-selected", String(active));
-          });
+        document.querySelectorAll(".day-choice").forEach((button) => {
+          const active = Number(button.dataset.day) === selectedDay;
+          button.classList.toggle("active", active);
+          button.setAttribute("aria-pressed", String(active));
+        });
+        document.querySelectorAll(".period-choice").forEach((button) => {
+          const period = button.dataset.period;
+          const [start, end] = TIMETABLE_PERIODS[selectedDay][period];
+          const active = period === selectedPeriod;
+          button.textContent = period;
+          button.setAttribute("aria-label", `${period} ${clockLabel(start)}〜${clockLabel(end)}`);
+          button.title = `${clockLabel(start)}〜${clockLabel(end)}`;
+          button.classList.toggle("active", active);
+          button.setAttribute("aria-pressed", String(active));
+        });
+        $("#timetableCategory").value = selectedCategory;
         renderTargetChoices();
         renderSchedule();
       }
@@ -3773,27 +3819,24 @@
         button.addEventListener("click", () => {
           selectedDay = Number(button.dataset.day);
           selectedFestivalDay = selectedDay;
+          selectedPeriod = "AM";
+          selectedCategory = "すべて";
+          renderTimetable();
           updateAlert();
-          selectedCategory = "公演";
-          $("#dayChooser").hidden = true;
-          $("#timetableContent").hidden = false;
-          renderTimetable();
         }),
       );
-      document.querySelectorAll(".category-tab").forEach((button) =>
+      document.querySelectorAll(".period-choice").forEach((button) =>
         button.addEventListener("click", () => {
-          selectedCategory = button.dataset.category;
+          selectedPeriod = button.dataset.period;
           renderTimetable();
+          updateAlert();
         }),
       );
-      $("#backToDays").addEventListener("click", () => {
-        selectedDay = null;
-        selectedFestivalDay = null;
-        updateAlert();
-        $("#schedule").innerHTML = "";
-        $("#dayChooser").hidden = false;
-        $("#timetableContent").hidden = true;
+      $("#timetableCategory").addEventListener("change", (event) => {
+        selectedCategory = event.target.value;
+        renderTimetable();
       });
+      $("#programAlertToggle").addEventListener("change", updateAlert);
       $("#selectAllTargets").addEventListener("click", () => {
         targetSelection.set(selectionKey(), new Set(currentTargets()));
         renderTargetChoices();
@@ -3828,7 +3871,7 @@
           if (ticketView === "my") refreshTicketData();
           if (selectedTicketSessionId) renderTicketSelection(selectedTicketSessionId);
         }
-        if (name === "timetable") renderSchedule();
+        if (name === "timetable") renderTimetable();
         window.scrollTo({
           top: 0,
           behavior: "smooth",
@@ -3882,7 +3925,7 @@
           url.searchParams.delete("start");
           history.replaceState({}, "", url);
         }
-        $("#currentLocation").textContent = "";
+        $("#currentLocation").textContent = "現在地未設定";
         $("#currentId").textContent = "";
         $("#locationNumber").value = "";
         return null;
@@ -4181,7 +4224,6 @@
           element.style.display = visible ? "" : "none";
         };
         setVisible("#destinationFloor", hasFloor);
-        setVisible("#destinationFloorSeparator", hasFloor);
         setVisible("#destinationRoom", hasRoom);
         setVisible("#destinationRoomSeparator", hasRoom);
         const floorValue = location?.floor == null
@@ -4428,7 +4470,7 @@
       renderQrTestCodes();
       renderOrganizationList();
       renderCampusMap();
-      renderSchedule();
+      renderTimetable();
       renderFavoriteList();
       updateAlert();
       refreshTicketData();
