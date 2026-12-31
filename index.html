@@ -402,12 +402,6 @@
         font-size: 10px;
         font-weight: 700;
       }
-      .ex-category-tabs {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 6px;
-        margin: 0 0 12px;
-      }
       .ex-filter {
         min-width: 0;
         min-height: 42px;
@@ -516,12 +510,16 @@
       .favorite-entry { width:100%; padding:11px; text-align:left; border:2px solid var(--line); border-radius:11px; background:white; font:inherit; cursor:pointer; }
 
       /* Horizontal time, vertical venue/group rows. Event positions stay minute-precise. */
-      .timeline-scroll { max-width:100%; overflow:auto; border:1px solid #e1e9e2; border-radius:15px; background:rgba(255,255,255,.94); box-shadow:0 6px 20px #203b2410; -webkit-overflow-scrolling:touch; }
+      .timeline-scroll { --timeline-label-width:160px; max-width:100%; overflow:auto; border:1px solid #e1e9e2; border-radius:15px; background:rgba(255,255,255,.94); box-shadow:0 6px 20px #203b2410; -webkit-overflow-scrolling:touch; }
       .timeline-canvas { width:max-content; min-width:100%; }
-      .timeline-ruler, .timeline-row { display:grid; grid-template-columns:160px auto; }
-      .timeline-name { position:sticky; left:0; z-index:4; width:160px; min-width:0; padding:8px; border-right:1px solid #e5ece5; background:#f8faf8; font-size:10px; font-weight:800; }
+      .timeline-ruler, .timeline-row { display:grid; grid-template-columns:var(--timeline-label-width) auto; }
+      .timeline-name { position:sticky; left:0; z-index:4; width:var(--timeline-label-width); min-width:0; padding:8px; border-right:1px solid #e5ece5; background:#f8faf8; font-size:10px; font-weight:800; }
       .timeline-row .timeline-name { display:flex; align-items:center; }
       .timeline-name-label { display:block; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+      @media(max-width:600px) {
+        .timeline-scroll { --timeline-label-width:35vw; }
+        .timeline-name-label { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; white-space:normal; overflow-wrap:anywhere; }
+      }
       .timeline-ruler { position:sticky; top:0; z-index:6; height:48px; min-height:0; box-sizing:border-box; background:#f8faf8; }
       .timeline-ruler .timeline-name, .timeline-ruler-track { height:48px; box-sizing:border-box; border-bottom:2px solid var(--line); }
       .timeline-ruler-track { position:relative; }
@@ -845,8 +843,6 @@
         cursor: pointer;
       }
 
-      /*スケジュールタイムテーブルの種類切り替え*/
-      .category-tabs,
       .detail-map-tabs {
         display: flex;
         gap: 0;
@@ -857,7 +853,6 @@
         scrollbar-width: none;
       }
       .detail-map-tabs[hidden] { display:none; }
-      .category-tab,
       .detail-map-tab {
         flex: 1 0 auto;
         min-width: 0;
@@ -874,7 +869,6 @@
         white-space: nowrap;
         cursor: pointer;
       }
-      .category-tab.active,
       .detail-map-tab.active {
         border-bottom-color: var(--green);
         background: transparent;
@@ -1025,10 +1019,12 @@
       .nav-field-label { margin: 16px 2px 7px; color: var(--green); font-size: 13px; font-weight: 800; }
       .nav-origin-picker { display:grid; gap:14px; }
       .nav-origin-or { margin:0; color:#929a92; font-size:16px; text-align:center; }
-      .nav-origin-search { box-sizing:border-box; width:100%; height:68px; padding:0 16px 0 46px; border:2px solid var(--line); border-radius:15px; background:#fff; box-shadow:var(--shadow); font:inherit; }
+      .nav-origin-search { box-sizing:border-box; min-width:0; width:100%; height:68px; padding:0 16px 0 46px; border:2px solid var(--line); border-radius:15px; background:#fff; box-shadow:var(--shadow); font:inherit; }
       .nav-origin-picker .nav-qr-button { width:100%; }
       /*現在地コード入力欄*/
-      .nav-field-row .location-code-input { width:100%; min-width:0; height:68px; border:2px solid var(--line); border-radius:16px; padding:0 14px; background:#fff; color:var(--black); font:inherit; box-shadow:var(--shadow); }
+      .nav-field-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; align-items:stretch; }
+      .nav-field-row .location-code-input { width:100%; min-width:0; padding:0 12px; }
+      .nav-confirm-button { border:0; border-radius:15px; padding:0 16px; background:var(--green); color:#fff; font:inherit; font-weight:700; cursor:pointer; }
       /*目的地の入力欄*/
       .nav-select-field { display:flex; align-items:center; gap:12px; width:100%; min-width:0; min-height:68px; padding:12px 15px; border:2px solid var(--line); border-radius:16px; background:#fff;  text-align:left; box-shadow:var(--shadow); cursor:pointer; }
       .nav-origin-status { cursor:default; margin-top:8px; }
@@ -1038,7 +1034,6 @@
       .nav-select-copy strong { overflow:hidden; color:var(--green); font-size:16px; text-overflow:ellipsis; white-space:nowrap; }
       /*目的地の入力欄の下矢印*/
       .nav-select-field .material-symbols-rounded { flex:none; color:var(--gray); font-size:30px; }
-      .nav-select-field[aria-expanded="true"] .material-symbols-rounded { transform:rotate(180deg); }
       /*QR読み取りのボタン*/
       .nav-qr-button { display:grid; place-content:center; gap:3px; min-height:68px; border:0; border-radius:15px; background: var(--green); color:#fff; font:inherit; font-size:11px; font-weight:900; cursor:pointer; }
       .nav-qr-button:disabled { opacity:.72; cursor:wait; }
@@ -1052,10 +1047,10 @@
       .nav-camera-view .scanner-video-wrap { width:min(100%,520px); min-height:280px; margin:0 auto 10px; }
       .nav-camera-view video { width:100%; height:100%; min-height:280px; object-fit:cover; }
       .nav-camera-view .scanner-status { text-align:center; }
-      .nav-message { min-height:1.35em; margin:8px 2px; color:var(--green); font-size:12px; text-align:center; }
       /*goボタン*/
       .nav-go-button { display:block; width:100%; min-height:64px; margin:16px 0 4px; border:0; border-radius:15px; background: var(--green); box-shadow:0 8px 20px #3355a333; color:#fff; font-family:inherit; font-size:34px; font-style:italic; font-weight:1000; letter-spacing:.04em; cursor:pointer; }
-      .nav-go-button:active { transform:translateY(1px); }
+      .nav-go-button:not(:disabled):active { transform:translateY(1px); }
+      .nav-go-button:disabled { background:#d5d9d6; color:#626a64; box-shadow:none; cursor:not-allowed; }
       .nav-destination-search-label { margin:2px 0 9px; color:var(--green); font-size:12px; font-weight:800; }
       .nav-route-view { max-width:720px; margin:0 auto; }
       .nav-route-header { display:grid; grid-template-columns:46px minmax(0,1fr) auto; align-items:center; gap:9px; margin:0 0 12px; }
@@ -1066,18 +1061,13 @@
       .nav-route-view .slide-wrap img { height:auto; min-height:260px; max-height:62vh; object-fit:contain; }
       .nav-route-view .slide-fallback { min-height:260px; height:auto; }
 
-      .destination-parts { display:flex; align-items:center; gap:7px; margin:10px 0 14px; flex-wrap:nowrap; }
+      .destination-parts { display:flex; align-items:center; gap:7px; margin:10px 0 14px; min-width:0; width:100%; }
       /*建物施設の枠組み*/
-      .destination-part { flex:0 0 auto; min-width:0; max-width:100%; height:48px; border:2px solid var(--line); border-radius:12px; padding:0 8px; background:#fff; color:var(--green); font:inherit; font-size:12px; font-weight:800; cursor:pointer; }
+      .destination-part { flex:1 1 0; width:0; min-width:0; max-width:100%; height:48px; border:2px solid var(--line); border-radius:12px; padding:0 8px; background:#fff; color:var(--green); font:inherit; font-size:12px; font-weight:800; cursor:pointer; }
       /*フロアと位置の間のハイフン*/
       .destination-part-separator { color:var(--green); font-weight:900; }
       .destination-part[hidden], .destination-part-separator[hidden] { display:none; }
       #destinationFloor[hidden], #destinationRoom[hidden], #destinationRoomSeparator[hidden] { display:none !important; }
-      /* Keep the available selectors tied to the selected destination type. */
-      .destination-parts[data-building]:not([data-building=""]):not([data-building="北館"]):not([data-building="南館"]):not([data-building="東館"]) #destinationFloor,
-      .destination-parts[data-building]:not([data-building=""]):not([data-building="北館"]):not([data-building="南館"]) #destinationRoom,
-      .destination-parts[data-building]:not([data-building=""]):not([data-building="北館"]):not([data-building="南館"]) #destinationRoomSeparator { display:none !important; }
-
       .slide-wrap {
         margin: 0 12px;
         background: #eff2e9;
@@ -1258,7 +1248,7 @@
       html, body, button, input, select, textarea { font-family: "Noto Sans JP", "DM Sans", sans-serif; }
       body { font-size:16px; }
       button, input, select, textarea { font-size:16px; }
-      body :is(p, label, small, figcaption, .count, .nav-field-label, .nav-message, .nav-destination-search-label, .nav-select-copy, .nav-select-copy strong, .nav-route-title, .nav-route-meta, .route-caption, .timeline-name, .timeline-tick, .timeline-tick span, .schedule-empty, .unscheduled, .ex-title, .ex-desc, .ex-floor, .map-title, .map-bottom, .ticket-meta, .ticket-status, .ticket-reminder, .mypage-empty, .category-tab, .detail-map-tab) { font-size:max(16px, 1em); }
+      body :is(p, label, small, figcaption, .count, .nav-field-label,  .nav-destination-search-label, .nav-select-copy, .nav-select-copy strong, .nav-route-title, .nav-route-meta, .route-caption, .timeline-name, .timeline-tick, .timeline-tick span, .schedule-empty, .unscheduled, .ex-title, .ex-desc, .ex-floor, .map-title, .map-bottom, .ticket-meta, .ticket-status, .ticket-reminder, .mypage-empty,  .detail-map-tab) { font-size:max(16px, 1em); }
     </style>
   </head>
 
@@ -1327,7 +1317,7 @@
           <div class="search-filters">
             <button id="categoryFilterToggle" class="search-filter-button" type="button" aria-expanded="false">
               カテゴリー
-              <span id="categoryFilterArrow" class="material-symbols-rounded" aria-hidden="true"></span></button>
+              <span class="material-symbols-rounded" aria-hidden="true">arrow_drop_down</span></button>
             <button id="favoritesOnlyToggle" class="search-filter-button" type="button" aria-pressed="false"><span class="favorite-mark" aria-hidden="true">♡</span></button>
           </div>
           <div id="categoryFilterPanel" class="category-filter-panel" hidden>
@@ -1386,7 +1376,10 @@
                 <span class="material-symbols-rounded" aria-hidden="true">Qr_Code_2</span><span id="qrButtonLabel">QRを読む</span>
               </button>
               <p class="nav-origin-or">または</p>
-              <input id="locationNumber" class="location-code-input nav-origin-search" inputmode="text" autocomplete="off" placeholder="現在地コードを入力" aria-label="現在地コード" />
+              <div class="nav-field-row">
+                <input id="locationNumber" class="location-code-input nav-origin-search" inputmode="text" autocomplete="off" placeholder="現在地コードを入力" aria-label="現在地コード" />
+                <button type="button" class="nav-confirm-button" id="confirmLocationCode">決定</button>
+              </div>
               <p class="nav-origin-or">または</p>
               <div class="search-wrap">
                 <span class="material-symbols-rounded search-icon">search</span>
@@ -1423,8 +1416,7 @@
                 </select>
               </div>
             </div>
-            <p id="navigatorMessage" class="nav-message" aria-live="polite"></p>
-            <button type="button" class="nav-go-button" id="goRouteButton">GO!</button>
+            <button type="button" class="nav-go-button" id="goRouteButton" disabled>GO!</button>
           </div>
 
           <div class="nav-camera-view" id="qrScannerPanel" hidden>
@@ -3100,7 +3092,38 @@
           await refreshTicketData();
         }
       }
-      async function refreshTicketData() {
+      let ticketRefreshPromise = null, ticketRefreshPending = false;
+      let ticketDataDirty = true, ticketLastRefresh = 0, ticketRefreshTimer = null;
+      function ticketLiveNeeded() {
+        return $("#panel-tickets").classList.contains("active") ||
+          myTicketRows.some((ticket) => ticket.status === "active" && ticket.periodId === ticketCatalog?.period?.id);
+      }
+      function refreshTicketData() {
+        if (ticketRefreshPromise) {
+          ticketRefreshPending = true;
+          return ticketRefreshPromise;
+        }
+        ticketRefreshPromise = (async () => {
+          do {
+            ticketRefreshPending = false;
+            ticketDataDirty = false;
+            await fetchTicketData();
+          } while (ticketRefreshPending);
+        })().finally(() => { ticketRefreshPromise = null; syncTicketConnection(); });
+        return ticketRefreshPromise;
+      }
+      function refreshTicketDataIfStale() {
+        if (ticketDataDirty || Date.now() - ticketLastRefresh >= 30000) return refreshTicketData();
+      }
+      function syncTicketConnection() {
+        if (document.visibilityState === "hidden" || !ticketLiveNeeded()) {
+          if (window.ticketRealtimeSocket) {
+            ticketDataDirty = true;
+            window.ticketRealtimeSocket.close();
+          }
+        } else connectTicketRealtime();
+      }
+      async function fetchTicketData() {
         if (!ticketBackendReady()) { $("#ticketStatus").textContent = "整理券システムは準備中です。管理者のSupabase設定後に利用できます。"; ticketCatalog = null; myTicketRows = []; renderTicketOrganizations(); renderMyTickets(); updateAlert(); return; }
         try {
           ticketCatalog = await ticketApi("catalog");
@@ -3115,8 +3138,13 @@
           }
           const period = ticketCatalog.period?.label;
           $("#ticketStatus").textContent = period ? `現在の開催区分：${period}` : "現在は受付対象の開催区分ではありません。";
+          ticketLastRefresh = Date.now();
           renderTicketOrganizations(); renderMyTickets(); updateAlert();
-        } catch (error) { $("#ticketStatus").textContent = `整理券情報を取得できません：${ticketErrorText(error.message)}`; }
+          if ($("#panel-timetable").classList.contains("active")) renderSchedule();
+        } catch (error) {
+          ticketDataDirty = true;
+          $("#ticketStatus").textContent = `整理券情報を取得できません：${ticketErrorText(error.message)}`;
+        }
       }
       function connectTicketRealtime() {
         if (!ticketBackendReady() || window.ticketRealtimeSocket) return;
@@ -3125,8 +3153,20 @@
           const socket = new WebSocket(wsUrl); window.ticketRealtimeSocket = socket;
           let ref = 1, heartbeat;
           socket.onopen = () => { socket.send(JSON.stringify({ topic: "realtime:public:ticket_availability", event: "phx_join", payload: { config: { broadcast: { ack: false, self: false }, presence: { key: "" }, postgres_changes: [{ event: "*", schema: "public", table: "ticket_availability" }] }, access_token: TICKETING_CONFIG.anonKey }, ref: String(ref), join_ref: String(ref) })); heartbeat = setInterval(() => { if (socket.readyState === WebSocket.OPEN) socket.send(JSON.stringify({ topic: "phoenix", event: "heartbeat", payload: {}, ref: String(++ref) })); }, 25000); };
-          socket.onmessage = (event) => { try { const message = JSON.parse(event.data); if (message.event === "postgres_changes" || message.event === "system") refreshTicketData(); } catch (_) {} };
-          socket.onclose = () => { clearInterval(heartbeat); window.ticketRealtimeSocket = null; setTimeout(connectTicketRealtime, 8000); };
+          socket.onmessage = (event) => {
+            try {
+              if (JSON.parse(event.data).event !== "postgres_changes") return;
+              ticketDataDirty = true;
+              if (document.visibilityState !== "visible" || !ticketLiveNeeded()) return;
+              clearTimeout(ticketRefreshTimer);
+              ticketRefreshTimer = setTimeout(refreshTicketData, 500);
+            } catch (_) {}
+          };
+          socket.onclose = () => {
+            clearInterval(heartbeat);
+            if (window.ticketRealtimeSocket === socket) window.ticketRealtimeSocket = null;
+            if (document.visibilityState === "visible" && ticketLiveNeeded()) setTimeout(syncTicketConnection, 8000);
+          };
           socket.onerror = () => socket.close();
         } catch (_) { window.ticketRealtimeSocket = null; }
       }
@@ -3142,10 +3182,6 @@
         routeTargetLabel = null,
         routeTargetId = null,
         routeTargetLocation = null;
-      function mins(s) {
-        const [h, m] = s.split(":").map(Number);
-        return h * 60 + m;
-      }
       function nowMins() {
         const d = new Date();
         return d.getHours() * 60 + d.getMinutes();
@@ -3175,7 +3211,9 @@
         const alertKey = `${selectedFestivalDay}:${selectedPeriod}`;
         const expanded = alertExpansionKey === alertKey && el.querySelector(".alert-more")?.open;
         alertExpansionKey = alertKey;
-        const serverNow = ticketCatalog?.serverNow ? new Date(ticketCatalog.serverNow).getTime() : Date.now();
+        const serverNow = ticketCatalog?.serverNow && ticketLastRefresh
+          ? new Date(ticketCatalog.serverNow).getTime() + Date.now() - ticketLastRefresh
+          : Date.now();
         const reminders = myTicketRows.filter((t) => t.status === "active" && t.periodId === ticketCatalog?.period?.id && new Date(t.gatherAt).getTime() >= serverNow && new Date(t.gatherAt).getTime() - serverNow <= 10 * 60000);
         if (!showPrograms && !reminders.length) { el.hidden = true; el.replaceChildren(); return; }
         el.hidden = false;
@@ -3229,7 +3267,6 @@
       }
       function updateCategoryFilterLabel() {
         const button = $("#categoryFilterToggle");
-        const arrow = $("#categoryFilterArrow");
         if (!button) return;
 
         const activeCount = selectedOrganizationFilters.has("すべて") ? 0 : selectedOrganizationFilters.size;
@@ -3239,7 +3276,6 @@
           ? "選択中"
           : "カテゴリー";
 
-        arrow.textContent = categoryFilterOpen ? "arrow_drop_up" : "arrow_drop_down";
 
         button.setAttribute("aria-expanded", String(categoryFilterOpen));
       }
@@ -3542,9 +3578,6 @@
         }
         return organizationById(key)?.name || key;
       }
-      function descriptionForTarget(key) {
-        return organizationById(key)?.timetableDescription || "";
-      }
       function currentTargets() {
         return [...new Set(scheduleRows().map(targetKey))];
       }
@@ -3589,7 +3622,6 @@
           );
         updateTargetSummary();
       }
-      const MINUTE_HEIGHT = 2.2;
       function parseClock(value) {
         if (typeof value !== "string" || !/^\d{1,2}:\d{2}$/.test(value))
           return null;
@@ -3601,15 +3633,6 @@
         const h = Math.floor(total / 60),
           m = total % 60;
         return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
-      }
-      function getEventLayout(start, end, gridStart) {
-        const a = parseClock(start),
-          b = parseClock(end);
-        if (a === null || b === null || b <= a) return null;
-        return {
-          top: Math.round((a - gridStart) * MINUTE_HEIGHT * 1000) / 1000,
-          height: Math.round((b - a) * MINUTE_HEIGHT * 1000) / 1000,
-        };
       }
       function organizationForScheduleEntry(e) {
         return organizationById(e?.organizationId);
@@ -3664,7 +3687,8 @@
           $("#navigatorSetupView").hidden = false;
           $("#qrScannerPanel").hidden = true;
           $("#navigatorRouteView").hidden = true;
-          $("#navigatorMessage").textContent = "目的地を設定しました。現在地を番号入力またはQRコードで設定してください。";
+          $("#currentLocationPicker").hidden = false;
+          $("#currentLocationToggle").setAttribute("aria-expanded", "true");
           $("#locationNumber").focus();
         }
       }
@@ -3680,7 +3704,8 @@
           $("#navigatorSetupView").hidden = false;
           $("#qrScannerPanel").hidden = true;
           $("#navigatorRouteView").hidden = true;
-          $("#navigatorMessage").textContent = "目的地を設定しました。現在地を番号入力またはQRコードで設定してください。";
+          $("#currentLocationPicker").hidden = false;
+          $("#currentLocationToggle").setAttribute("aria-expanded", "true");
           $("#locationNumber").focus();
         }
       }
@@ -3868,10 +3893,11 @@
           }
         }
         if (name === "tickets") {
-          if (ticketView === "my") refreshTicketData();
+          refreshTicketDataIfStale();
           if (selectedTicketSessionId) renderTicketSelection(selectedTicketSessionId);
         }
         if (name === "timetable") renderTimetable();
+        syncTicketConnection();
         window.scrollTo({
           top: 0,
           behavior: "smooth",
@@ -3899,7 +3925,7 @@
         $("#showMyTickets").classList.toggle("active", mine);
         $("#showTicketRecruiting").setAttribute("aria-selected", String(!mine));
         $("#showMyTickets").setAttribute("aria-selected", String(mine));
-        if (mine) refreshTicketData();
+        if (mine) refreshTicketDataIfStale();
       }
       $("#showTicketRecruiting").addEventListener("click", () => setTicketView("recruiting"));
       $("#showMyTickets").addEventListener("click", () => setTicketView("my"));
@@ -3925,7 +3951,7 @@
           url.searchParams.delete("start");
           history.replaceState({}, "", url);
         }
-        $("#currentLocation").textContent = "現在地未設定";
+        $("#currentLocation").textContent = "現在地を設定";
         $("#currentId").textContent = "";
         $("#locationNumber").value = "";
         return null;
@@ -3936,7 +3962,9 @@
         const locationName = place.label || place.name;
         $("#currentLocation").textContent = locationName;
         $("#currentId").textContent = place.id;
-        $("#navigatorMessage").textContent = `現在地を設定しました：${locationName}`;
+        $("#locationNumber").setCustomValidity("");
+        $("#originSearch").setCustomValidity("");
+        updateGoButton();
         $("#locationNumber").value = place.number || "";
         $("#originSearch").value = "";
         $("#originSuggest").classList.remove("show");
@@ -3951,7 +3979,11 @@
         const candidates = placeData.filter((place) => place.building === location.building);
         const place = candidates.find((candidate) => candidate.floor === location.floor) || candidates[0];
         if (place) setCurrentLocation({ ...place, label: organization.name });
-        else $("#navigatorMessage").textContent = "この団体の現在地を設定できませんでした。";
+        else {
+          const input = $("#originSearch");
+          input.setCustomValidity("この団体の現在地を設定できませんでした。");
+          input.reportValidity();
+        }
       }
       function resolveQrLocation(value) {
         let raw = String(value || "").trim();
@@ -4124,6 +4156,16 @@
       $("#backNavigatorCamera").addEventListener("click", () => {
         stopLocationScanner("QR読み取りを終了しました。");
       });
+      $("#destSearch").addEventListener("input", () => {
+        if (!routeDestination) return;
+        routeDestination = null;
+        routeFloor = null;
+        routeTargetLabel = null;
+        routeTargetId = null;
+        routeTargetLocation = null;
+        updateDestinationParts("");
+        renderDestinationSummary();
+      });
       $("#destinationToggle").addEventListener("click", () => {
         const panel = $("#destinationPicker");
         renderDestinationSummary();
@@ -4141,35 +4183,50 @@
           routeTargetId = null;
           routeTargetLocation = null;
           renderDestinationSummary();
-          $("#navigatorMessage").textContent = "";
           return;
         }
         syncManualDestination();
       });
-      $("#destinationFloor").addEventListener("change", (event) => {
-        fitDestinationPart(event.currentTarget);
+      $("#destinationFloor").addEventListener("change", () => {
         syncManualDestination();
       });
-      $("#destinationRoom").addEventListener("change", (event) => {
-        fitDestinationPart(event.currentTarget);
+      $("#destinationRoom").addEventListener("change", () => {
         syncManualDestination();
       });
       $("#goRouteButton").addEventListener("click", openNavigatorRoute);
       $("#backNavigatorSetup").addEventListener("click", () => {
         $("#navigatorRouteView").hidden = true;
         $("#navigatorSetupView").hidden = false;
-        $("#navigatorMessage").textContent = "";
       });
       let routeState = "missing";
       function confirmCurrentLocation() {
         const value = $("#locationNumber").value.trim();
         const place = resolveQrLocation(value);
+        const input = $("#locationNumber");
         if (!value || !place) {
-          $("#navigatorMessage").textContent = "現在地コードが見つかりません。番号を確認してください。";
+          input.setCustomValidity("現在地コードを確認してください。");
+          input.reportValidity();
           return;
         }
+        input.setCustomValidity("");
         setCurrentLocation(place);
       }
+      $("#confirmLocationCode").addEventListener("click", confirmCurrentLocation);
+      function clearCurrentLocation() {
+        if (!startId) return;
+        startId = null;
+        $("#currentId").textContent = "";
+        $("#currentLocation").textContent = "現在地を設定";
+        updateGoButton();
+      }
+      $("#locationNumber").addEventListener("input", (event) => {
+        event.target.setCustomValidity("");
+        clearCurrentLocation();
+      });
+      $("#originSearch").addEventListener("input", (event) => {
+        event.target.setCustomValidity("");
+        clearCurrentLocation();
+      });
       $("#locationNumber").addEventListener("keydown", (event) => {
         if (event.key !== "Enter") return;
         event.preventDefault();
@@ -4198,23 +4255,10 @@
           }
           select.appendChild(group);
         }
-        fitDestinationPart(select);
-      }
-      function fitDestinationPart(select) {
-        const label = select.options[select.selectedIndex]?.textContent || "";
-        const styles = getComputedStyle(select);
-        const canvas = fitDestinationPart.canvas || (fitDestinationPart.canvas = document.createElement("canvas"));
-        const context = canvas.getContext("2d");
-        context.font = `${styles.fontWeight} ${styles.fontSize} ${styles.fontFamily}`;
-        const textWidth = context.measureText(label).width;
-        const fontSize = Number.parseFloat(styles.fontSize) || 12;
-        // Text width plus padding, border, and room for the native dropdown arrow.
-        select.style.width = `${Math.ceil(textWidth + fontSize * 3 + 18)}px`;
       }
       function updateDestinationParts(building, location = null) {
         const selectedBuilding = building || "";
         selectedDestinationBuilding = selectedBuilding || null;
-        $(".destination-parts").dataset.building = selectedBuilding;
         $("#destinationBuilding").value = selectedBuilding;
         const hasFloor = !selectedBuilding || ["北館", "南館", "東館"].includes(selectedBuilding);
         const hasRoom = !selectedBuilding || ["北館", "南館"].includes(selectedBuilding);
@@ -4242,13 +4286,13 @@
         }
         floorSelect.value = floorValue;
         $("#destinationRoom").value = roomValue;
-        [$("#destinationBuilding"), $("#destinationFloor"), $("#destinationRoom")].forEach(fitDestinationPart);
       }
       function manualDestinationLabel(building, floor, room) {
         const label = floor || room ? shortBuildingName(building) : building;
         return label + (floor || "") + (room ? `-${room}` : "");
       }
       function renderDestinationSummary() {
+        updateGoButton();
         const summary = $("#destinationSummary");
         if (!routeDestination) {
           summary.textContent = "目的地を選んでください";
@@ -4288,9 +4332,8 @@
         routeTargetLabel = manualDestinationLabel(selectedDestinationBuilding, floor, room);
         routeTargetId = null;
         routeTargetLocation = null;
-        renderDestinationSummary();
         $("#destSearch").value = "";
-        $("#navigatorMessage").textContent = "";
+        renderDestinationSummary();
       }
       function chooseDestination(dest, floor = null, targetLabel = null, targetId = null, location = null) {
         if (!dest) return;
@@ -4309,20 +4352,14 @@
         renderDestinationSummary();
         $("#destinationPicker").hidden = true;
         $("#destinationToggle").setAttribute("aria-expanded", "false");
-        $("#navigatorMessage").textContent = "";
+      }
+      function updateGoButton() {
+        const ready = Boolean(startId && placeData.some((place) => place.id === startId) && routeDestination?.name);
+        $("#goRouteButton").disabled = !ready;
+        return ready;
       }
       function openNavigatorRoute() {
-        if (!startId) {
-          $("#navigatorMessage").textContent = "現在地を番号入力またはQRコードで設定してください。";
-          $("#locationNumber").focus();
-          return;
-        }
-        if (!routeDestination) {
-          $("#navigatorMessage").textContent = "先に目的地を選択してください。";
-          $("#destinationPicker").hidden = false;
-          $("#destinationToggle").setAttribute("aria-expanded", "true");
-          return;
-        }
+        if (!updateGoButton()) return;
         $("#navigatorSetupView").hidden = true;
         $("#navigatorRouteView").hidden = false;
         renderRouteForSelection();
@@ -4419,7 +4456,6 @@
         }
       };
       renderDestinationBuildingOptions();
-      [$("#destinationFloor"), $("#destinationRoom")].forEach(fitDestinationPart);
       $("#exSearch").addEventListener("input", (e) => {
         renderOrganizationList(e.target.value);
         $("#exClear").style.display = e.target.value ? "block" : "none";
@@ -4473,12 +4509,15 @@
       renderTimetable();
       renderFavoriteList();
       updateAlert();
-      refreshTicketData();
-      connectTicketRealtime();
+      if (localStorage.getItem(TICKET_TOKEN_KEY)) refreshTicketData();
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible" && ticketLiveNeeded()) refreshTicketDataIfStale();
+        syncTicketConnection();
+      });
       setInterval(() => {
+        if (document.visibilityState !== "visible") return;
         updateAlert();
-        renderSchedule();
-        if (ticketBackendReady()) refreshTicketData();
+        if (ticketLiveNeeded() && ticketBackendReady()) refreshTicketDataIfStale();
       }, 30000);
     </script>
   </body>
